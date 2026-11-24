@@ -59,6 +59,9 @@ graphify-out/
 run/*.zip
 run/*.tgz
 
+# === Frozen crop audit evidence (local only; the report embeds the figures) ===
+run/frozen_crop_eda_20261123/
+
 # === Client deliverable docs (Guides and BRD's), local only ===
 Guides and BRD's/
 

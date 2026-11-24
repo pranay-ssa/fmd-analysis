@@ -402,11 +402,14 @@ r = note(ws, r, "Each pair is the same image content under two names, inside one
                 "both; the effect of each is on Duplicate sensitivity.", 7)
 r = table(ws, r, ["Pair", "Annotation file", "Boxes A / B", "Matched", "Median IoU",
                   "Median coordinate shift", "Largest shift"], [
-    (1, "annotations_4521940.xml", "7 / 7", 7, 0.95, "0.33 px", "4.2 px"),
-    (2, "annotations_4521947.xml", "24 / 23", 23, 0.88, "0.35 px", "8.2 px"),
-    (3, "annotations_4521947.xml", "10 / 17", 10, 1.00, "0.00 px", "16.0 px"),
-    (4, "annotations_4521992.xml", "3 / 4", 3, 0.84, "0.95 px", "1.2 px"),
+    (1, "annotations_4521940.xml", "7 / 7", 7, 0.93, "0.33 px", "3.0 px"),
+    (2, "annotations_4521947.xml", "24 / 23", 23, 0.87, "0.39 px", "1.6 px"),
+    (3, "annotations_4521947.xml", "10 / 17", 10, 1.00, "0.00 px", "13.1 px"),
+    (4, "annotations_4521992.xml", "3 / 4", 3, 0.80, "0.89 px", "1.6 px"),
 ], widths=[8, 28, 12, 10, 11, 22, 12], formats=[None, None, None, "#,##0", "0.00", None, None])
+r = note(ws, r, "Overlap and shift are measured on the rotated rectangle that was annotated, not on the "
+                "upright rectangle that holds it. The counts do not depend on that choice; these two "
+                "columns do.", 7)
 r = section(ws, r, "Clear", 7)
 # The Clear block shares the sheet with a seven-column table, so its label is merged
 # across A:C and the count sits in D; resetting widths for a two-column table would

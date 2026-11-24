@@ -143,10 +143,23 @@ No duplicate decision has been made. The sensitivity sheet is the record of the 
 
 | Pair | Annotation file | Boxes A / B | Matched | Median IoU | Median shift | Largest shift |
 |---|---|---|---:|---:|---:|---:|
-| 1 | annotations_4521940.xml | 7 / 7 | 7 | 0.95 | 0.33 px | 4.2 px |
-| 2 | annotations_4521947.xml | 24 / 23 | 23 | 0.88 | 0.35 px | 8.2 px |
-| 3 | annotations_4521947.xml | 10 / 17 | 10 | 1.00 | 0.00 px | 16.0 px |
-| 4 | annotations_4521992.xml | 3 / 4 | 3 | 0.84 | 0.95 px | 1.2 px |
+| 1 | annotations_4521940.xml | 7 / 7 | 7 | 0.93 | 0.33 px | 3.0 px |
+| 2 | annotations_4521947.xml | 24 / 23 | 23 | 0.87 | 0.39 px | 1.6 px |
+| 3 | annotations_4521947.xml | 10 / 17 | 10 | 1.00 | 0.00 px | 13.1 px |
+| 4 | annotations_4521992.xml | 3 / 4 | 3 | 0.80 | 0.89 px | 1.6 px |
+
+Basis: oriented rectangles. Every box is the stored rect rotated by its stored angle, and overlap and
+corner shift are measured on that rotated shape. The counts do not depend on the basis: matching uses
+the same pairing either way. IoU and shift do move, because the stored `xtl,ytl,xbr,ybr` is the rect
+before rotation, so measuring the upright rect compares a larger, straighter shape than the one that
+was annotated. On the upright basis the overlap column reproduces the 18 November table exactly, 0.9484 / 0.8779 /
+1.0000 / 0.8369 against the published 0.95 / 0.88 / 1.00 / 0.84, which is what identifies the old
+figures as upright. The old largest-shift column read 4.2 / 8.2 / 16.0 / 1.2 px and is NOT
+reproducible from the current corner definition (upright recompute: 2.4 / 10.8 / 13.2 / 0.9), so
+that column measured something else and must not be compared with today's values. Quote the
+oriented column only, and name the basis whenever an old figure appears. The rebuilt workbook is
+`reports/frozen_eda_20261123/FMD_Frozen_EDA_draft_20261123.xlsx`; the 18 November draft keeps the
+upright values and is superseded for this table.
 
 Both records of every pair remain in the frozen set. Clear: 2,333 Clear-folder pictures, of which 2,291
 were re-annotated (1,712 bubble boxes only, 255 another object, 324 a presentation tag) and 42 remain
@@ -157,7 +170,9 @@ Clear. The fall from 2,117 is a re-labelling, not a loss of pictures.
 `verify_frozen_workbook.py` recounts the label tables from the store on a separate code path and
 compares them with the workbook. It checks every share against its own numerator and denominator, every
 total against its parts, the three duplicate bases, the eight affected classes, the Clear block, and
-that no share falls outside 0 to 1. A zero denominator must show "-", not 0%. 185 checks pass.
+that no share falls outside 0 to 1. A zero denominator must show "-", not 0%. The pair table is checked against the measured
+geometry in `reports/frozen_pairs_20261117/pairs_obb_meta.json` rather than against a copy of the
+numbers, so a change in the figures reaches the workbook or fails the gate. 196 checks pass.
 
 Two errors were caught and fixed while building this:
 

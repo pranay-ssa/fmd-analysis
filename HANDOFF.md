@@ -1,6 +1,6 @@
 ---
 title: Handoff (state of the work)
-date: 2026-11-23
+date: 2026-11-24
 type: state
 status: active
 where: HANDOFF.md
@@ -8,8 +8,9 @@ where: HANDOFF.md
 
 # fmd-analysis - Handoff
 
-**Resume here:** the frozen work is committed at `3214483` (173 files); nothing is pushed yet. Five
-questions are still with the lead; do not build on their answers until they land.
+**Resume here:** the crop is on hold; the frozen set stays full-frame for the next task. The frozen work
+is committed at `3214483` (173 files); nothing is pushed yet. The VM crop output is deleted. Five
+questions are still with the lead; the next task starts when the user says.
 
 ## Settled on 23 November
 
@@ -65,10 +66,37 @@ questions are still with the lead; do not build on their answers until they land
   grey levels in 267 isolated clusters (sensor speckle). Panel scale 0.483, lens about 660 px in a
   760 px panel, visible margins 73/68/68/76. Pairs 1 to 3 keep the annotated region.
   `--frame trim|whole|crop` switches the modes.
+- The pair table in `docs/frozen_eda_workbook_20261118.md` and the workbook now carry the oriented
+  values (IoU 0.93 / 0.87 / 1.00 / 0.80). The 18 November draft keeps the upright column and is
+  marked superseded for that table; the rebuilt file is
+  `reports/frozen_eda_20261123/FMD_Frozen_EDA_draft_20261123.xlsx` (196 checks, 0 failures). The
+  verifier now compares the workbook against `pairs_obb_meta.json`, not against a copy of the numbers.
+  The old largest-shift column could not be reproduced on either basis, so it is not carried forward.
 - The pair-4 framing is not a new method: it is the content-anchored border crop specified on
   2026-09-03 in `reports/preprocessing/fixed_size_crop_spec.md`. The run-length detection there
   answers that spec's own guard-cause note about a far streak inflating the content box. Noted in
   that doc and in the figure reference; present it as the original border crop.
+
+## Crop on hold (24 November)
+
+- **No cropping in the next task.** The frozen set stays full-frame. The crop returns only after a
+  controlled A/B on the same split, model and seed beats the run-to-run band and is worth the storage.
+- Decision: `docs/decisions/2026-11-24-crop-on-hold.md`. Final read and the 23-class size table:
+  `reports/preprocessing/draft2_crop_sizes_20261124.md`.
+- The VM crop output was deleted: `/data/FMD_Data_26082026/frozen_data_20261117/crops`, 6,815 BMPs plus
+  manifests, **18.679 GB**. Source images 13,682 remain, every other folder untouched; `/data` is 269 GB
+  free. Local manifest, run summary, audit CSVs and figures remain under `run/frozen_crop_eda_20261123/`.
+- The lens body is cut in **40 of 6,574 frames at above 2 (0.61 percent)**, 9 over 1 percent, 1 over 5
+  percent, 0 over 10 percent. The report's 473 / 7.2 percent is the above-1 upper bound and includes the
+  dim halo.
+- The 20 HEMA box clips are oriented annotation boxes, not crop content. The audit uses the four OBB
+  corners; the first explainer drew the upright bounding box and was corrected. One Bubble clip is 6 px.
+- Draft 2 has 23 classes, not 17. The five absent entries are Folded Lens, Edge Bottle-Capped, Torn Lens,
+  Lens Rupture and Surface Groove; Dirty Strobe and Bubble Scatter already have entries.
+- Old 12-class single-size result: ResNet50 95.52 against ResNet50-SE 97.51, +1.99 points (4 net pictures
+  of 201). It is not a comparison on the frozen set.
+- The crop code and fixed-size spec remain in the repository. Nothing from the crop work was deleted
+  except the VM output.
 
 ## Open with the lead
 
@@ -77,6 +105,8 @@ questions are still with the lead; do not build on their answers until they land
 3. The four duplicate pairs: the split keeps the highest-box copy; not yet confirmed.
 
 ## Next, in order
+
+No crop. The next task starts when the user says. The frozen work below is unchanged.
 
 1. Push `3214483` when an off-machine copy is wanted.
 2. Review the workbook with the user.
@@ -93,7 +123,9 @@ questions are still with the lead; do not build on their answers until they land
 - `notiondocs.md` is deprioritised: the board is rarely used and the knowledge base at `D:/SecondBrain`
   is where information is kept. Backlog if it is ever resumed: 12 entries verified but unpushed,
   5 still draft.
-- `docs/INDEX.md` regenerated: 199 files, 0 without a header.
+- `docs/INDEX.md` regenerated: 202 files, 0 without a header.
+- The 24 November crop output was deleted from the VM (18.679 GB); the local evidence is kept.
+  `docs/INDEX.md` is regenerated again after the crop decision and the final-read note.
 - The wayfinder effort for OOI point 4 is closed; its kanban card is an index card only.
 - Stale Word lock file removed from `reports/frozen_multilabel_cnn_20261119/`. The `.bak` files stay: the
   ignore rules keep them on disk on purpose.
@@ -112,10 +144,13 @@ questions are still with the lead; do not build on their answers until they land
 - Oriented boxes everywhere; upright only on request and labelled as upright.
 - The watcher uses a 10-minute quiet window below 10,000 MiB and 20 percent; a new compute process resets
   it.
+- Crops are on hold. No crop without a controlled A/B that beats the run-to-run band.
 
 ## Where the history lives
 
-`docs/sessions/2026-W47.md` covers 16 to 19 November. Decisions are one file each under
-`docs/decisions/`. Split and run records are under `experiments/frozen_data_experiments/`. The EDA
-workbook and its verifier are in `reports/frozen_eda_20261118/`, with state in
-`docs/frozen_eda_workbook_20261118.md`.
+`docs/sessions/2026-W47.md` covers 16 to 19 November, and `docs/sessions/2026-W48.md` covers 23 to 24
+November. Decisions are one file each under `docs/decisions/`. Split and run records are under
+`experiments/frozen_data_experiments/`. The EDA workbook and its verifier are in
+`reports/frozen_eda_20261118/`, with state in `docs/frozen_eda_workbook_20261118.md`. The crop decision
+and final read are `docs/decisions/2026-11-24-crop-on-hold.md` and
+`reports/preprocessing/draft2_crop_sizes_20261124.md`.

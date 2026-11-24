@@ -6,6 +6,7 @@ them with the cells in the workbook. No images, no vision.
 """
 from __future__ import annotations
 
+import json
 import csv
 import sys
 from collections import Counter, defaultdict
@@ -236,8 +237,17 @@ eq("union strict", pass_rows["Any of the four (no size flag at all)"][3], sum(1 
 eq("union extended", pass_rows["Any of the four (no size flag at all)"][5], sum(1 for n in unt_u if passed(n, True)))
 
 ws = wb["Duplicates and Clear"]
-iou = [ws.cell(row=r, column=5).value for r in range(7, 11)]
-eq("iou values", iou, [0.95, 0.88, 1.0, 0.84])
+META = json.loads((REPO / "reports/frozen_pairs_20261117/pairs_obb_meta.json").read_text(encoding="utf-8"))
+piou = [ws.cell(row=r, column=5).value for r in range(7, 11)]
+pshift = [ws.cell(row=r, column=6).value for r in range(7, 11)]
+pbig = [ws.cell(row=r, column=7).value for r in range(7, 11)]
+for k, mp in enumerate(META):
+    checks += 1
+    got = piou[k]
+    if not isinstance(got, (int, float)) or abs(got - mp["median_iou"]) > 0.005:
+        fails.append(f"iou pair {k+1}: got {got!r}, measured {mp['median_iou']}")
+    eq(f"median shift pair {k+1}", pshift[k], f"{mp['median_corner_shift_px']:.2f} px")
+    eq(f"largest shift pair {k+1}", pbig[k], f"{mp['largest_corner_shift_px']:.1f} px")
 clear_row = next(r for r in range(1, ws.max_row + 1) if ws.cell(row=r, column=1).value == "Still Clear")
 eq("clear still", ws.cell(row=clear_row, column=4).value, len(clear))
 
