@@ -96,6 +96,10 @@ docs/archive/
 run/**/*.pt
 run/**/*.pth
 
+# === MLflow demo runtime store (regenerable: demo/start.py rebuilds it) ===
+tools/adc_mlflow/demo/mlflow.db
+tools/adc_mlflow/demo/mlartifacts/
+
 # === Timesheets (personal work records, local only, never pushed) ===
 timesheets/*.xlsx
 

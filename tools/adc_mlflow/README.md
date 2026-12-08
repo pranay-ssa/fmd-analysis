@@ -1,0 +1,157 @@
+---
+title: ADC MLflow integration
+date: 2026-12-03
+type: reference
+status: active
+where: tools/adc_mlflow/README.md
+---
+
+# ADC MLflow integration
+
+Status: the ADC MLflow host is **up as of 2026-12-03** and runs MLflow 3.x with the `mlflow.server.auth`
+basic-auth plugin enabled. Every unauthenticated request redirects to `/login`, so a username and
+password created by their admin are required before anything can be logged. Nothing has been pushed yet.
+
+ADC console (sandbox, in use): `https://armor-adc-sandbox.intuceo.com/`
+
+That host is the console (Next.js, v1.5.0-dev.6), not an MLflow tracking server. It calls
+`backend.jollyfield-14c43d38.westus.azurecontainerapps.io` ("ARMOR AVP Pipeline API", 169 routes),
+which reads MLflow server side. `/api/2.0/mlflow/*` returns 404 on both hosts, and no
+`mlflow.*.intuceo.com` or `mlflow.jollyfield-...` hostname resolves, so the tracking server is not
+published. The real tracking URI is returned by `GET /api/system/settings`, and the console page
+that shows it (`/settings`) is restricted to the `pipeline_admin` role.
+
+Earlier (dead) endpoint: `https://mlflow.politesky-d58cb904.westus.azurecontainerapps.io/`
+TLS completed with a valid Azure certificate but no HTTP response came back on 443 or 80, so the
+replica behind the ingress was not serving.
+
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `log_dummy_fmd.py` | Logs a dummy FM3 head: params, metrics, artifact, signature, input example, then registers it |
+| `verify_dummy_fmd.py` | Reads the run and the registry version back, loads the model by URI, predicts |
+| `mlflow_preflight.py` | Classifies any candidate tracking URI in one command, standard library only |
+
+## Check the URI before writing or running anything
+
+```bash
+python mlflow_preflight.py <candidate-uri> --experiment FMD_Model_Development --tag program:FMD
+```
+
+Exit code 0 means the URL answered as a tracking server. The verdict line is one of:
+
+| Verdict | Meaning |
+|---|---|
+| `tracking server, reachable and authorizing this client` | usable now, run the logger |
+| `tracking server, auth required` | add `MLFLOW_TRACKING_TOKEN` or username/password |
+| `NOT a tracking server` | it is a console or frontend; ask for the MLflow URI itself |
+| `front door is up but nothing behind it is answering` | dead replica, not an auth problem |
+| `unreachable` | name does not resolve, or the port is closed |
+
+Verified against four targets: a live local server (200, experiment found, 2 tagged runs), the sandbox
+console (404 on the MLflow path), and the dead politesky host (TLS completes, no HTTP response).
+
+
+The model is a deterministic linear head over a 64-dim embedding. It is a stand-in for the real FM3
+classifier, not an evaluation. Metrics are zeros and are tagged `metrics_kind:placeholder-smoke-test`.
+
+## Demo console
+
+`demo/start.py` runs a real MLflow server and an ADC-shaped console against it, one command:
+
+```bash
+python demo/start.py                 # console on :8080, mlflow on :5000
+MLFLOW_TRACKING_URI=http://127.0.0.1:5000 python log_dummy_fmd.py
+```
+
+The page polls `/api/state` every three seconds, and that endpoint reads MLflow server side, so the
+demo has the same shape as ADC: console, then backend, then MLflow. Nothing is mocked and no real
+deployment is touched. Data lives in `demo/mlflow.db` and `demo/mlartifacts`.
+
+## Client and server versions must match
+
+MLflow 3 logs models as logged-model entities through `/api/2.0/mlflow/logged-models`, which MLflow 2
+does not serve. A 3.x client against a 2.x server passes every tracking call and then fails at
+`log_model` with a 404, after it has already written the run, params and metrics, leaving a FAILED run
+in the experiment. Pin the client to the server's major: `mlflow>=2.20,<3` for 2.x.
+
+Tell the generation from the `Server` response header: `uvicorn` means 3.x, `mlflow` means 2.x.
+`/api/2.0/mlflow/versions` is 404 on both, so it is not a version probe; `preflight.py` prints the
+generation instead.
+
+## Running it
+
+Local test server (what was used to validate this):
+
+```bash
+uv venv --python 3.12 .venv
+uv pip install --python .venv/Scripts/python.exe mlflow
+.venv/Scripts/mlflow.exe server --backend-store-uri sqlite:///mlflow.db \
+    --default-artifact-root ./mlartifacts --host 127.0.0.1 --port 5000
+export MLFLOW_TRACKING_URI=http://127.0.0.1:5000
+.venv/Scripts/python.exe log_dummy_fmd.py
+.venv/Scripts/python.exe verify_dummy_fmd.py
+```
+
+Against ADC, only the environment changes:
+
+```bash
+export MLFLOW_TRACKING_URI=https://mlflow.politesky-d58cb904.westus.azurecontainerapps.io
+export MLFLOW_TRACKING_TOKEN=<bearer token>   # only if their front door enforces auth
+python log_dummy_fmd.py
+```
+
+The script already does what Swetha asked for: tracking URI and registry URI set to the same URL,
+experiment `FMD_Model_Development`, tag `program:FMD`. Model name and experiment name are env
+overrides (`FMD_MODEL_NAME`, `FMD_EXPERIMENT`) so the FMD and FM3 work can share the script.
+
+## What the call chain actually does
+
+- **Experiment**: a named namespace for runs. Created on first use.
+- **Run**: one execution record. Holds params (inputs), metrics (numbers over time), tags (labels)
+  and references to artifacts.
+- **Artifact store**: where the model files and reports physically live. The tracking database holds
+  only metadata and URIs, so a run can exist while its artifacts fail to upload.
+- **Logged model**: the serialized model plus the `MLmodel` descriptor, signature and environment.
+  MLflow 3 returns a `models:/m-<id>` URI for it.
+- **Model registry**: named, versioned pointers to logged models (`FMD_FM3_Dummy` v1, v2, ...).
+  That is what `models:/<name>/<version>` resolves against.
+- **model_uri**: an address, not a credential. `runs:/<run_id>/model`, `models:/m-<id>` and
+  `models:/<name>/<version>` are three ways to name the same artifact, all resolved server side.
+
+## Auth: can we push without login or membership?
+
+Short answer: no. `model_uri` cannot substitute for credentials. It is resolved by the tracking
+server, so the HTTP request has to be authorized before the server ever looks at the URI. The URL
+redirecting to "ARMOR MLflow" in a browser means the container app sits behind Microsoft Entra ID,
+so unauthenticated requests fail at the front door, not in MLflow.
+
+What the client can do instead of a browser login, verified in mlflow 3.18.0
+(`mlflow/environment_variables.py` defines both):
+
+1. **Bearer token**, when the app uses Entra Easy Auth. Get one non-interactively:
+   `az account get-access-token --resource <app-client-id> --query accessToken -o tsv`
+   then `export MLFLOW_TRACKING_TOKEN=...`. Needs our tenant identity to be permitted on the app.
+   Expires hourly, fine for a script, not for a multi-hour job.
+2. **Service principal**, same token but with client credentials and no interactive sign-in. Needs
+   an app registration plus an assignment or role grant from Intuceo. This is the durable option.
+3. **MLflow native basic auth**, if the deployment enabled `mlflow.server.auth`:
+   `MLFLOW_TRACKING_USERNAME` plus `MLFLOW_TRACKING_PASSWORD`, account created by their admin.
+   This is the "membership" reading of the question.
+
+Two other gates can block a push even with valid credentials:
+
+- **Network**: if the container app has a private endpoint or IP allowlist, our egress must be
+  allowed. Check this before spending time on tokens.
+- **Artifact storage**: if the artifact root is Azure Blob, the server usually brokers uploads. If
+  clients are expected to write to the storage account directly, we need storage credentials too.
+
+## Questions for Intuceo
+
+1. Which auth mechanism does the app enforce: Entra Easy Auth, MLflow basic auth, or none?
+2. If Entra: what is the app client id (token audience), and does our identity need an assignment?
+3. If a service principal is preferred, create one and grant it access to the app.
+4. Is there an IP allowlist or private endpoint on the container app?
+5. What artifact root is configured, and does the client need storage credentials?

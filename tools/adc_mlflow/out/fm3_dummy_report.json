@@ -1,0 +1,11 @@
+{
+  "note": "synthetic smoke test, not a real evaluation",
+  "classes": [
+    "FM1",
+    "FM2",
+    "FM3",
+    "FM4"
+  ],
+  "embedding_dim": 64,
+  "seed": 7
+}
