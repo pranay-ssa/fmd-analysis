@@ -42,13 +42,18 @@ def main() -> None:
             f"  run {r.info.run_id[:8]} status={r.info.status} "
             f"program={r.data.tags.get('program')} family={r.data.tags.get('model_family')}"
         )
+    if not runs:
+        raise SystemExit(f"no runs in experiment {EXPERIMENT}")
 
     versions = client.search_model_versions(f"name='{MODEL_NAME}'")
-    if not versions:
-        raise SystemExit(f"no registered versions for {MODEL_NAME}")
-    latest = max(versions, key=lambda v: int(v.version))
-    model_uri = f"models:/{MODEL_NAME}/{latest.version}"
-    print(f"registry    {MODEL_NAME} has {len(versions)} version(s), latest={latest.version}")
+    if versions:
+        latest = max(versions, key=lambda v: int(v.version))
+        model_uri = f"models:/{MODEL_NAME}/{latest.version}"
+        print(f"registry    {MODEL_NAME} has {len(versions)} version(s), latest={latest.version}")
+    else:
+        latest_run = runs[0].info.run_id
+        model_uri = f"runs:/{latest_run}/model"
+        print(f"registry    no versions for {MODEL_NAME}; loading the run artifact instead")
 
     model = mlflow.pyfunc.load_model(model_uri)
     rng = np.random.default_rng(11)

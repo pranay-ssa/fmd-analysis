@@ -34,31 +34,60 @@ The client does not fail fast on a bad or missing credential: a `search_experime
 call hung for over three minutes instead of raising, so classify the endpoint with
 `mlflow_preflight.py` first rather than waiting on it.
 
-Open points with their side: whether the artifact store is readable from outside their
-network (it worked for this small model through the server), and whether runs should be
-registered through the client or logged raw and registered through the console's
-promote action. This run registered client side.
+Open points with their side: an approved FMD training set with its name and digest
+before any run can be linked, the exact meaning of their "fmd" tag, and who links,
+reviews and accepts runs. The registration question is answered: not the client, the
+console registers on accept (see the lineage section below).
 
-ADC console (sandbox, in use): `https://armor-adc-sandbox.intuceo.com/`
-
-That host is the console (Next.js, v1.5.0-dev.6), not an MLflow tracking server. It calls
+ADC console (sandbox, in use): `https://armor-adc-sandbox.intuceo.com/`. That host is the
+console (Next.js, v1.5.0-dev.6), not an MLflow tracking server. It calls
 `backend.jollyfield-14c43d38.westus.azurecontainerapps.io` ("ARMOR AVP Pipeline API", 169 routes),
-which reads MLflow server side. `/api/2.0/mlflow/*` returns 404 on both hosts, and no
-`mlflow.*.intuceo.com` or `mlflow.jollyfield-...` hostname resolves, so the tracking server is not
-published. The real tracking URI is returned by `GET /api/system/settings`, and the console page
-that shows it (`/settings`) is restricted to the `pipeline_admin` role.
+which reads MLflow server side. `/api/2.0/mlflow/*` returns 404 on both hosts. The real
+tracking URI is returned by `GET /api/system/settings`, and the console page that shows it
+(`/settings`) is restricted to the `pipeline_admin` role; by 8 December the MLflow host itself
+answers directly, so the console is not needed to reach it.
 
-Earlier (dead) endpoint: `https://mlflow.politesky-d58cb904.westus.azurecontainerapps.io/`
-TLS completed with a valid Azure certificate but no HTTP response came back on 443 or 80, so the
-replica behind the ingress was not serving.
+## Lineage workflow, decoded 2026-12-08
 
+The console is release-centric. A "training set" is a dataset release built from
+accepted CVAT tasks (`POST /api/datasets/releases`, then `freeze`, then `approve`), and
+every run is linked to one (`POST /api/datasets/releases/{name}/runs` with `run_id`).
+The Lineage view (`/handoff`) then compares each linked run against the release and
+flags a digest mismatch. So an unlinked run appears nowhere in the console, whatever
+its tags say. The API contract is readable without a session at
+`https://backend.jollyfield-14c43d38.westus.azurecontainerapps.io/api/openapi.json`.
+
+The validated ARMOR run (`bc95fb3a...`, experiment `ARMOR-Training-Lineage-Test`) shows
+the required shape:
+
+- tags `adc.release.name` and `adc.release.digest` (64 lowercase hex), plus their own
+  `purpose`, `training_type` and `environment`;
+- params `model_name` and `dataset_release`;
+- the model as a RUN ARTIFACT at `model/` with `MLmodel`, `conda.yaml`,
+  `python_env.yaml`, `python_model.pkl`, `requirements.txt` and the input examples;
+- status `FINISHED`.
+
+Two traps this exposed in our first push:
+
+- `mlflow.pyfunc.log_model` under MLflow 3 records a logged-model entity, not a run
+  artifact, so the run showed only `reports`. The model is now saved to a directory
+  and uploaded with `mlflow.log_artifacts(..., artifact_path="model")`.
+- Client-side registration is wrong for this flow: ARMOR registers the version when a
+  reviewer accepts the run. `FMD_REGISTER=1` is now opt-in and off by default.
+
+`ADC_RELEASE_NAME` and `ADC_RELEASE_DIGEST` are threaded into the tags and the
+`dataset_release` param when set, and the script refuses a digest that is not 64 hex
+characters. Without them it produces a shape check that cannot be linked.
+
+Runs so far: `6d728589...` (wrong shape, registered client side) and `e931b31d...`
+(correct shape, no registration), both in experiment `FMD_Model_Development` (id 80).
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `log_dummy_fmd.py` | Logs a dummy FM3 head: params, metrics, artifact, signature, input example, then registers it |
-| `verify_dummy_fmd.py` | Reads the run and the registry version back, loads the model by URI, predicts |
+| `log_dummy_fmd.py` | Logs a dummy FM3 head in the ADC shape: `model/` artifact with `MLmodel`, `model_name` param, optional `adc.release.*` tags, no client-side registration by default |
+| `verify_dummy_fmd.py` | Reads the run back and loads the model from the registry or, when nothing is registered, from `runs:/<id>/model` |
 | `mlflow_preflight.py` | Classifies any candidate tracking URI in one command, standard library only |
 
 ## Check the URI before writing or running anything

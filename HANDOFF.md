@@ -58,6 +58,10 @@ on this list; see State worth carrying.
 
 ## Parked on other people
 
+- **An FMD training set in ADC.** Needed before any FMD run can be linked: the console
+  builds a training set from accepted annotation tasks, freezes it, and issues the name
+  and digest the run must carry. Ask them to create it, or for the role to create it
+  ourselves, and which accepted tasks it should cover.
 - **Part 2's augmented arm.** No owner, no staging, not launched. It runs when the
   lead asks for part 2. The baseline it mirrors is measured.
 - **The 200-picture unlabelled batch.** Staged and parked on the client at
@@ -71,16 +75,17 @@ on this list; see State worth carrying.
 
 ## State worth carrying
 
-- **The ADC MLflow push works (8 December).** Experiment `FMD_Model_Development`
-  (id 80) on their server holds run `6d728589a6af40b3936bc960f7915240`: FINISHED, tags
-  `program:FMD` and `model_family:FM3`, placeholder metrics marked as such, artifact
-  uploaded, and model `FMD_FM3_Dummy` version 1 READY and linked to the run. The
-  verifier loaded `models:/FMD_FM3_Dummy/1` back from their server and predicted. The
-  service account is `armor-service`; its password lives in the environment and in no
-  tracked file. Two points still open with their side: whether registration should go
-  through the console rather than the client (this run registered client side), and
-  whether their artifact store is reachable from outside their network. Record:
-  `tools/adc_mlflow/README.md`.
+- **The ADC MLflow push works, and the lineage shape is now correct (8 December).**
+  Experiment `FMD_Model_Development` (id 80) holds two smoke runs. `e931b31d...` is the
+  corrected one: FINISHED, `model/` artifact with `MLmodel`, `model_name` parameter, no
+  client-side registration, loadable through `runs:/e931b31d.../model`. `6d728589...`
+  was logged before their steps were known and registered a version client side. The
+  console is release-centric: a training set is a frozen release of accepted CVAT
+  tasks with a split and a 64-character digest, runs are linked to one, and the
+  Lineage view compares the run's `adc.release.*` tags against it. So no FMD run can
+  appear in the console until an FMD training set exists. Walkthrough for their side
+  and the question list: `docs/reference/adc_lineage_walkthrough_20261208.md`; technical
+  record: `tools/adc_mlflow/README.md`.
 
 - **Experiment 2 part 2 baseline is measured.** Stock `yolo26n` on the frozen OOI7
   split, 100 epochs, test 1,526 pictures and 18,277 instances: mAP50-95 0.2529,
