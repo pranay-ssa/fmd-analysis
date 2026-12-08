@@ -8,28 +8,36 @@ where: tools/adc_mlflow/README.md
 
 # ADC MLflow integration
 
-Status (re-probed 2026-12-08): the ADC MLflow host is up and answering as MLflow 3.x
-(`uvicorn`). `GET /` redirects to `/login`, and the REST path returns `401 Invalid
-credentials.` for anonymous, wrong basic-auth and bearer requests alike. The host is
-healthy, so `mlflow.server.auth` is the only thing standing in the way: we have no
-account yet and the request is with their admin.
+Status (2026-12-08): **the push works.** An MLflow account exists (`armor-service`) and
+the smoke test landed on their server: experiment `FMD_Model_Development` (id 80), run
+`6d728589a6af40b3936bc960f7915240`, status FINISHED, tags `program:FMD`,
+`model_family:FM3`, `metrics_kind:placeholder-smoke-test`, model `FMD_FM3_Dummy`
+version 1 READY. The verifier loaded `models:/FMD_FM3_Dummy/1` back from their server
+and predicted four classes, and the artifact `reports/fm3_dummy_report.json` is on the
+run.
 
-The client path is proven on a local MLflow 3.18.0 server: `log_dummy_fmd.py` creates
-experiment `FMD_Model_Development`, logs the run with its params, placeholder metrics,
-tags and artifact, and registers `FMD_FM3_Dummy` version 1; `verify_dummy_fmd.py` loads
-`models:/FMD_FM3_Dummy/1` back and predicts. The same two commands point at ADC the
-moment the account exists:
+The endpoint is `https://mlflow.politesky-d58cb904.westus.azurecontainerapps.io`,
+MLflow 3.x (`uvicorn`) behind `mlflow.server.auth`. It was dead on 3 December (TLS
+completed, no HTTP answer) and came back by 8 December.
+
+Credentials are read from `MLFLOW_TRACKING_USERNAME` and `MLFLOW_TRACKING_PASSWORD`.
+They are never written into this repository:
 
 ```bash
 export MLFLOW_TRACKING_URI=https://mlflow.politesky-d58cb904.westus.azurecontainerapps.io
-export MLFLOW_TRACKING_USERNAME=...      # from their admin, never committed
+export MLFLOW_TRACKING_USERNAME=...
 export MLFLOW_TRACKING_PASSWORD=...
 python log_dummy_fmd.py && python verify_dummy_fmd.py
 ```
 
-The client does not fail fast on the anonymous path: a `search_experiments` call hung
-for over three minutes instead of raising, so classify the endpoint with
-`mlflow_preflight.py` before logging rather than waiting on it.
+The client does not fail fast on a bad or missing credential: a `search_experiments`
+call hung for over three minutes instead of raising, so classify the endpoint with
+`mlflow_preflight.py` first rather than waiting on it.
+
+Open points with their side: whether the artifact store is readable from outside their
+network (it worked for this small model through the server), and whether runs should be
+registered through the client or logged raw and registered through the console's
+promote action. This run registered client side.
 
 ADC console (sandbox, in use): `https://armor-adc-sandbox.intuceo.com/`
 

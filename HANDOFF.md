@@ -58,12 +58,6 @@ on this list; see State worth carrying.
 
 ## Parked on other people
 
-- **ADC MLflow account.** The ADC tracking server is live and healthy again (re-probed
-  8 December, MLflow 3.x, `uvicorn`), behind basic auth: anonymous, wrong basic-auth
-  and bearer requests all get `401 Invalid credentials.` We need an account from their
-  admin with EDIT on experiment `FMD_Model_Development` and on model `FMD_FM3_Dummy`.
-  The client path is proven end to end on a local MLflow 3.18.0 server, so the push is
-  one command once the account exists. Record: `tools/adc_mlflow/README.md`.
 - **Part 2's augmented arm.** No owner, no staging, not launched. It runs when the
   lead asks for part 2. The baseline it mirrors is measured.
 - **The 200-picture unlabelled batch.** Staged and parked on the client at
@@ -76,6 +70,17 @@ on this list; see State worth carrying.
   requester asks for the Excel flow.
 
 ## State worth carrying
+
+- **The ADC MLflow push works (8 December).** Experiment `FMD_Model_Development`
+  (id 80) on their server holds run `6d728589a6af40b3936bc960f7915240`: FINISHED, tags
+  `program:FMD` and `model_family:FM3`, placeholder metrics marked as such, artifact
+  uploaded, and model `FMD_FM3_Dummy` version 1 READY and linked to the run. The
+  verifier loaded `models:/FMD_FM3_Dummy/1` back from their server and predicted. The
+  service account is `armor-service`; its password lives in the environment and in no
+  tracked file. Two points still open with their side: whether registration should go
+  through the console rather than the client (this run registered client side), and
+  whether their artifact store is reachable from outside their network. Record:
+  `tools/adc_mlflow/README.md`.
 
 - **Experiment 2 part 2 baseline is measured.** Stock `yolo26n` on the frozen OOI7
   split, 100 epochs, test 1,526 pictures and 18,277 instances: mAP50-95 0.2529,
