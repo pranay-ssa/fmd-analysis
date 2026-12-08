@@ -33,13 +33,13 @@ GROUP_BY_CODE = {
     "P1_COC": "Lens presentation tags",
     "P2_FOV": "Lens presentation tags",
     "P1_PPM": "Lens presentation tags",
-    "class_bubble": "OOI tags",
-    "class_bubble_cluster": "OOI tags",
-    "class_wet_package": "OOI tags",
-    "class_foreign_matter": "OOI tags with Size tag",
-    "class_fiber": "OOI tags with Size tag",
-    "class_hema": "OOI tags with Size tag",
-    "class_extraneous_polymer": "OOI tags with Size tag",
+    "P2_BB": "OOI tags",
+    "P2_BC": "OOI tags",
+    "P2_WP": "OOI tags",
+    "P3_FM": "OOI tags with Size tag",
+    "P3_FIB": "OOI tags with Size tag",
+    "P3_HE": "OOI tags with Size tag",
+    "P3_EP": "OOI tags with Size tag",
 }
 
 CODE_ORDER = [
@@ -53,13 +53,13 @@ CODE_ORDER = [
     "P1_COC",
     "P2_FOV",
     "P1_PPM",
-    "class_bubble",
-    "class_bubble_cluster",
-    "class_wet_package",
-    "class_foreign_matter",
-    "class_fiber",
-    "class_hema",
-    "class_extraneous_polymer",
+    "P2_BB",
+    "P2_BC",
+    "P2_WP",
+    "P3_FM",
+    "P3_FIB",
+    "P3_HE",
+    "P3_EP",
 ]
 
 # Reader order: the classes that can appear in a pass picture come first. Bubble
@@ -67,11 +67,11 @@ CODE_ORDER = [
 # are fail classes. The group blocks stay contiguous so the reader sees each
 # group name once.
 PASS_ORDER = [
-    "class_bubble",
-    "class_foreign_matter",
-    "class_fiber",
-    "class_hema",
-    "class_extraneous_polymer",
+    "P2_BB",
+    "P3_FM",
+    "P3_FIB",
+    "P3_HE",
+    "P3_EP",
 ]
 READER_ORDER = PASS_ORDER + [
     "P1_MPP",
@@ -84,33 +84,67 @@ READER_ORDER = PASS_ORDER + [
     "P1_COC",
     "P2_FOV",
     "P1_PPM",
-    "class_bubble_cluster",
-    "class_wet_package",
+    "P2_BC",
+    "P2_WP",
 ]
 
 PASS_CLASS = {
-    "class_bubble": "Pass",
-    "class_foreign_matter": "Pass if untagged",
-    "class_fiber": "Pass if untagged",
-    "class_hema": "Pass if untagged",
-    "class_extraneous_polymer": "Pass if untagged",
+    "P2_BB": "Pass",
+    "P3_FM": "Pass if untagged",
+    "P3_FIB": "Pass if untagged",
+    "P3_HE": "Pass if untagged",
+    "P3_EP": "Pass if untagged",
 }
 
 GATED_CLASSES = [
-    "class_foreign_matter",
-    "class_fiber",
-    "class_extraneous_polymer",
-    "class_hema",
+    "P3_FM",
+    "P3_FIB",
+    "P3_EP",
+    "P3_HE",
 ]
 
 GATE_BY_CLASS = {
-    "class_foreign_matter": "gate_foreign_matter",
-    "class_fiber": "gate_fiber",
-    "class_extraneous_polymer": "gate_extraneous_polymer",
-    "class_hema": "gate_hema",
+    "P3_FM": "gate_foreign_matter",
+    "P3_FIB": "gate_fiber",
+    "P3_EP": "gate_extraneous_polymer",
+    "P3_HE": "gate_hema",
 }
 
 EXCLUDED_ORDER = ["P1_EBC", "P1_LR", "P1_TL", "P2_BSC", "P2_DS", "P1_SG"]
+
+# The seven object classes, as codes. Used to tell a lens condition from an object
+# class without relying on a name prefix.
+OBJECT_CODES = ["P2_BB", "P2_BC", "P2_WP", "P3_FM", "P3_FIB", "P3_HE", "P3_EP"]
+
+# Older tables and prediction files name the object columns class_bubble and so on.
+# Read either naming; write codes.
+LEGACY_TO_CODE = {
+    "class_bubble": "P2_BB",
+    "class_bubble_cluster": "P2_BC",
+    "class_wet_package": "P2_WP",
+    "class_foreign_matter": "P3_FM",
+    "class_fiber": "P3_FIB",
+    "class_hema": "P3_HE",
+    "class_extraneous_polymer": "P3_EP",
+}
+
+# Gate column -> the class code it belongs to.
+GATE_CLASS = {gate: code for code, gate in GATE_BY_CLASS.items()}
+
+
+def _canon(column: str) -> str:
+    return LEGACY_TO_CODE.get(column, column)
+
+
+def _canon_rows(rows: list[dict[str, str]]) -> list[dict[str, str]]:
+    """Rename legacy class_* keys to codes. Refuse a table that carries both namings."""
+    out = []
+    for row in rows:
+        mapped = {_canon(k): v for k, v in row.items()}
+        if len(mapped) != len(row):
+            raise ValueError("table carries both a legacy class name and its code")
+        out.append(mapped)
+    return out
 
 
 def _read_csv(path: Path) -> list[dict[str, str]]:
@@ -126,15 +160,15 @@ def pass_fail_verdicts(columns, y_true, y_score, gate, gated, cut: float = 0.5):
     """Return one truth and one predicted verdict per test picture."""
     idx = {c: i for i, c in enumerate(columns)}
     gidx = {g: i for i, g in enumerate(gated)}
-    gate_class = {g: "class_" + g[len("gate_"):] for g in gated}
-    lens = [c for c in columns if not c.startswith("class_")]
+    gate_class = {g: GATE_CLASS[g] for g in gated}
+    lens = [c for c in columns if c not in OBJECT_CODES]
 
     def truth_fail(i: int) -> bool:
         if any(y_true[i, idx[c]] >= 0.5 for c in lens):
             return True
-        if y_true[i, idx["class_bubble_cluster"]] >= 0.5:
+        if y_true[i, idx["P2_BC"]] >= 0.5:
             return True
-        if y_true[i, idx["class_wet_package"]] >= 0.5:
+        if y_true[i, idx["P2_WP"]] >= 0.5:
             return True
         return any(
             y_true[i, idx[gate_class[g]]] >= 0.5 and gate[i, gidx[g]] == 1
@@ -144,9 +178,9 @@ def pass_fail_verdicts(columns, y_true, y_score, gate, gated, cut: float = 0.5):
     def pred_fail(i: int) -> bool:
         if any(y_score[i, idx[c]] >= cut for c in lens):
             return True
-        if y_score[i, idx["class_bubble_cluster"]] >= cut:
+        if y_score[i, idx["P2_BC"]] >= cut:
             return True
-        if y_score[i, idx["class_wet_package"]] >= cut:
+        if y_score[i, idx["P2_WP"]] >= cut:
             return True
         return any(y_score[i, idx[gate_class[g]]] >= cut for g in gated)
 
@@ -167,8 +201,8 @@ def compute_pass_fail(columns, y_true, y_score, gate, gated, per_class, cut: flo
     """
     idx = {c: i for i, c in enumerate(columns)}
     gidx = {g: i for i, g in enumerate(gated)}
-    gate_class = {g: "class_" + g[len("gate_"):] for g in gated}
-    lens = [c for c in columns if not c.startswith("class_")]
+    gate_class = {g: GATE_CLASS[g] for g in gated}
+    lens = [c for c in columns if c not in OBJECT_CODES]
 
     actual, predicted = verdicts if verdicts is not None else pass_fail_verdicts(
         columns, y_true, y_score, gate, gated, cut
@@ -198,13 +232,13 @@ def compute_pass_fail(columns, y_true, y_score, gate, gated, per_class, cut: flo
         ),
         (
             "Bubble Cluster",
-            sum(1 for i in range(n) if actual[i] and y_true[i, idx["class_bubble_cluster"]] >= 0.5),
-            sum(1 for i in range(n) if predicted[i] and y_score[i, idx["class_bubble_cluster"]] >= cut),
+            sum(1 for i in range(n) if actual[i] and y_true[i, idx["P2_BC"]] >= 0.5),
+            sum(1 for i in range(n) if predicted[i] and y_score[i, idx["P2_BC"]] >= cut),
         ),
         (
             "Wet Package",
-            sum(1 for i in range(n) if actual[i] and y_true[i, idx["class_wet_package"]] >= 0.5),
-            sum(1 for i in range(n) if predicted[i] and y_score[i, idx["class_wet_package"]] >= cut),
+            sum(1 for i in range(n) if actual[i] and y_true[i, idx["P2_WP"]] >= 0.5),
+            sum(1 for i in range(n) if predicted[i] and y_score[i, idx["P2_WP"]] >= cut),
         ),
     ]
     for g in gated:
@@ -314,8 +348,10 @@ def load_data() -> dict:
     meta = json.loads((SPLIT_DIR / "meta.json").read_text(encoding="utf-8"))
     pred = np.load(RESULTS_DIR / "predictions.npz", allow_pickle=False)
     rule_all = metrics["thresholds"]
+    if isinstance(rule_all.get("per_class"), dict):
+        rule_all["per_class"] = {_canon(k): v for k, v in rule_all["per_class"].items()}
 
-    columns = [str(c) for c in pred["columns"].tolist()]
+    columns = [_canon(str(c)) for c in pred["columns"].tolist()]
     y_true = pred["test_true"]
     y_score = pred["test_score"]
     test_pictures = int(y_true.shape[0])
@@ -328,7 +364,7 @@ def load_data() -> dict:
     if set(columns) != set(CODE_ORDER):
         raise ValueError("column set does not match the workbook order")
 
-    per_class = metrics["per_class"]
+    per_class = {_canon(k): v for k, v in metrics["per_class"].items()}
     rows: list[dict] = []
     for code in CODE_ORDER:
         index = columns.index(code)
@@ -420,7 +456,7 @@ def load_data() -> dict:
         columns, y_true, y_score, per_class, verdicts[0], verdicts[1]
     )
 
-    split_rows = _read_csv(SPLIT_DIR / "labels_17.csv")
+    split_rows = _canon_rows(_read_csv(SPLIT_DIR / "labels_17.csv"))
     keys = {row["md5"] for row in split_rows}
     model_columns = [c for c in split_rows[0] if c not in ("md5", "image_path", "split")]
     if len(model_columns) != 17:

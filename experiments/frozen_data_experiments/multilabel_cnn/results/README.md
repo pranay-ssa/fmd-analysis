@@ -2,11 +2,17 @@
 title: Results
 date: 2026-11-20
 type: reference
-status: active
+status: superseded
 where: experiments/frozen_data_experiments/multilabel_cnn/results/README.md
 ---
 
 # Results
+
+> **Superseded 2026-12-07.** This workbook has not been rebuilt since 20 November
+> and fails both its verifier and the hygiene checker, so it is not quoted. The
+> current record for this head is `../multilabel_lp10/results/frozen_lp10_results.xlsx`.
+> The run itself is unchanged and its numbers still stand in
+> `../runs/20261119_resnet50_224_seed42/results/`; only the workbook is retired.
 
 Pulled from the VM after the frozen 17-class run. No weights.
 

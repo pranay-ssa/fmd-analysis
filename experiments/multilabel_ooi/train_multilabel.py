@@ -32,6 +32,13 @@ Column groups and switches:
                        --gated-target is ignored in this mode, --pos-weight
                        defaults to on, and the threshold grid extends to 0.99
                        when the maximum lands on 0.95.
+  --columns lp10       Experiment 2 part 1: the ten lens-presentation columns
+                       alone, on the 24 November LP head split (9,199 rows).
+                       No object column, no gate, no pass/fail verdict: the
+                       read is per-class counts, precision, recall, F1, AUPRC
+                       and AUROC at 0.5 and at the validation-chosen cut.
+                       --gated-target is ignored and --pos-weight defaults to
+                       on, the delivered Experiment 1 recipe.
   --table PATH         label table to read. Defaults per mode to the v8 table
                        for ooi/combined and the Exp 3.1 table for gate4, so an
                        existing command is unchanged.
@@ -195,25 +202,64 @@ GATE4_EXPECTED_POSITIVES = {
 FROZEN17_COLUMNS = [
     "P1_MPP", "P1_ML", "P2_LOC", "P2_DC", "P1_NL", "P1_FL", "P2_LD", "P1_COC",
     "P2_FOV", "P1_PPM",
-    "class_bubble", "class_bubble_cluster", "class_foreign_matter", "class_fiber",
-    "class_wet_package", "class_hema", "class_extraneous_polymer",
+    "P2_BB", "P2_BC", "P3_FM", "P3_FIB", "P2_WP", "P3_HE", "P3_EP",
 ]
+
+# Tables written before 24 November name the object columns class_bubble and so on.
+# Both namings are read; the model always sees codes.
+FROZEN17_LEGACY = {
+    "class_bubble": "P2_BB",
+    "class_bubble_cluster": "P2_BC",
+    "class_wet_package": "P2_WP",
+    "class_foreign_matter": "P3_FM",
+    "class_fiber": "P3_FIB",
+    "class_hema": "P3_HE",
+    "class_extraneous_polymer": "P3_EP",
+}
+
+
+def frozen17_canon(column):
+    return FROZEN17_LEGACY.get(column, column)
+
+
 FROZEN17_TABLE = ROOT / "experiments/frozen_data_experiments/splits/frozen_70_15_15_20261119/labels_17.csv"
 FROZEN17_SPLIT = FROZEN17_TABLE.parent / "split.csv"
 FROZEN17_GATES = FROZEN17_TABLE.parent / "gates_4.csv"
+# These are the 19 November split's counts. A table whose folder carries its own
+# meta.json is checked against that file instead, so a newer split validates itself.
 FROZEN17_EXPECTED_SPLIT = {"train": 9537, "val": 2049, "test": 2045}
 FROZEN17_EXPECTED_TOTAL = {
     "P1_MPP": 1427, "P1_ML": 1511, "P2_LOC": 1570, "P2_DC": 1991,
     "P1_NL": 721, "P1_FL": 586, "P2_LD": 2124, "P1_COC": 816,
     "P2_FOV": 222, "P1_PPM": 1055,
-    "class_bubble": 9771, "class_bubble_cluster": 4989,
-    "class_foreign_matter": 2366, "class_fiber": 1394,
-    "class_wet_package": 813, "class_hema": 337,
-    "class_extraneous_polymer": 1017,
+    "P2_BB": 9771, "P2_BC": 4989,
+    "P3_FM": 2366, "P3_FIB": 1394,
+    "P2_WP": 813, "P3_HE": 337,
+    "P3_EP": 1017,
 }
 FROZEN17_GATE_TOTAL = {
     "gate_foreign_matter": 1400, "gate_fiber": 1304,
     "gate_extraneous_polymer": 1013, "gate_hema": 337,
+}
+
+# --------------------------- Experiment 2 part 1, --columns lp10
+# The lens-presentation head on its own: ten columns, the 24 November split,
+# no object column, no size gate, no pass/fail verdict. The rows are the
+# pictures that carry at least one LP tag; the split is the 17-column
+# assignment with the object columns removed, so a picture keeps its side.
+LP10_COLUMNS = [
+    "P1_MPP", "P1_ML", "P2_LOC", "P2_DC", "P1_NL",
+    "P1_FL", "P2_LD", "P1_COC", "P2_FOV", "P1_PPM",
+]
+LP10_TABLE = (ROOT / "experiments/frozen_data_experiments/splits/"
+                    "frozen_70_15_15_20261124_lp10/labels_10.csv")
+# Built-in fallback, taken from the split's own meta.json on 24 November. A
+# table whose folder carries meta.json is checked against that file instead.
+LP10_EXPECTED_SPLIT = {"train": 6446, "val": 1397, "test": 1356}
+LP10_EXPECTED_TOTAL = {
+    "P1_MPP": 1427, "P1_ML": 1514, "P2_LOC": 1570, "P2_DC": 1991,
+    "P1_NL": 721, "P1_FL": 586, "P2_LD": 2124, "P1_COC": 816,
+    "P2_FOV": 222, "P1_PPM": 1055,
 }
 
 # AP floor for a constant score is prevalence, frozen in the OOI point 4 map.
@@ -285,6 +331,8 @@ def read_table(columns_mode="ooi", table=None, expect_counts=True):
         return read_cond15_table(Path(table) if table else COND15_TABLE, expect_counts)
     if columns_mode == "frozen17":
         return read_frozen17_table(Path(table) if table else FROZEN17_TABLE, expect_counts)
+    if columns_mode == "lp10":
+        return read_lp10_table(Path(table) if table else LP10_TABLE, expect_counts)
 
     table = Path(table) if table else TABLE
     table_md5 = md5_of(table)
@@ -458,6 +506,27 @@ def read_cond15_table(table, expect_counts=True):
     return rows
 
 
+def frozen17_expected(table):
+    """Counts to assert for a frozen17 table.
+
+    A table whose folder carries its own meta.json is checked against that file, so a
+    newer split validates itself. The built-in counts are the 19 November split's, the
+    one the trainer is pointed at by default.
+    """
+    meta_path = Path(table).parent / "meta.json"
+    if meta_path.is_file():
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        if {"split_counts", "class_totals", "gate_totals"} <= set(meta):
+            return {
+                "split": {s: int(meta["split_counts"][s]) for s in ("train", "val", "test")},
+                "totals": {frozen17_canon(k): int(v) for k, v in meta["class_totals"].items()},
+                "gates": {k: int(v) for k, v in meta["gate_totals"].items()},
+                "source": str(meta_path),
+            }
+    return {"split": FROZEN17_EXPECTED_SPLIT, "totals": FROZEN17_EXPECTED_TOTAL,
+            "gates": FROZEN17_GATE_TOTAL, "source": "built-in 19 November counts"}
+
+
 def read_frozen17_table(table, expect_counts=True):
     """Read the frozen 17-column table and its four gate flags.
 
@@ -474,6 +543,11 @@ def read_frozen17_table(table, expect_counts=True):
         raw = list(csv.DictReader(fh))
     if not raw:
         raise SystemExit(f"empty frozen17 table: {table}")
+    # Accept a table using either the code names or the pre-24-November class_* names.
+    legacy_hit = [c for c in raw[0] if c in FROZEN17_LEGACY]
+    if legacy_hit:
+        print(f"frozen17 table uses legacy column names; reading them as codes: {', '.join(legacy_hit)}")
+        raw = [{frozen17_canon(k): v for k, v in record.items()} for record in raw]
     required = ["md5", "image_path", "split"] + FROZEN17_COLUMNS
     missing = [c for c in required if c not in raw[0]]
     if missing:
@@ -505,12 +579,14 @@ def read_frozen17_table(table, expect_counts=True):
     print(f"frozen17 table: {table} md5 {md5_of(table)}")
     print(f"rows: {len(rows)}: " + " / ".join(f"{counts[s]} {s}" for s in ("train", "val", "test")))
     if expect_counts:
-        _expect("frozen17 rows", len(rows), sum(FROZEN17_EXPECTED_SPLIT.values()))
-        for side, want in FROZEN17_EXPECTED_SPLIT.items():
+        expected = frozen17_expected(table)
+        print(f"frozen17 expected counts from: {expected['source']}")
+        _expect("frozen17 rows", len(rows), sum(expected["split"].values()))
+        for side, want in expected["split"].items():
             _expect(f"frozen17 {side} rows", counts[side], want)
-        for column, want in FROZEN17_EXPECTED_TOTAL.items():
+        for column, want in expected["totals"].items():
             _expect(f"frozen17 {column} total", sum(r[column] for r in rows), want)
-        for column, want in FROZEN17_GATE_TOTAL.items():
+        for column, want in expected["gates"].items():
             j = GATE_ORDER.index(column)
             _expect(f"frozen17 {column} total", sum(r["gate"][j] for r in rows), want)
         split_path = table.parent / "split.csv"
@@ -527,6 +603,77 @@ def read_frozen17_table(table, expect_counts=True):
     return rows
 
 
+def lp10_expected(table):
+    """The per-split and per-column counts this table must match.
+
+    The head split's folder carries meta.json, so a rebuilt split validates
+    itself; the built-in 24 November counts are the fallback.
+    """
+    meta_path = Path(table).parent / "meta.json"
+    if meta_path.is_file():
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        if {"split_counts", "class_totals"} <= set(meta):
+            return {
+                "split": {s: int(meta["split_counts"][s]) for s in ("train", "val", "test")},
+                "totals": {k: int(v) for k, v in meta["class_totals"].items()},
+                "source": str(meta_path),
+            }
+    return {"split": LP10_EXPECTED_SPLIT, "totals": LP10_EXPECTED_TOTAL,
+            "source": "built-in 24 November counts"}
+
+
+def read_lp10_table(table, expect_counts=True):
+    """Read the LP-head table: md5, image_path, split, then the ten columns.
+
+    No gate table and no object column: this head has nothing to size and no
+    pass/fail rule to feed. The split is the 17-column assignment, so split.csv
+    beside the table must agree picture for picture.
+    """
+    table = Path(table)
+    if not table.is_file():
+        raise SystemExit(f"lp10 label table not found: {table}")
+    with open(table, newline="", encoding="utf-8") as fh:
+        raw = list(csv.DictReader(fh))
+    if not raw:
+        raise SystemExit(f"empty lp10 table: {table}")
+    required = ["md5", "image_path", "split"] + LP10_COLUMNS
+    missing = [c for c in required if c not in raw[0]]
+    if missing:
+        raise SystemExit(f"lp10 table missing columns: {missing}")
+
+    rows = []
+    for record in raw:
+        row = {"picture_md5": record["md5"], "split": record["split"],
+               "image_path": record["image_path"], "gate": []}
+        for column in LP10_COLUMNS:
+            row[column] = int(record[column])
+        rows.append(row)
+
+    counts = Counter(r["split"] for r in rows)
+    print(f"lp10 table: {table} md5 {md5_of(table)}")
+    print(f"rows: {len(rows)}: " + " / ".join(f"{counts[s]} {s}" for s in ("train", "val", "test")))
+    if expect_counts:
+        expected = lp10_expected(table)
+        print(f"lp10 expected counts from: {expected['source']}")
+        _expect("lp10 rows", len(rows), sum(expected["split"].values()))
+        for side, want in expected["split"].items():
+            _expect(f"lp10 {side} rows", counts[side], want)
+        for column, want in expected["totals"].items():
+            _expect(f"lp10 {column} total", sum(r[column] for r in rows), want)
+        split_path = table.parent / "split.csv"
+        if split_path.is_file():
+            with open(split_path, newline="", encoding="utf-8") as fh:
+                split_of = {r["md5"]: r["split"] for r in csv.DictReader(fh)}
+            _expect("lp10 split rows", len(split_of), len(rows))
+            disagreed = [r["picture_md5"] for r in rows
+                         if split_of.get(r["picture_md5"]) != r["split"]]
+            _expect("rows disagreeing with split.csv", len(disagreed), 0)
+        print("lp10 train positives: "
+              + ", ".join(f"{c}={sum(r[c] for r in rows if r['split'] == 'train')}"
+                          for c in LP10_COLUMNS))
+    return rows
+
+
 def output_columns(columns_mode):
     """The model's output columns, in fixed order, for one column group."""
     if columns_mode == "ooi":
@@ -539,6 +686,8 @@ def output_columns(columns_mode):
         return list(COND15_COLUMNS)
     if columns_mode == "frozen17":
         return list(FROZEN17_COLUMNS)
+    if columns_mode == "lp10":
+        return list(LP10_COLUMNS)
     raise SystemExit(f"unknown columns mode {columns_mode}")
 
 
@@ -571,6 +720,23 @@ def build_rows(raw, columns_mode, gated_target, with_paths=True):
             row = {"md5": record["picture_md5"], "split": record["split"],
                    "truth": list(values), "target": list(values),
                    "gate": list(record.get("gate", [0, 0, 0, 0]))}
+            if with_paths:
+                row["image_path"] = record.get("image_path")
+            rows.append(row)
+        if with_paths:
+            missing = [r["md5"] for r in rows if not r["image_path"]]
+            if missing:
+                raise SystemExit(f"{len(missing)} rows have no image path, first {missing[0]}")
+        return rows, columns
+    if columns_mode == "lp10":
+        # Ten lens columns, nothing to swap and no gate vector: truth and
+        # target are the same row. The gate slot is empty on purpose so a reader
+        # cannot mistake this arm for a size arm.
+        rows = []
+        for record in raw:
+            values = [record[c] for c in LP10_COLUMNS]
+            row = {"md5": record["picture_md5"], "split": record["split"],
+                   "truth": list(values), "target": list(values), "gate": []}
             if with_paths:
                 row["image_path"] = record.get("image_path")
             rows.append(row)
@@ -655,6 +821,20 @@ def labels_report(raw, args):
             te = sum(int(r["gate"][j]) for r in raw if r["split"] == "test")
             print(f"  {gate:24s} {total:6d} {tr:6d} {va:5d} {te:5d}")
         print(f"model outputs ({len(FROZEN17_COLUMNS)}): {', '.join(FROZEN17_COLUMNS)}")
+        return
+    if args.columns == "lp10":
+        counts = Counter(r["split"] for r in raw)
+        print(f"lp10 rows: {len(raw)}: {counts['train']} train / "
+              f"{counts['val']} val / {counts['test']} test")
+        print("  column                      total  train   val  test")
+        for column in LP10_COLUMNS:
+            total = sum(int(r[column]) for r in raw)
+            tr = sum(int(r[column]) for r in raw if r["split"] == "train")
+            va = sum(int(r[column]) for r in raw if r["split"] == "val")
+            te = sum(int(r[column]) for r in raw if r["split"] == "test")
+            print(f"  {column:24s} {total:6d} {tr:6d} {va:5d} {te:5d}")
+        print(f"model outputs ({len(LP10_COLUMNS)}): {', '.join(LP10_COLUMNS)}")
+        print("no object column, no gate, no pass/fail verdict in this arm")
         return
     if args.columns == "gate4":
         gate4_labels_report(raw, args)
@@ -751,6 +931,31 @@ def average_precision(y_true, y_score):
     recall = tp / n_pos
     delta = np.diff(np.concatenate([[0.0], recall]))
     return float((delta * precision).sum())
+
+
+def auroc_score(y_true, y_score):
+    """Rank AUROC with tie averaging; nan when the column is single-sided.
+
+    Implemented here so the trainer needs nothing beyond numpy, and so the
+    number matches the workbook's roc_auc_score on the same saved scores.
+    """
+    y_true = np.asarray(y_true, dtype=np.float64)
+    y_score = np.asarray(y_score, dtype=np.float64)
+    n_pos = int(y_true.sum())
+    n_neg = len(y_true) - n_pos
+    if n_pos == 0 or n_neg == 0:
+        return float("nan")
+    order = np.argsort(y_score, kind="stable")
+    sorted_scores = y_score[order]
+    ranks = np.empty(len(y_score), dtype=np.float64)
+    i = 0
+    while i < len(sorted_scores):
+        j = i
+        while j + 1 < len(sorted_scores) and sorted_scores[j + 1] == sorted_scores[i]:
+            j += 1
+        ranks[order[i:j + 1]] = (i + j) / 2.0 + 1.0
+        i = j + 1
+    return float((ranks[y_true == 1].sum() - n_pos * (n_pos + 1) / 2.0) / (n_pos * n_neg))
 
 
 def macro_ap(y_true, y_score, columns):
@@ -1099,6 +1304,109 @@ def evaluate_test_frozen17(y_true, y_score, test_rows, thresholds, columns):
     }
 
 
+def evaluate_test_lp10(y_true, y_score, test_rows, thresholds, columns):
+    """The Experiment 2 part-1 read: ten lens columns, no verdict.
+
+    Per class: the actual picture count, the predicted count, and the four
+    counts behind them (TP, FP, FN, TN), with precision, recall and F1 at 0.5
+    and at the validation-chosen cut, plus AUPRC and AUROC. The macro rows are
+    unweighted over the ten columns. Picture level: exact match and Hamming over
+    the same ten columns, and how often the predicted label count equals the
+    actual one. No pass/fail block: this arm has no object column and no size
+    output, so a verdict cannot be computed from it and is not attempted.
+    """
+    truth = y_true.astype(int)
+    n_rows = truth.shape[0]
+    name_of = dict(LP_TAGS)
+    cut = np.array([thresholds[c]["threshold"] for c in columns])
+    pred_half = (y_score >= DEFAULT_THRESHOLD).astype(int)
+    pred_cut = (y_score >= cut).astype(int)
+
+    per_class = {}
+    auprc_values, auroc_values = {}, {}
+    f1_half, f1_cut, prec_half, prec_cut, rec_half, rec_cut = [], [], [], [], [], []
+    for j, column in enumerate(columns):
+        tp = int(((pred_cut[:, j] == 1) & (truth[:, j] == 1)).sum())
+        fp = int(((pred_cut[:, j] == 1) & (truth[:, j] == 0)).sum())
+        fn = int(((pred_cut[:, j] == 0) & (truth[:, j] == 1)).sum())
+        tn = int(n_rows - tp - fp - fn)
+        tp_05 = int(((pred_half[:, j] == 1) & (truth[:, j] == 1)).sum())
+        fp_05 = int(((pred_half[:, j] == 1) & (truth[:, j] == 0)).sum())
+        fn_05 = int(((pred_half[:, j] == 0) & (truth[:, j] == 1)).sum())
+        tn_05 = int(n_rows - tp_05 - fp_05 - fn_05)
+
+        def scores(tp_, fp_, fn_):
+            precision = tp_ / (tp_ + fp_) if (tp_ + fp_) else 0.0
+            recall = tp_ / (tp_ + fn_) if (tp_ + fn_) else 0.0
+            f1 = 2 * precision * recall / (precision + recall) if (precision + recall) else 0.0
+            return precision, recall, f1
+
+        precision, recall, f1 = scores(tp, fp, fn)
+        precision_05, recall_05, f1_05 = scores(tp_05, fp_05, fn_05)
+        auprc = average_precision(truth[:, j], y_score[:, j])
+        auroc = auroc_score(truth[:, j], y_score[:, j])
+        support = int(truth[:, j].sum())
+        if not np.isnan(auprc):
+            auprc_values[column] = auprc
+        if not np.isnan(auroc):
+            auroc_values[column] = auroc
+
+        per_class[column] = {
+            "name": name_of.get(column, column),
+            "test_pictures_actual": support,
+            "test_pictures_predicted": tp + fp,
+            "difference_predicted_minus_actual": int(tp + fp - support),
+            "prevalence": round(float(truth[:, j].mean()), 6),
+            "auprc": auprc,
+            "auroc": auroc,
+            "threshold": thresholds[column]["threshold"],
+            "threshold_source": thresholds[column]["source"],
+            "precision_0.5": precision_05, "recall_0.5": recall_05, "f1_0.5": f1_05,
+            "fired_0.5": tp_05 + fp_05,
+            "tp_0.5": tp_05, "fp_0.5": fp_05, "fn_0.5": fn_05, "tn_0.5": tn_05,
+            "precision_chosen": precision, "recall_chosen": recall, "f1_chosen": f1,
+            "fired_chosen": tp + fp,
+            "tp_chosen": tp, "fp_chosen": fp, "fn_chosen": fn, "tn_chosen": tn,
+        }
+        f1_half.append(f1_05); f1_cut.append(f1)
+        prec_half.append(precision_05); prec_cut.append(precision)
+        rec_half.append(recall_05); rec_cut.append(recall)
+
+    truth_count = truth.sum(axis=1)
+    pred_count_05 = pred_half.sum(axis=1)
+    pred_count_cut = pred_cut.sum(axis=1)
+    return {
+        "rows": len(test_rows),
+        "note": ("ten lens-presentation columns on the LP test pictures; no object "
+                 "column, no size gate, no pass/fail verdict in this arm"),
+        "macro_auprc": float(np.mean(list(auprc_values.values()))) if auprc_values else float("nan"),
+        "macro_auroc": float(np.mean(list(auroc_values.values()))) if auroc_values else float("nan"),
+        "auprc_columns": sorted(auprc_values),
+        "macro_precision_0.5": float(np.mean(prec_half)),
+        "macro_recall_0.5": float(np.mean(rec_half)),
+        "macro_f1_0.5": float(np.mean(f1_half)),
+        "macro_precision_chosen": float(np.mean(prec_cut)),
+        "macro_recall_chosen": float(np.mean(rec_cut)),
+        "macro_f1_chosen": float(np.mean(f1_cut)),
+        "exact_match_0.5": float((pred_half == truth).all(axis=1).mean()),
+        "exact_match_chosen": float((pred_cut == truth).all(axis=1).mean()),
+        "hamming_0.5": float((pred_half != truth).mean()),
+        "hamming_chosen": float((pred_cut != truth).mean()),
+        "labels_per_picture": {
+            "actual_total": int(truth_count.sum()),
+            "predicted_total_0.5": int(pred_count_05.sum()),
+            "predicted_total_chosen": int(pred_count_cut.sum()),
+            "exact_count_0.5": int((pred_count_05 == truth_count).sum()),
+            "exact_count_chosen": int((pred_count_cut == truth_count).sum()),
+            "mean_absolute_count_error_0.5": round(float(np.abs(pred_count_05 - truth_count).mean()), 4),
+            "mean_absolute_count_error_chosen": round(float(np.abs(pred_count_cut - truth_count).mean()), 4),
+            "note": ("picture level over the same ten columns: labels carried against "
+                     "labels predicted"),
+        },
+        "per_class": per_class,
+    }
+
+
 def evaluate_test_gate4(y_true, y_score, test_rows, thresholds, columns):
     """The test read for the four gate columns.
 
@@ -1255,6 +1563,7 @@ def run_training(rows, columns, args):
     gate4 = args.columns == "gate4"
     cond15 = args.columns == "cond15"
     frozen17 = args.columns == "frozen17"
+    lp10 = args.columns == "lp10"
     table_path = table_of(args)
     table_md5 = md5_of(table_path)
 
@@ -1344,12 +1653,17 @@ def run_training(rows, columns, args):
                                          thresholds, columns)
         metrics["primary"] = {"name": "macro_auprc_17",
                               "value": metrics["macro_auprc"]}
+    elif lp10:
+        metrics = evaluate_test_lp10(test_true, test_score, test_rows,
+                                     thresholds, columns)
+        metrics["primary"] = {"name": "macro_auprc_lp10",
+                              "value": metrics["macro_auprc"]}
     else:
         metrics = evaluate_test(test_true, test_score, test_rows, thresholds, columns)
         metrics["primary"] = {"name": "macro_ap_supported",
                               "value": metrics["macro_ap_supported"]}
     metrics["columns_mode"] = args.columns
-    metrics["gated_target"] = "ignored" if (gate4 or cond15 or frozen17) else args.gated_target
+    metrics["gated_target"] = "ignored" if (gate4 or cond15 or frozen17 or lp10) else args.gated_target
     metrics["thresholds"] = {
         "objective": "maximum F1 per class on the validation split",
         "grid": THRESHOLD_GRID,
@@ -1391,6 +1705,20 @@ def run_training(rows, columns, args):
             if gates_path.is_relative_to(ROOT) else str(gates_path),
             "gates_file_md5": md5_of(gates_path) if gates_path.is_file() else None,
         }
+    elif lp10:
+        split_path = table_path.parent / "split.csv"
+        metrics["split"] = {
+            "path": table_path.relative_to(ROOT).as_posix()
+            if table_path.is_relative_to(ROOT) else str(table_path),
+            "md5": table_md5,
+            "source": "split column of the lp10 label table",
+            "counts": {"train": len(train_rows), "val": len(val_rows), "test": len(test_rows)},
+            "frozen": LP10_EXPECTED_SPLIT,
+            "split_file": split_path.relative_to(ROOT).as_posix()
+            if split_path.is_relative_to(ROOT) else str(split_path),
+            "split_file_md5": md5_of(split_path) if split_path.is_file() else None,
+            "parent": "frozen_70_15_15_20261124 (17-column assignment, object columns dropped)",
+        }
     else:
         metrics["split"] = {
             "path": str(SPLIT), "md5": md5_of(SPLIT),
@@ -1398,7 +1726,7 @@ def run_training(rows, columns, args):
         }
     metrics["config"] = {
         "columns": args.columns,
-        "gated_target": "ignored" if (gate4 or frozen17) else args.gated_target,
+        "gated_target": "ignored" if (gate4 or frozen17 or lp10) else args.gated_target,
         "pos_weight": args.pos_weight,
         "output_columns": columns,
         "arch": args.arch, "imgsz": args.imgsz, "batch": args.batch,
@@ -1412,11 +1740,15 @@ def run_training(rows, columns, args):
         if table_path.is_relative_to(ROOT) else str(table_path),
         "table_md5": table_md5,
         "split_md5": (table_md5 if gate4 else
-                      md5_of(table_path.parent / "split.csv") if frozen17 else SPLIT_MD5),
+                      md5_of(split_path) if split_path.is_file() and (frozen17 or lp10)
+                      else None if (frozen17 or lp10) else SPLIT_MD5),
         "truth": ("the gate column itself: gated against unflagged"
                   if gate4 else
                   "class-level for all 17 columns; no gate swap"
                   if frozen17 else
+                  "class-level for the ten lens columns; no object column, "
+                  "no gate, no pass/fail verdict"
+                  if lp10 else
                   "class-level for the object columns whatever the arm trained on"),
     }
     if gate4:
@@ -1454,13 +1786,13 @@ def run_training(rows, columns, args):
         test_true=test_true, test_score=test_score,
         test_gate=np.array([r["gate"] for r in test_rows], dtype=np.int64),
         columns=np.array(columns),
-        gated_columns=np.array(columns if gate4 else GATE_ORDER),
+        gated_columns=np.array([] if lp10 else (columns if gate4 else GATE_ORDER)),
     )
     with open(out_dir / "metrics.json", "w", encoding="utf-8") as fh:
         json.dump(metrics, fh, indent=2)
     with open(out_dir / "thresholds.json", "w", encoding="utf-8") as fh:
         record = {"columns": args.columns,
-                  "gated_target": "ignored" if (gate4 or frozen17) else args.gated_target,
+                  "gated_target": "ignored" if (gate4 or frozen17 or lp10) else args.gated_target,
                   "split": metrics["split"],
                   "objective": metrics["thresholds"]["objective"],
                   "grid": THRESHOLD_GRID, "per_class": thresholds}
@@ -1520,7 +1852,8 @@ def dump_predictions(rows, columns, args):
         test_true=arrays["test"][0],
         test_score=arrays["test"][1], test_gate=arrays["test"][4],
         columns=np.array(columns),
-        gated_columns=np.array(columns if args.columns == "gate4" else GATE_ORDER),
+        gated_columns=np.array([] if args.columns == "lp10"
+                               else (columns if args.columns == "gate4" else GATE_ORDER)),
     )
     print(f"predictions written: {out_dir / 'predictions.npz'}")
 
@@ -1553,14 +1886,18 @@ def run_smoke(rows, columns, args):
           f"(val F1 {chosen['toy']['val_f1_at_threshold']:.3f})")
     # Prove the gated-target switch changed the training targets, using the
     # real train rows this run would have trained on. gate4 has no switch: its
-    # four outputs are the gate columns themselves.
-    gated_columns = list(GATE4_COLUMNS) if args.columns == "gate4" else list(GATED_COLUMNS)
-    gated_positives = {}
-    for class_column in gated_columns:
-        j = columns.index(class_column)
-        gated_positives[class_column] = int(sum(r["target"][j] for r in train_rows))
-    print(f"train target positives under --gated-target {args.gated_target}: "
-          + ", ".join(f"{c}={n}" for c, n in gated_positives.items()))
+    # four outputs are the gate columns themselves. lp10 has no gated class at
+    # all, so the switch has nothing to move.
+    if args.columns != "lp10":
+        gated_columns = list(GATE4_COLUMNS) if args.columns == "gate4" else list(GATED_COLUMNS)
+        gated_positives = {}
+        for class_column in gated_columns:
+            j = columns.index(class_column)
+            gated_positives[class_column] = int(sum(r["target"][j] for r in train_rows))
+        print(f"train target positives under --gated-target {args.gated_target}: "
+              + ", ".join(f"{c}={n}" for c, n in gated_positives.items()))
+    else:
+        print("no gated class in the lp10 label space: the gate switch has nothing to move")
     if weight is not None:
         print(f"pos_weight on: min {float(weight.min()):.2f} max {float(weight.max()):.2f}, "
               f"first three { [round(float(v), 2) for v in weight[:3]] }")
@@ -1582,21 +1919,25 @@ def table_of(args):
         return COND15_TABLE
     if args.columns == "frozen17":
         return FROZEN17_TABLE
+    if args.columns == "lp10":
+        return LP10_TABLE
     return TABLE
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--columns", choices=["ooi", "combined", "gate4", "cond15", "frozen17"],
+    parser.add_argument("--columns", choices=["ooi", "combined", "gate4", "cond15",
+                                              "frozen17", "lp10"],
                         default="ooi",
                         help="ooi = 7 object columns, combined = 12 lens + 7 object, "
                              "gate4 = the four Experiment 3.1 gate columns, "
                              "cond15 = the twelve lens columns plus the three non-gated "
                              "object classes (Experiment 3.2), "
-                             "frozen17 = the frozen split, 10 lens + 7 object")
+                             "frozen17 = the frozen split, 10 lens + 7 object, "
+                             "lp10 = Experiment 2 part 1, the 10 lens columns alone")
     parser.add_argument("--gated-target", choices=["class", "gate"], default="class",
                         help="which column group feeds the four gated classes "
-                             "(ignored by --columns gate4 and frozen17)")
+                             "(ignored by --columns gate4, frozen17 and lp10)")
     parser.add_argument("--pos-weight", choices=["on", "off"], default=None,
                         help="per-class (N - n) / n on the train split only; default "
                              "on for gate4, cond15 and frozen17, off otherwise")
@@ -1626,7 +1967,7 @@ def main():
     args = parser.parse_args()
 
     if args.pos_weight is None:
-        args.pos_weight = "on" if args.columns in ("gate4", "cond15", "frozen17") else "off"
+        args.pos_weight = "on" if args.columns in ("gate4", "cond15", "frozen17", "lp10") else "off"
 
     raw = read_table(args.columns, table_of(args), expect_counts=args.expect_counts == "on")
 
@@ -1657,6 +1998,8 @@ def main():
     if not args.out:
         if args.columns == "frozen17":
             raise SystemExit("pass --out for frozen17: the run folder in the experiment tree")
+        if args.columns == "lp10":
+            raise SystemExit("pass --out for lp10: the run folder in the experiment tree")
         if args.columns == "gate4":
             arm = "gate4"
         else:

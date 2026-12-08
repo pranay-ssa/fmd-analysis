@@ -42,6 +42,7 @@ CLASS_NAME = {
     "P1_NL": "No Lens", "P1_PPM": "Primary Package Misalignment", "P1_TL": "Torn Lens",
     "P2_BSC": "Bubble Scatter", "P2_DC": "Dirty Camera", "P2_DS": "Dirty Strobe",
     "P2_LD": "Low Dose", "P2_LOC": "Lens Off Center", "F2_FOV": "Field of View Obstructed",
+    "P2_FOV": "Field of View Obstructed",
     "P2_BB": "Bubble", "P2_BC": "Bubble Cluster", "P2_WP": "Wet Package",
     "P1_SG": "Surface Groove", "P3_FM": "Foreign Matter", "P3_FIB": "Fiber",
     "P3_EP": "Extraneous Polymer", "P3_HE": "HEMA",
