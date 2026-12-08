@@ -1,6 +1,21 @@
 {
- "schema_version": 2,
- "updated": "2026-11-16T11:17:15Z",
+ "schema_version": 3,
+ "updated": "2026-12-07T06:04:57Z",
+ "data_phase": {
+  "cutoff": "2026-11-17",
+  "frozen_dataset": "frozen_data_20261117, consolidated 2026-11-17; frozen splits frozen_70_15_15_20261124_*",
+  "exploration": {
+   "applies_to": "every row under experiments and every entry under pending_reruns",
+   "meaning": "Run or ideated before the cutoff, on pre-frozen splits (crop 346/88, 10-class AABB, line splits, the exp3 pilot splits). Exploration established the methods, the arenas and the pitfalls.",
+   "limit": "Its numbers do not carry into the frozen data. A delta measured on an exploration row is never quoted against a frozen-data run, and an exploration verdict is not a result on the frozen set."
+  },
+  "frozen": {
+   "applies_to": "rows trained or scored on frozen_data_20261117 or on a frozen_70_15_15_* split",
+   "rows_here": 0,
+   "note": "The frozen runs so far (three LP10 arms, the aug2 arm, the OOI7 detector baseline) are recorded in their own experiment folders, not yet as rows here."
+  },
+  "run_gate": "A new experiment is run only when the lead asks for it."
+ },
  "owner": "Pranay",
  "source_of_truth": [
   "reports/yolo11/yolo_arch_experiments_spec.md (YOLO11 OBB log, Section 10, timestamped)",
@@ -42,10 +57,11 @@
   ],
   "data_layout": "canonical dir tree (dataset_obb/images+labels beside each other; NOT path-list)"
  },
- "comparability_note": "Deltas are valid ONLY within the same (model_family, data_arena, imgsz, task). Three arenas are in use: (1) crop_obb_640_multiclass - YOLO11 OBB on crops at 640; (2) crop_detect_1280_singlecls - YOLO11/YOLO26 class-agnostic detection on crops at 1280; (3) multiclass_detect_1280_10cls - YOLO26 10-class detection on the AABB-converted labels at 1280. Never compare across arenas or across model families. The multiclass baseline is NOT comparable to the single-class crop rows (different label space, different head).",
+ "comparability_note": "Deltas are valid ONLY within the same (model_family, data_arena, imgsz, task). Three arenas are in use: (1) crop_obb_640_multiclass - YOLO11 OBB on crops at 640; (2) crop_detect_1280_singlecls - YOLO11/YOLO26 class-agnostic detection on crops at 1280; (3) multiclass_detect_1280_10cls - YOLO26 10-class detection on the AABB-converted labels at 1280. Never compare across arenas or across model families. The multiclass baseline is NOT comparable to the single-class crop rows (different label space, different head). All rows in this registry are pre-frozen exploration (see data_phase): their deltas are never quoted against a frozen-data run.",
  "experiments": [
   {
    "id": "baseline_obb",
+   "phase": "exploration",
    "file": "experiments/yolo11/baseline_obb.yaml",
    "summary": "yolo11n-obb, unmodified (control, batch 1)",
    "axis": "control",
@@ -133,6 +149,7 @@
   },
   {
    "id": "sppf_cspc_obb",
+   "phase": "exploration",
    "file": "experiments/yolo11/sppf_cspc_obb.yaml",
    "summary": "SPPF kernel 5 -> 7 (enlarged receptive field); zero params change",
    "axis": "module (free)",
@@ -218,6 +235,7 @@
   },
   {
    "id": "yolo11s_obb",
+   "phase": "exploration",
    "file": "experiments/yolo11/yolo11s-obb.yaml",
    "summary": "s scale (width 0.50) - wider channels all stages",
    "axis": "capacity (scale)",
@@ -303,6 +321,7 @@
   },
   {
    "id": "attention_backbone_obb",
+   "phase": "exploration",
    "file": "experiments/yolo11/attention_backbone_obb.yaml",
    "summary": "C2PSA (attention) in place of C3k2 on backbone rows 6 and 8",
    "axis": "module (attention)",
@@ -388,6 +407,7 @@
   },
   {
    "id": "scale_wider_only_obb",
+   "phase": "exploration",
    "file": "experiments/yolo11/scale_wider_only_obb.yaml",
    "summary": "n topology, depth 0.50, width 0.75",
    "axis": "capacity (scale)",
@@ -473,6 +493,7 @@
   },
   {
    "id": "baseline_b8",
+   "phase": "exploration",
    "file": "experiments/yolo11/baseline_obb.yaml",
    "summary": "yolo11n-obb control, re-run at batch 8 (batch-2 control for IoU)",
    "axis": "control",
@@ -560,6 +581,7 @@
   },
   {
    "id": "depth_plus2_deep",
+   "phase": "exploration",
    "file": "experiments/yolo11/depth_plus2_deep_obb.yaml",
    "summary": "+2 PLAIN Conv [1024,3,1] at the deepest P5 stage (between final C3k2 and SPPF)",
    "axis": "depth (plain conv, deep)",
@@ -648,6 +670,7 @@
   },
   {
    "id": "armA_residual_deep",
+   "phase": "exploration",
    "file": "experiments/yolo11/armA_residual_deep_obb.yaml",
    "summary": "2 x C3k2 [1024, True] (RESIDUAL bottleneck + skip) at same deep spot as depth_plus2_deep",
    "axis": "depth attribution (TYPE)",
@@ -736,6 +759,7 @@
   },
   {
    "id": "armB_conv_p4",
+   "phase": "exploration",
    "file": "experiments/yolo11/armB_conv_p4_obb.yaml",
    "summary": "2 x plain Conv [512,3,1] at the higher-resolution P4 stage (after row 6, before the P5 stem)",
    "axis": "depth attribution (LOCATION)",
@@ -824,6 +848,7 @@
   },
   {
    "id": "consolidated_obb",
+   "phase": "exploration",
    "file": "experiments/consolidated_obb.yaml (to create)",
    "summary": "Consolidated best module-level wins: C2PSA on rows 6/8 (attention) + SPPF k7; NO plain depth convs",
    "axis": "combo (module)",
@@ -839,6 +864,7 @@
   },
   {
    "id": "consolidated_s_obb",
+   "phase": "exploration",
    "file": "experiments/consolidated_s_obb.yaml (to create)",
    "summary": "consolidated_obb at s width (0.50) - adds the capacity/width component",
    "axis": "combo (module + capacity)",
@@ -854,6 +880,7 @@
   },
   {
    "id": "armC_p6_scale",
+   "phase": "exploration",
    "file": "nil (design)",
    "summary": "2 x stride-2 Conv creating a new P6 (stride 64) detection scale",
    "axis": "depth + new scale (structural)",
@@ -869,6 +896,7 @@
   },
   {
    "id": "scale_m_obb",
+   "phase": "exploration",
    "file": "nil (scales block only)",
    "summary": "m scale preset (deeper + wider, ~72 GFLOPs)",
    "axis": "capacity (scale)",
@@ -883,6 +911,7 @@
   },
   {
    "id": "scale_deeper_only_obb",
+   "phase": "exploration",
    "file": "nil (scales block only)",
    "summary": "depth 0.50 -> 1.00, width 0.25 (deeper-only)",
    "axis": "depth (scale)",
@@ -897,6 +926,7 @@
   },
   {
    "id": "p2_small_head",
+   "phase": "exploration",
    "file": "nil (head edit)",
    "summary": "Add a P2 (stride 4) detection slot for small defects",
    "axis": "scale (head)",
@@ -911,6 +941,7 @@
   },
   {
    "id": "neck_bifpn",
+   "phase": "exploration",
    "file": "nil (neck edit)",
    "summary": "Replace PAN neck with BiFPN",
    "axis": "module (neck)",
@@ -925,20 +956,23 @@
   },
   {
    "id": "imgsz_1280",
+   "phase": "exploration",
    "file": "nil (training arg)",
    "summary": "Train/eval at 1280 px input",
    "axis": "resolution (training)",
    "theoretical_possible": true,
    "batch": 8,
    "params": null,
-   "status": "parked",
+   "status": "ideated",
    "results": null,
    "note": "Train-time arg, not an architecture edit. High VRAM. Known lever for small objects.",
    "model_family": "YOLO11",
-   "data_arena": "crop_obb_640_multiclass"
+   "data_arena": "crop_obb_640_multiclass",
+   "unparked": "2026-12-07: the 2026-12-02 frozen OOI7 baseline already trains at imgsz 1280"
   },
   {
    "id": "freeze_backbone",
+   "phase": "exploration",
    "file": "nil (training flag)",
    "summary": "Freeze backbone during training",
    "axis": "training regime",
@@ -953,6 +987,7 @@
   },
   {
    "id": "yolo11n_crop_repro",
+   "phase": "exploration",
    "model_family": "YOLO11",
    "data_arena": "crop_detect_1280_singlecls",
    "file": "stock yolo11n.pt (pretrained, no fork)",
@@ -983,6 +1018,7 @@
   },
   {
    "id": "yolo26n_crop_repro",
+   "phase": "exploration",
    "model_family": "YOLO26",
    "data_arena": "crop_detect_1280_singlecls",
    "file": "stock yolo26n.pt (pretrained, no fork)",
@@ -1013,6 +1049,7 @@
   },
   {
    "id": "yolo11n_crop_fixedlr",
+   "phase": "exploration",
    "model_family": "YOLO11",
    "data_arena": "crop_detect_1280_singlecls",
    "file": "stock yolo11n.pt (pretrained, no fork)",
@@ -1040,6 +1077,7 @@
   },
   {
    "id": "yolo26n_crop_fixedlr",
+   "phase": "exploration",
    "model_family": "YOLO26",
    "data_arena": "crop_detect_1280_singlecls",
    "file": "stock yolo26n.pt (pretrained, no fork)",
@@ -1067,6 +1105,7 @@
   },
   {
    "id": "yolo11n_crop_fixedlr_flat",
+   "phase": "exploration",
    "model_family": "YOLO11",
    "data_arena": "crop_detect_1280_singlecls",
    "file": "stock yolo11n.pt (pretrained, no fork)",
@@ -1093,6 +1132,7 @@
   },
   {
    "id": "yolo26n_crop_fixedlr_flat",
+   "phase": "exploration",
    "model_family": "YOLO26",
    "data_arena": "crop_detect_1280_singlecls",
    "file": "stock yolo26n.pt (pretrained, no fork)",
@@ -1119,6 +1159,7 @@
   },
   {
    "id": "yolo26n_crop_b8_auto",
+   "phase": "exploration",
    "model_family": "YOLO26",
    "data_arena": "crop_detect_1280_singlecls",
    "file": "stock yolo26n.pt (pretrained, no fork)",
@@ -1142,6 +1183,7 @@
   },
   {
    "id": "yolo26n_feat_concat_v1",
+   "phase": "exploration",
    "model_family": "YOLO26",
    "data_arena": "crop_detect_1280_singlecls",
    "file": "experiments/yolo26/yolo26_feat_concat.yaml (VM: experiments/yolo26_feat_concat.yaml)",
@@ -1166,6 +1208,7 @@
   },
   {
    "id": "yolo26n_feat_concat_v2",
+   "phase": "exploration",
    "model_family": "YOLO26",
    "data_arena": "crop_detect_1280_singlecls",
    "file": "experiments/yolo26/yolo26_feat_concat_v2.yaml (VM: yolo26_feat_concat_v2.yaml in the project root)",
@@ -1190,6 +1233,7 @@
   },
   {
    "id": "yolo26n_r1_control",
+   "phase": "exploration",
    "model_family": "YOLO26",
    "data_arena": "crop_detect_1280_singlecls",
    "axis": "neck (raw low-layer feature concat)",
@@ -1216,6 +1260,7 @@
   },
   {
    "id": "yolo26n_r1_p3tap",
+   "phase": "exploration",
    "model_family": "YOLO26",
    "data_arena": "crop_detect_1280_singlecls",
    "axis": "neck (raw low-layer feature concat)",
@@ -1242,6 +1287,7 @@
   },
   {
    "id": "yolo26n_mc_baseline",
+   "phase": "exploration",
    "model_family": "YOLO26",
    "data_arena": "multiclass_detect_1280_10cls",
    "file": "stock yolo26n.pt (pretrained, no fork)",
@@ -1280,6 +1326,7 @@
   },
   {
    "id": "mc_bifpn",
+   "phase": "exploration",
    "model_family": "YOLO26",
    "data_arena": "multiclass_detect_1280_10cls",
    "file": "nil (neck edit, to build)",
@@ -1288,13 +1335,15 @@
    "theoretical_possible": "custom-needed",
    "batch": 8,
    "params": null,
-   "status": "ideated",
+   "status": "dropped",
    "hypothesis": "Bidirectional weighted fusion lets P3/P4/P5 exchange information more freely and should lift the weak classes (Bubble On 123, Fiber, Bubble Cluster, Bubble On Edge). Expected +1-2% overall mAP50. Confidence: medium.",
    "results": null,
-   "note": "TOP PRIORITY. BiFPN is not registered in ultralytics 8.4.142, so a custom module plus a fork yaml are needed. Build rules: copy the stock head keys verbatim (end2end: True, reg_max: 1, SPPF [1024, 5, 3, True]) or the fork silently builds a different head (see ADR-011). Validate the param count and head children on the VM before training, and initialise both arms the same way. PRIOR LOWERED 2026-09-15: H2 (processed low-layer tap) cost -0.0992 mAP50 on this arena, and the raw tap cost -0.0560 on the crops arena, so added cross-scale inputs have now failed twice. BiFPN is not the same failure mode (it restructures weighted fusion inside the pathway instead of bolting on a new input), so it is still worth one run, but it is no longer the highest-expected-value experiment: the changes with actual positive evidence are the within-pathway ones from the YOLO11 line (attention C2PSA +0.059, P4 Conv +0.037, SPPF k7 +0.018), which have never been run on YOLO26."
+   "note": "TOP PRIORITY. BiFPN is not registered in ultralytics 8.4.142, so a custom module plus a fork yaml are needed. Build rules: copy the stock head keys verbatim (end2end: True, reg_max: 1, SPPF [1024, 5, 3, True]) or the fork silently builds a different head (see ADR-011). Validate the param count and head children on the VM before training, and initialise both arms the same way. PRIOR LOWERED 2026-09-15: H2 (processed low-layer tap) cost -0.0992 mAP50 on this arena, and the raw tap cost -0.0560 on the crops arena, so added cross-scale inputs have now failed twice. BiFPN is not the same failure mode (it restructures weighted fusion inside the pathway instead of bolting on a new input), so it is still worth one run, but it is no longer the highest-expected-value experiment: the changes with actual positive evidence are the within-pathway ones from the YOLO11 line (attention C2PSA +0.059, P4 Conv +0.037, SPPF k7 +0.018), which have never been run on YOLO26.",
+   "drop_note": "Dropped 2026-12-07: pre-frozen exploration, and the detector line now runs on the frozen split. No experiment runs unless the lead asks (docs/decisions/2026-12-07-exploration-vs-frozen.md)."
   },
   {
    "id": "mc_processed_p3_control",
+   "phase": "exploration",
    "model_family": "YOLO26",
    "data_arena": "multiclass_detect_1280_10cls",
    "axis": "control (stock, no fork)",
@@ -1321,6 +1370,7 @@
   },
   {
    "id": "mc_processed_p3",
+   "phase": "exploration",
    "model_family": "YOLO26",
    "data_arena": "multiclass_detect_1280_10cls",
    "axis": "neck (processed low-layer feature concat)",
@@ -1347,6 +1397,7 @@
   },
   {
    "id": "mc_tap_points",
+   "phase": "exploration",
    "model_family": "YOLO26",
    "data_arena": "multiclass_detect_1280_10cls",
    "file": "nil (backbone edit)",
@@ -1355,13 +1406,15 @@
    "theoretical_possible": true,
    "batch": 8,
    "params": null,
-   "status": "ideated",
+   "status": "dropped",
    "hypothesis": "Current taps are YOLO defaults, not tuned for our defect sizes. Expected 0-2% mAP50, variable per class. Confidence: medium-low.",
    "results": null,
-   "note": "Needs the YOLO11 finding first: LOCATION (P4, mid-resolution) is what mattered, not layer TYPE."
+   "note": "Needs the YOLO11 finding first: LOCATION (P4, mid-resolution) is what mattered, not layer TYPE.",
+   "drop_note": "Dropped 2026-12-07: pre-frozen exploration, and the detector line now runs on the frozen split. No experiment runs unless the lead asks (docs/decisions/2026-12-07-exploration-vs-frozen.md)."
   },
   {
    "id": "mc_fpn_widths",
+   "phase": "exploration",
    "model_family": "YOLO26",
    "data_arena": "multiclass_detect_1280_10cls",
    "file": "nil (neck edit)",
@@ -1370,13 +1423,15 @@
    "theoretical_possible": true,
    "batch": 8,
    "params": null,
-   "status": "ideated",
+   "status": "dropped",
    "hypothesis": "Current widths are already calibrated for n-scale. Expected 0-1% mAP50. Confidence: low.",
    "results": null,
-   "note": "Low priority. Do not spend GPU time before H1/H2 are resolved."
+   "note": "Low priority. Do not spend GPU time before H1/H2 are resolved.",
+   "drop_note": "Dropped 2026-12-07: pre-frozen exploration, and the detector line now runs on the frozen split. No experiment runs unless the lead asks (docs/decisions/2026-12-07-exploration-vs-frozen.md)."
   },
   {
    "id": "res_input_size_native_crops",
+   "phase": "exploration",
    "model_family": "YOLO26",
    "data_arena": "production_size_and_data_levers",
    "file": "nil (protocol change: imgsz 1568 instead of 1280)",
@@ -1385,13 +1440,15 @@
    "theoretical_possible": true,
    "batch": 8,
    "params": null,
-   "status": "ideated",
+   "status": "dropped",
    "hypothesis": "Smaller gain than the full-frame case. Our crop already hands the model about 11 px of defect at 1280, against about 7 px for a full frame at 1280, so the remaining step is 1.22x of linear detail, not 1.86x. Expected +0.02 to +0.05 mAP50, unproven.",
    "results": null,
-   "note": "Cost is the attraction: about 1.5x training time (566 s to roughly 850 s per 100-epoch arm) and 1.38x inference (7.65 to 10.57 ms per image, measured 2026-09-15). Deferred to the production set; the decision belongs on a measured size-versus-score-versus-time curve."
+   "note": "Cost is the attraction: about 1.5x training time (566 s to roughly 850 s per 100-epoch arm) and 1.38x inference (7.65 to 10.57 ms per image, measured 2026-09-15). Deferred to the production set; the decision belongs on a measured size-versus-score-versus-time curve.",
+   "drop_note": "Dropped 2026-12-07: pre-frozen exploration, and the detector line now runs on the frozen split. No experiment runs unless the lead asks (docs/decisions/2026-12-07-exploration-vs-frozen.md)."
   },
   {
    "id": "res_crop_margin_tight",
+   "phase": "exploration",
    "model_family": "any",
    "data_arena": "production_size_and_data_levers",
    "file": "nil (preprocessing change, no model change)",
@@ -1400,13 +1457,15 @@
    "theoretical_possible": true,
    "batch": null,
    "params": 0,
-   "status": "ideated",
+   "status": "dropped",
    "hypothesis": "If score scales with defect pixels, reducing empty border raises the defect's share for free. The multi-size crop mode is already tighter than the single-size mode used for detection, so the material exists.",
    "results": null,
-   "note": "Cheapest idea on the list: no GPU cost for the crop itself, one training run to test. Watch the trade: a tighter crop risks cutting defects that sit near the border."
+   "note": "Cheapest idea on the list: no GPU cost for the crop itself, one training run to test. Watch the trade: a tighter crop risks cutting defects that sit near the border.",
+   "drop_note": "Dropped 2026-12-07: pre-frozen exploration, and the detector line now runs on the frozen split. No experiment runs unless the lead asks (docs/decisions/2026-12-07-exploration-vs-frozen.md)."
   },
   {
    "id": "res_two_stage_cascade",
+   "phase": "exploration",
    "model_family": "YOLO26",
    "data_arena": "production_size_and_data_levers",
    "file": "nil (two-stage pipeline)",
@@ -1415,13 +1474,15 @@
    "theoretical_possible": true,
    "batch": null,
    "params": 0,
-   "status": "ideated",
+   "status": "dropped",
    "hypothesis": "Pays the native-resolution price only on a few small regions instead of the whole image, so most of the +26% quality could arrive without the 3x inference cost.",
    "results": null,
-   "note": "Needs a harness and a second model pass, so it is the most engineering of the resolution ideas. Matters most if deployment lands on an edge device."
+   "note": "Needs a harness and a second model pass, so it is the most engineering of the resolution ideas. Matters most if deployment lands on an edge device.",
+   "drop_note": "Dropped 2026-12-07: pre-frozen exploration, and the detector line now runs on the frozen split. No experiment runs unless the lead asks (docs/decisions/2026-12-07-exploration-vs-frozen.md)."
   },
   {
    "id": "data_iou_ceiling",
+   "phase": "exploration",
    "model_family": "nil (data measurement)",
    "data_arena": "production_size_and_data_levers",
    "file": "nil",
@@ -1437,6 +1498,7 @@
   },
   {
    "id": "aug_small_object",
+   "phase": "exploration",
    "model_family": "YOLO26",
    "data_arena": "production_size_and_data_levers",
    "file": "nil (training config)",
@@ -1445,13 +1507,15 @@
    "theoretical_possible": true,
    "batch": 8,
    "params": null,
-   "status": "ideated",
+   "status": "dropped",
    "hypothesis": "At 13 px defects the model is starved of defect pixels. Scale jitter and copy-paste manufacture defect detail without new annotation, so they should raise recall before any architecture edit does.",
    "results": null,
-   "note": "Cheap in GPU time and orthogonal to every architecture idea, so it can run in parallel with them."
+   "note": "Cheap in GPU time and orthogonal to every architecture idea, so it can run in parallel with them.",
+   "drop_note": "Dropped 2026-12-07: pre-frozen exploration, and the detector line now runs on the frozen split. No experiment runs unless the lead asks (docs/decisions/2026-12-07-exploration-vs-frozen.md)."
   },
   {
    "id": "model_scale_s",
+   "phase": "exploration",
    "model_family": "YOLO26",
    "data_arena": "production_size_and_data_levers",
    "file": "yolo26s.yaml (stock)",
@@ -1460,13 +1524,15 @@
    "theoretical_possible": true,
    "batch": 8,
    "params": null,
-   "status": "ideated",
+   "status": "dropped",
    "hypothesis": "We have spent weeks editing the nano architecture; on small defects a larger model may buy more than the edits did. Compare against the +0.059 best architecture result.",
    "results": null,
-   "note": "Costs about 2-3x the training time of the nano model. A cheap way to find out where the ceiling is."
+   "note": "Costs about 2-3x the training time of the nano model. A cheap way to find out where the ceiling is.",
+   "drop_note": "Dropped 2026-12-07: pre-frozen exploration, and the detector line now runs on the frozen split. No experiment runs unless the lead asks (docs/decisions/2026-12-07-exploration-vs-frozen.md)."
   },
   {
    "id": "res_seed_ensemble",
+   "phase": "exploration",
    "model_family": "YOLO26",
    "data_arena": "production_size_and_data_levers",
    "file": "nil (3 seeds on the same config)",
@@ -1475,13 +1541,15 @@
    "theoretical_possible": true,
    "batch": 8,
    "params": null,
-   "status": "ideated",
+   "status": "dropped",
    "hypothesis": "Two results for one cost: the spread across seeds gives the noise floor we have never measured, and the ensemble itself usually beats a single architecture edit on a small set.",
    "results": null,
-   "note": "This is the experiment that makes every other delta in this registry interpretable. Highest priority of the list once GPU time is available."
+   "note": "This is the experiment that makes every other delta in this registry interpretable. Highest priority of the list once GPU time is available.",
+   "drop_note": "Dropped 2026-12-07: pre-frozen exploration, and the detector line now runs on the frozen split. No experiment runs unless the lead asks (docs/decisions/2026-12-07-exploration-vs-frozen.md)."
   },
   {
    "id": "mc_noise_floor",
+   "phase": "exploration",
    "model_family": "YOLO26",
    "data_arena": "multiclass_detect_1280_10cls",
    "file": "nil (stock config, seeds 42 / 43 / 44)",
@@ -1490,13 +1558,15 @@
    "theoretical_possible": true,
    "batch": 8,
    "params": null,
-   "status": "ideated",
+   "status": "dropped",
    "hypothesis": "Without the seed spread, no delta in this registry can be separated from run-to-run variation. Everything so far is single-seed on 88 val images.",
    "results": null,
-   "note": "Do this before any of the port arms: three of their four expected deltas are 0.01 to 0.04, which is exactly the range a seed change can produce. Cost: 3 runs, about 30 minutes."
+   "note": "Do this before any of the port arms: three of their four expected deltas are 0.01 to 0.04, which is exactly the range a seed change can produce. Cost: 3 runs, about 30 minutes.",
+   "drop_note": "Dropped 2026-12-07: pre-frozen exploration, and the detector line now runs on the frozen split. No experiment runs unless the lead asks (docs/decisions/2026-12-07-exploration-vs-frozen.md)."
   },
   {
    "id": "mc_attention_port",
+   "phase": "exploration",
    "model_family": "YOLO26",
    "data_arena": "multiclass_detect_1280_10cls",
    "file": "experiments/yolo26/yolo26_mc_attention.yaml (to be written)",
@@ -1505,13 +1575,15 @@
    "theoretical_possible": true,
    "batch": 8,
    "params": null,
-   "status": "ideated",
+   "status": "dropped",
    "hypothesis": "+0.02 to +0.06 mAP50 over 0.5355 / 0.3211 (mc_baseline, reproduced three times). Recall should rise more than precision, and any gain should concentrate in the weak classes (Bubble On 123, Fiber, Bubble Cluster, Bubble On Edge). Evidence: +0.059 mAP50 on the YOLO11 OBB arena, the best accuracy per parameter of everything tried there, and the only variant that detected HEMA Fragment.",
    "results": null,
-   "note": "Highest-priority architecture change: it strengthens processing inside the existing pathway, which is where every positive result came from, unlike the two failed input-bolt-on ideas. Adds about 0.4M params (YOLO11 analogue 2.66M to 3.13M), so no param-matched control. Preflight gate required; must keep the stock head keys."
+   "note": "Highest-priority architecture change: it strengthens processing inside the existing pathway, which is where every positive result came from, unlike the two failed input-bolt-on ideas. Adds about 0.4M params (YOLO11 analogue 2.66M to 3.13M), so no param-matched control. Preflight gate required; must keep the stock head keys.",
+   "drop_note": "Dropped 2026-12-07: pre-frozen exploration, and the detector line now runs on the frozen split. No experiment runs unless the lead asks (docs/decisions/2026-12-07-exploration-vs-frozen.md)."
   },
   {
    "id": "mc_sppf_k7",
+   "phase": "exploration",
    "model_family": "YOLO26",
    "data_arena": "multiclass_detect_1280_10cls",
    "file": "experiments/yolo26/yolo26_mc_sppf_k7.yaml (to be written)",
@@ -1520,13 +1592,15 @@
    "theoretical_possible": true,
    "batch": 8,
    "params": 0,
-   "status": "ideated",
+   "status": "dropped",
    "hypothesis": "0.00 to +0.02 mAP50. Its YOLO11 value was +0.018 mAP50 and +0.007 mAP50-95, which sits at the edge of what 88 val images can resolve.",
    "results": null,
-   "note": "The arg form must stay complete: [1024, 7, 3, True], never [1024, 7]. Dropping the extra arguments silently changes the block's behaviour (the trap that invalidated V1/V2). Run it after the noise floor, and treat a positive result as suggestive rather than settled."
+   "note": "The arg form must stay complete: [1024, 7, 3, True], never [1024, 7]. Dropping the extra arguments silently changes the block's behaviour (the trap that invalidated V1/V2). Run it after the noise floor, and treat a positive result as suggestive rather than settled.",
+   "drop_note": "Dropped 2026-12-07: pre-frozen exploration, and the detector line now runs on the frozen split. No experiment runs unless the lead asks (docs/decisions/2026-12-07-exploration-vs-frozen.md)."
   },
   {
    "id": "mc_p4_conv",
+   "phase": "exploration",
    "model_family": "YOLO26",
    "data_arena": "multiclass_detect_1280_10cls",
    "file": "experiments/yolo26/yolo26_mc_p4_conv.yaml (to be written)",
@@ -1535,13 +1609,15 @@
    "theoretical_possible": true,
    "batch": 8,
    "params": null,
-   "status": "ideated",
+   "status": "dropped",
    "hypothesis": "+0.01 to +0.04 mAP50. Evidence: +0.037 mAP50 on the YOLO11 line, where this change was armB, and where extra depth at P4 helped while extra depth at P5 did not (LOCATION matters, not TYPE).",
    "results": null,
-   "note": "Cheap. Read it against the noise floor before claiming anything: the expected range straddles it."
+   "note": "Cheap. Read it against the noise floor before claiming anything: the expected range straddles it.",
+   "drop_note": "Dropped 2026-12-07: pre-frozen exploration, and the detector line now runs on the frozen split. No experiment runs unless the lead asks (docs/decisions/2026-12-07-exploration-vs-frozen.md)."
   },
   {
    "id": "mc_consolidated",
+   "phase": "exploration",
    "model_family": "YOLO26",
    "data_arena": "multiclass_detect_1280_10cls",
    "file": "experiments/yolo26/yolo26_mc_consolidated.yaml (to be written)",
@@ -1550,13 +1626,15 @@
    "theoretical_possible": true,
    "batch": 8,
    "params": null,
-   "status": "ideated",
+   "status": "dropped",
    "hypothesis": "Roughly the sum of the parts if the changes act independently, less if they overlap. This is the arm that would actually ship.",
    "results": null,
-   "note": "Build it only from changes that individually passed, and only after they have passed. The YOLO11 line carries the analogue as the ideated row consolidated_obb."
+   "note": "Build it only from changes that individually passed, and only after they have passed. The YOLO11 line carries the analogue as the ideated row consolidated_obb.",
+   "drop_note": "Dropped 2026-12-07: pre-frozen exploration, and the detector line now runs on the frozen split. No experiment runs unless the lead asks (docs/decisions/2026-12-07-exploration-vs-frozen.md)."
   },
   {
    "id": "mc_raw_p3_tap",
+   "phase": "exploration",
    "model_family": "YOLO26",
    "data_arena": "multiclass_detect_1280_10cls",
    "file": "experiments/yolo26/yolo26_mc_raw_p3_tap.yaml (to be written)",
@@ -1565,13 +1643,15 @@
    "theoretical_possible": true,
    "batch": 8,
    "params": null,
-   "status": "ideated",
+   "status": "dropped",
    "hypothesis": "Both arms negative is the expectation; the open question is which is less bad.",
    "results": null,
-   "note": "R1 (raw, single-class crops) cost -0.0560 and H2 (processed, multiclass) cost -0.0992, and those two numbers are NOT comparable because the arenas and baselines differ. This arm is the only clean raw-versus-processed comparison. Control plus fork in one session."
+   "note": "R1 (raw, single-class crops) cost -0.0560 and H2 (processed, multiclass) cost -0.0992, and those two numbers are NOT comparable because the arenas and baselines differ. This arm is the only clean raw-versus-processed comparison. Control plus fork in one session.",
+   "drop_note": "Dropped 2026-12-07: pre-frozen exploration, and the detector line now runs on the frozen split. No experiment runs unless the lead asks (docs/decisions/2026-12-07-exploration-vs-frozen.md)."
   },
   {
    "id": "tag_manifest_multihot",
+   "phase": "exploration",
    "model_family": "nil (data preparation)",
    "data_arena": "two_tier_tags",
    "file": "experiments/multilabel/build_tag_manifest.py (to write)",
@@ -1580,13 +1660,15 @@
    "theoretical_possible": true,
    "batch": null,
    "params": null,
-   "status": "ideated",
+   "status": "dropped",
    "hypothesis": "The tag tier is single-label only because the folder layout is. A multi-hot manifest built from the record holds the real label set for every picture, and it is the input every tag experiment needs. It also removes the silent drop of the 55 second labels from the tag side.",
    "results": null,
-   "note": "No GPU. Prerequisite for tag_head_multilabel. The 55 multi-label pictures, the 42 two-box pictures and the 13 both-tier pictures are measured in run/multilabel_eda/20260921/ (102 verified checks). Split sides must be copied from the existing per-line assignment, never redrawn, or a picture can sit on both sides across the two tiers."
+   "note": "No GPU. Prerequisite for tag_head_multilabel. The 55 multi-label pictures, the 42 two-box pictures and the 13 both-tier pictures are measured in run/multilabel_eda/20260921/ (102 verified checks). Split sides must be copied from the existing per-line assignment, never redrawn, or a picture can sit on both sides across the two tiers.",
+   "drop_note": "Dropped 2026-12-07: pre-frozen exploration, and the detector line now runs on the frozen split. No experiment runs unless the lead asks (docs/decisions/2026-12-07-exploration-vs-frozen.md)."
   },
   {
    "id": "detect_two_class_picture",
+   "phase": "exploration",
    "model_family": "YOLO26",
    "data_arena": "multiclass_detect_1280_10cls",
    "file": "nil (label-file change, short run)",
@@ -1602,6 +1684,7 @@
   },
   {
    "id": "tag_head_multilabel",
+   "phase": "exploration",
    "model_family": "ResNet50",
    "data_arena": "two_tier_tags",
    "file": "experiments/multilabel/train_tag_head.py (to write)",
@@ -1610,13 +1693,15 @@
    "theoretical_possible": true,
    "batch": 4,
    "params": null,
-   "status": "ideated",
+   "status": "dropped",
    "hypothesis": "The tag tier is not mutually exclusive, so a single-answer head is the wrong shape. The delta between the two heads on the same pictures is the measured cost of the single-label assumption. Expected gain concentrated in the thin tags (Dirty Camera 25, Dirty Strobe 43, Bubble Scatter 7).",
    "results": null,
-   "note": "Read macro F1 over tags and the exact-match ratio, never accuracy: tag support runs from 7 to 1,952 pictures, so a model that predicts no tag scores well on accuracy. Report the decision threshold with every number. This is the fallback the lead called 'multi-level CNN' in the same place: the multi-level architectures already exist in this project (MultiLevel MultiScale 88.05 per cent, MultiLevel Attention 87.37 on the 22-class set), so the option is a head change, not a new architecture. Depends on tag_manifest_multihot."
+   "note": "Read macro F1 over tags and the exact-match ratio, never accuracy: tag support runs from 7 to 1,952 pictures, so a model that predicts no tag scores well on accuracy. Report the decision threshold with every number. This is the fallback the lead called 'multi-level CNN' in the same place: the multi-level architectures already exist in this project (MultiLevel MultiScale 88.05 per cent, MultiLevel Attention 87.37 on the 22-class set), so the option is a head change, not a new architecture. Depends on tag_manifest_multihot.",
+   "drop_note": "Dropped 2026-12-07: pre-frozen exploration, and the detector line now runs on the frozen split. No experiment runs unless the lead asks (docs/decisions/2026-12-07-exploration-vs-frozen.md)."
   },
   {
    "id": "cascade_detector_plus_tags",
+   "phase": "exploration",
    "model_family": "YOLO26 + ResNet50",
    "data_arena": "two_tier_production",
    "file": "nil (integration)",
@@ -1632,6 +1717,7 @@
   },
   {
    "id": "debris_family_merge",
+   "phase": "exploration",
    "model_family": "ResNet50",
    "data_arena": "line_classifier_224",
    "file": "experiments/cnn/ (re-score or retrain with a merged class)",
@@ -1640,13 +1726,15 @@
    "theoretical_possible": true,
    "batch": null,
    "params": null,
-   "status": "ideated",
+   "status": "dropped",
    "hypothesis": "142 of the 309 misclassified test pictures in the per-line run sit in the Foreign Matter, Fiber and Extraneous Polymer family, and 33 of the 55 multi-label pictures are one Extraneous Polymer against Fiber conflict, which the single-label rule resolves by training 34 of the 36 Extraneous Polymer pictures as Fiber. If the merge removes most of the family's error, the fix is a label rule rather than a model.",
    "results": null,
-   "note": "Cheapest useful test of the taxonomy question: if a stored confusion matrix can be re-read no training is needed, otherwise one retrain. Merging classes raises accuracy by construction, so the comparison must be stated as merged against unmerged on the same pictures, and the three-class confusion must be reported both ways."
+   "note": "Cheapest useful test of the taxonomy question: if a stored confusion matrix can be re-read no training is needed, otherwise one retrain. Merging classes raises accuracy by construction, so the comparison must be stated as merged against unmerged on the same pictures, and the three-class confusion must be reported both ways.",
+   "drop_note": "Dropped 2026-12-07: pre-frozen exploration, and the detector line now runs on the frozen split. No experiment runs unless the lead asks (docs/decisions/2026-12-07-exploration-vs-frozen.md)."
   },
   {
    "id": "data_missing_box_noise",
+   "phase": "exploration",
    "model_family": "nil (data measurement)",
    "data_arena": "production_size_and_data_levers",
    "file": "nil (re-annotation sample)",
@@ -1655,13 +1743,15 @@
    "theoretical_possible": true,
    "batch": null,
    "params": 0,
-   "status": "ideated",
+   "status": "dropped",
    "hypothesis": "The box annotation ran as 10 tasks, one per box class, and no picture sits in two tasks, so an object of another class in the same frame was never marked. That is missing-box noise, and it caps recall for any class that shares frames with another. The sample puts a number on the size of it.",
    "results": null,
-   "note": "No GPU. Separately: 47 of the 434 annotated pictures carry a second label in the folder record that the box file does not carry, which is the evidence that the single-label property of the box tier is a workflow artifact rather than a property of the frames."
+   "note": "No GPU. Separately: 47 of the 434 annotated pictures carry a second label in the folder record that the box file does not carry, which is the evidence that the single-label property of the box tier is a workflow artifact rather than a property of the frames.",
+   "drop_note": "Dropped 2026-12-07: pre-frozen exploration, and the detector line now runs on the frozen split. No experiment runs unless the lead asks (docs/decisions/2026-12-07-exploration-vs-frozen.md)."
   },
   {
    "id": "multilabel_test_split_by_picture",
+   "phase": "exploration",
    "file": "run/multilabel_test_20260921/README.md",
    "dataset": "dataset_test_picture_split/data.yaml on the a100 box",
    "summary": "YOLO26n at the usual settings on 34 of the 47 multi-label pictures that carry boxes, tested on the other 13. The test pictures share the production line and the day with the training pictures.",
@@ -1695,6 +1785,7 @@
   },
   {
    "id": "multilabel_test_line_25_held_out",
+   "phase": "exploration",
    "file": "run/multilabel_test_20260921/README.md",
    "dataset": "dataset_test_line_split/data.yaml on the a100 box",
    "summary": "The same weights, settings and seed as multilabel_test_split_by_picture, with every picture from production line 25 held out: train on 24 pictures from lines 24, 26, 27 and 31, test on 23 pictures from line 25.",
@@ -1727,6 +1818,7 @@
   },
   {
    "id": "size_gate_pilot_four_classes",
+   "phase": "exploration",
    "model_family": "cnn (resnet50, four gate columns)",
    "data_arena": "pilot split, 4,964 / 1,058 / 1,533, flagged only in train and validation",
    "file": "experiments/multilabel_ooi/score_exp3_1.py",
@@ -1786,6 +1878,7 @@
   },
   {
    "id": "exp1_redo_two_specialists",
+   "phase": "exploration",
    "model_family": "cnn (resnet50, 15 condition columns + 4 size columns)",
    "data_arena": "same 1,121 test pictures as Experiment 1 for the verdict; 1,533 for the size read",
    "file": "experiments/multilabel_ooi/score_exp3_2.py",
@@ -1947,7 +2040,8 @@
     "init": "both pretrained yolo26n.pt; the fork loaded the checkpoint explicitly",
     "caveats": "single seed; the edit adds 82048 params (widened concat) so no param-matched control; matched-IoU not yet computed",
     "context": "the old V1/V2 deltas (-0.253 / -0.213) were 4-5x larger and mostly confounds"
-   }
+   },
+   "phase": "exploration"
   },
   {
    "id": "R2",
@@ -1969,13 +2063,15 @@
     "gate": "lr/pg0 = 0.0001 constant, epoch 1 and final epoch, both arms",
     "caveats": "single seed per arm; the reference's fixed arm also disables warmup, so the comparison bundles schedule shape with warmup; YOLO11n fixed arm early-stopped at 79 epochs; matched-IoU not yet computed",
     "reference_comparison": "the reference script's own 1280 gap was +2.1% of its fixed arm, and +15.8% at native 2464 - our crop gap lands between those"
-   }
+   },
+   "phase": "exploration"
   },
   {
    "id": "R3",
    "title": "Optional LR control",
    "why": "The two LR arms also differed in early stopping (87 vs 100 epochs on YOLO11) and in the decay tail.",
-   "how": "Re-run both arms with lrf held equal to isolate init, early stopping and the tail."
+   "how": "Re-run both arms with lrf held equal to isolate init, early stopping and the tail.",
+   "phase": "exploration"
   },
   {
    "id": "R4",
@@ -1986,7 +2082,8 @@
    "affected": "Fiber and Extraneous Polymer per-class numbers only. Annotated detection set: Fiber 61 pictures to 31, Extraneous Polymer 17 to 47. Pooled classifier set: Fiber 362 to 328, Extraneous Polymer 268 to 302.",
    "not_affected": "The pictures, the boxes, the tag tier, the other eight detection classes, the dataset totals and the multi-label finding.",
    "detail": "docs/naming_open_question_20260922.md",
-   "evidence": "run/ep_fiber_check/20260921/, run/ep_fiber_check/20260922/, run/multilabel_eda/20260921/"
+   "evidence": "run/ep_fiber_check/20260921/, run/ep_fiber_check/20260922/, run/multilabel_eda/20260921/",
+   "phase": "exploration"
   }
  ]
 }

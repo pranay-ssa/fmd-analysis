@@ -6,7 +6,7 @@ Every markdown file may carry a five line header:
     ---
     title: Crop margin sweep
     date: 2026-09-19
-    type: result          # result | decision | protocol | method | session | report | doc | experiment | state
+    type: result          # result | decision | protocol | method | session | report | doc | experiment | state | prompt
     status: active        # active | done | superseded
     where: reports/preprocessing/crop_margin.md
     ---
@@ -46,12 +46,13 @@ TYPE_BY_DIR = [
     ("docs/reference", "reference"),
     ("docs/archive", "archive"),
     ("docs/transfer", "transfer"),
+    ("prompts", "prompt"),
     ("reports", "report"),
     ("experiments", "experiment"),
     ("docs", "doc"),
 ]
 
-ORDER = ["state", "session", "result", "decision", "report", "experiment",
+ORDER = ["state", "prompt", "session", "result", "decision", "report", "experiment",
          "protocol", "method", "reference", "doc", "transfer", "task", "archive", "other"]
 
 # root level files carry their own meaning
