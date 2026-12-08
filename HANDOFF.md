@@ -58,6 +58,12 @@ on this list; see State worth carrying.
 
 ## Parked on other people
 
+- **ADC MLflow account.** The ADC tracking server is live and healthy again (re-probed
+  8 December, MLflow 3.x, `uvicorn`), behind basic auth: anonymous, wrong basic-auth
+  and bearer requests all get `401 Invalid credentials.` We need an account from their
+  admin with EDIT on experiment `FMD_Model_Development` and on model `FMD_FM3_Dummy`.
+  The client path is proven end to end on a local MLflow 3.18.0 server, so the push is
+  one command once the account exists. Record: `tools/adc_mlflow/README.md`.
 - **Part 2's augmented arm.** No owner, no staging, not launched. It runs when the
   lead asks for part 2. The baseline it mirrors is measured.
 - **The 200-picture unlabelled batch.** Staged and parked on the client at

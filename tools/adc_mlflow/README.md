@@ -8,9 +8,28 @@ where: tools/adc_mlflow/README.md
 
 # ADC MLflow integration
 
-Status: the ADC MLflow host is **up as of 2026-12-03** and runs MLflow 3.x with the `mlflow.server.auth`
-basic-auth plugin enabled. Every unauthenticated request redirects to `/login`, so a username and
-password created by their admin are required before anything can be logged. Nothing has been pushed yet.
+Status (re-probed 2026-12-08): the ADC MLflow host is up and answering as MLflow 3.x
+(`uvicorn`). `GET /` redirects to `/login`, and the REST path returns `401 Invalid
+credentials.` for anonymous, wrong basic-auth and bearer requests alike. The host is
+healthy, so `mlflow.server.auth` is the only thing standing in the way: we have no
+account yet and the request is with their admin.
+
+The client path is proven on a local MLflow 3.18.0 server: `log_dummy_fmd.py` creates
+experiment `FMD_Model_Development`, logs the run with its params, placeholder metrics,
+tags and artifact, and registers `FMD_FM3_Dummy` version 1; `verify_dummy_fmd.py` loads
+`models:/FMD_FM3_Dummy/1` back and predicts. The same two commands point at ADC the
+moment the account exists:
+
+```bash
+export MLFLOW_TRACKING_URI=https://mlflow.politesky-d58cb904.westus.azurecontainerapps.io
+export MLFLOW_TRACKING_USERNAME=...      # from their admin, never committed
+export MLFLOW_TRACKING_PASSWORD=...
+python log_dummy_fmd.py && python verify_dummy_fmd.py
+```
+
+The client does not fail fast on the anonymous path: a `search_experiments` call hung
+for over three minutes instead of raising, so classify the endpoint with
+`mlflow_preflight.py` before logging rather than waiting on it.
 
 ADC console (sandbox, in use): `https://armor-adc-sandbox.intuceo.com/`
 
