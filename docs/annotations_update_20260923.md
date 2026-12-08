@@ -300,6 +300,15 @@ its value sits.
 7. **Why does the Extraneous Polymer task hold 269 images when our copy of the folder
    holds 267?**
 
+
+
+**Closed 2026-12-07.** All seven are settled by the frozen annotation or superseded by it: Low
+Dose and the Extraneous Polymer task no longer change what we train on, `P2_BST` folds into
+Bubble at source, Bubble On Edge and Bubble Over 123 are not in the LP10 or OOI7 label space,
+Package Misalignment and View Obstructed are annotated in the frozen set, the Objects folders
+were re-annotated (Clear fell from 2,117 to 42), and the frozen store counts are authoritative
+over the 269 against 267 discrepancy. See `docs/decisions/2026-12-07-exploration-vs-frozen.md`.
+
 ## 9. Evidence
 
 | What | Where |

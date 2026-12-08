@@ -14,6 +14,11 @@ where: reports/lines/ALL_LINES_class_split_70_30_20260917.md
 > client rules which folder is authoritative. The pictures, the boxes and the other classes are not
 > affected. Detail: `docs/naming_open_question_20260922.md`.
 
+> **Resolved 2026-12-07.** The frozen annotation counts take precedence over both folders, so
+> the class boundary does not need a client answer and the per-class figures below stand as
+> reported.
+
+
 Pooled defect-class dataset from the three folders, one row per unique picture, under the
 rules agreed with the client on 2026-09-17: Clear and duplicates are not classes (a picture
 that carries a defect label elsewhere keeps that label), HEMA in the Updated Objects folder

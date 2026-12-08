@@ -14,6 +14,11 @@ where: reports/multilabel/MULTILABEL_STRATEGY_20260921.md
 > client rules which folder is authoritative. The pictures, the boxes and the other classes are not
 > affected. Detail: `docs/naming_open_question_20260922.md`.
 
+> **Resolved 2026-12-07.** The frozen annotation counts take precedence over both folders, so
+> the class boundary does not need a client answer and the per-class figures below stand as
+> reported.
+
+
 This document answers the three questions left open at the meeting on 2026-09-21: how to prepare
 data that holds more than one label per picture, whether YOLO26 can be used for it at all, and
 whether YOLO can take two bounding boxes of different classes on one picture at training time. It

@@ -266,6 +266,15 @@ package extent.
    also that 19 images carry two micron tags and one carries three, so the
    edge-training selection the email describes is not a partition.
 
+
+
+**Closed 2026-12-07.** The 647 micron reading is replaced by the client's 300 micron rule for
+debris, and the frozen peer review confirms both boundaries at 15.3 microns per pixel. The
+`P2_DC` count and the `P2_FOV` prefix are settled by the frozen label space. `P3_HE` carries
+HEMA as one class with 52 instances in the frozen detector set, so the region boxes did not
+carry over. The 9,391 unannotated images train as background, the over-200 pixel outliers were
+re-annotated, and multi-label training was built. Nothing here is open.
+
 ## Regenerating
 
 ```

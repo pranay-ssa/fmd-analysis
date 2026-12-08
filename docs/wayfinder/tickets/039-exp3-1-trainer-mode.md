@@ -2,7 +2,7 @@
 title: "Ticket 039: add the gate4 column mode to the multilabel trainer"
 date: 2026-11-16
 type: protocol
-status: active
+status: done
 where: docs/wayfinder/tickets/039-exp3-1-trainer-mode.md
 ---
 Type: build, AFK. Map: [Experiment 3.1](../exp3_1_size_gate_20261116.md).
@@ -157,3 +157,7 @@ the four-column path without torch:
 The 40-row 1-epoch training run on the VM, and therefore a real gate4 `predictions.npz`. That is
 ticket 041's smoke step and the first place a gate4 checkpoint exists.
 
+
+## Resolution (2026-12-07)
+
+Closed as stale-header cleanup. The work ran and its artifacts are on disk: `run/exp3_1_gate4_224_20261117/` and `run/exp3_1_gate4_448_20261117/` each hold `run.json`, `metrics.json`, `predictions.npz` and `thresholds.json`, with `run/exp3_1_scores_20261117/` and `run/exp3_1_stage0_20261117/` beside them. The readout is `docs/wayfinder/exp3_1_size_gate_20261116.md` and the workbooks are `reports/multilabel_production/size_gate_pilot_20261116.xlsx` and `size_gate_redo_20261116.xlsx`.

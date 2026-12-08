@@ -153,6 +153,14 @@ Two readings follow from this, and neither should be treated as settled:
 4. For the 2,022 pictures inside a task with an empty frame, is the work outstanding or were those
    frames viewed and left empty on purpose?
 
+
+
+**Superseded 2026-12-07 by the frozen annotation.** The export gap, the named
+defects sitting in Objects Clear, the class folders with no task and the
+empty-frame pictures are all properties of the pre-frozen drop. The frozen
+store re-annotated the set and is the record: 13,682 records, 13,635 labelled,
+Clear down to 42. Nothing here changes a current count.
+
 ## 8. Where the numbers live
 
 - Builder: `experiments/annotations/reverse_eda_annotation_coverage.py`, 51 self-checks, 0 failed.

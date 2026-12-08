@@ -2,7 +2,7 @@
 title: "Ticket 044: Experiment 3.1 workbook and verifier"
 date: 2026-11-16
 type: protocol
-status: active
+status: done
 where: docs/wayfinder/tickets/044-exp3-1-workbook.md
 ---
 Type: build, AFK. Map: [Experiment 3.1](../exp3_1_size_gate_20261116.md).
@@ -41,3 +41,7 @@ and sweeps for paths, script names, ticket ids and em dashes.
 
 Verifier exits 0 on the workbook as written, and at least three tamper proofs each exit 1 naming
 the cell. Report the workbook path and the verifier output.
+
+## Resolution (2026-12-07)
+
+Closed as stale-header cleanup. The work ran and its artifacts are on disk: `run/exp3_1_gate4_224_20261117/` and `run/exp3_1_gate4_448_20261117/` each hold `run.json`, `metrics.json`, `predictions.npz` and `thresholds.json`, with `run/exp3_1_scores_20261117/` and `run/exp3_1_stage0_20261117/` beside them. The readout is `docs/wayfinder/exp3_1_size_gate_20261116.md` and the workbooks are `reports/multilabel_production/size_gate_pilot_20261116.xlsx` and `size_gate_redo_20261116.xlsx`.

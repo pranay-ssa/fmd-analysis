@@ -2,7 +2,7 @@
 title: Next experiments, the six highlighted classes, and the line comparison panels (2026-09-17)
 date: 2026-09-17
 type: doc
-status: active
+status: superseded
 where: docs/next_experiments_20260917.md
 ---
 

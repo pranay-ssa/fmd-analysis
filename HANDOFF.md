@@ -1,6 +1,6 @@
 ---
 title: Handoff (state of the work)
-date: 2026-11-24
+date: 2026-12-07
 type: state
 status: active
 where: HANDOFF.md
@@ -8,149 +8,126 @@ where: HANDOFF.md
 
 # fmd-analysis - Handoff
 
-**Resume here:** the crop is on hold; the frozen set stays full-frame for the next task. The frozen work
-is committed at `3214483` (173 files); nothing is pushed yet. The VM crop output is deleted. Five
-questions are still with the lead; the next task starts when the user says.
+State only: where to pick up, what is in flight, what is next. History lives in
+`docs/sessions/` and the topic docs; the previous handoff is archived at
+`docs/archive/handoff_20261207.md` with `status: superseded`.
 
-## Settled on 23 November
+## Next session starts here
 
-- **"FM and Debris" means the four size-tagged classes:** Foreign Matter, Fiber, Extraneous Polymer,
-  HEMA.
-- **Strict PASS allows an untagged object of another debris class.** A picture passes when none of the
-  four carries a size tag, provided it also has no presentation tag, no Bubble Cluster and no Wet
-  Package.
-- The doubt that this case might not occur in the data is answered: on the frozen split 755 pictures
-  carry one of the four classes with no size flag at all, and 244 of them pass, 32 in the test split.
-- Recount and decisions: `docs/decisions/2026-11-23-fm-debris-scope.md`.
-- **Surface Groove is not a fail class today.** It sits below the 200-picture cut, so it is neither a
-  column nor a fail condition. When augmentation brings the class to about 200 pictures it becomes a fail
-  class and takes a column, on the same trigger, with no new decision needed. 88 pictures carry it and 87
-  already fail for another reason, so today it changes one train verdict and no test number.
-- **Precedence, restated by the lead:** fail dominates. A picture fails if any fail condition is on it,
-  and passes only when none is. Pass conditions are a Bubble box or an untagged size-gated class. That
-  settles the 18 Bubble-free passes: they pass on their untagged class, not on an empty mark set. No
-  picture in the split has an empty mark set.
-- Decision file: `docs/decisions/2026-11-23-surface-groove-threshold.md`.
+**The open-item review and the docs pass are both finished.** 89 open items were
+raised from 18 sources, 70 were decided, 19 were eliminated on the frozen-annotation
+rule, and none were left unanswered. The docs pass that recorded those decisions is
+complete and verified.
 
-## Frozen split and run
+**The one thing due next is the working tree: sort the uncommitted paths into small
+commits by concern.** That was deliberately deferred until after the docs pass, and
+the docs pass is now done. Nothing is staged.
 
-| Item | Value |
-|---|---:|
-| Pictures | 13,631 |
-| Train / Validation / Test | 9,537 / 2,049 / 2,045 |
-| Columns | 17 (10 lens, 7 object) |
+## The rules that now govern this work
 
-- md5: `split.csv` `31a41925e0c349608ff77bf24d801585`, `labels_17.csv`
-  `0d76b29097bc3a95e1b4bb14e9c172cb`, `gates_4.csv` `c97cc04314d2e2b925cdd343e0b80058`. Verifier: 31 of
-  31 checks pass.
-- Run: 50 epochs, ResNet-50 at 224, seed 42, 26.8 minutes, no errors. Macro AUPRC 0.8423, macro AUROC
-  0.9624, macro F1 0.8040 at 0.5 and 0.8187 at the validation-chosen cuts. Inference 3.05 ms per
-  picture.
-- Pass/fail at 0.5: TA 11, FR 137, TR 1,896, FA 1. TAR 7.4 percent, TRR 99.9 percent, FAR 0.1 percent,
-  FRR 92.6 percent. Object-presence proxy; the run has no size output.
-- Workbook: `experiments/frozen_data_experiments/multilabel_cnn/results/frozen_multilabel_results.xlsx`. A
-  fresh build from the builder passes all 7,385 verifier checks. The file in the repository is not that
-  build: it was re-saved in Excel on 20 November, which inserted a row in Summary, typed an AUROC caveat
-  sentence into Per class and dropped the freeze panes on two sheets. It does not pass its own verifier.
-  Decide whether to fold that sentence into the builder and rebuild, or to keep the hand-edited file as
-  the delivered one and quote no verifier count for it. Weights stay on the VM. No re-run is needed to
-  get another metric.
-- Lead-facing model review: `reports/frozen_multilabel_cnn_20261119/` (docx and pdf).
-- Duplicate pairs, reissued 23 November with oriented boxes, are with the lead:
-  `reports/frozen_pairs_20261117/pairs_obb.png` and the four single sheets. Renderer and verifier in
-  `experiments/annotations/`. Oriented boxes are now the standing rule:
-  `docs/decisions/2026-11-23-oriented-boxes-default.md`.
-- Pair 4 framing, from the lead's feedback: only the black border is removed. The window is the
-  specimen extent from lit runs (>= 24 px) padded 5 percent, plus 5 percent at the top and right,
-  which the user marked as too tight. 823 lit pixels of 1.36 million fall outside it, all 4 to 15
-  grey levels in 267 isolated clusters (sensor speckle). Panel scale 0.483, lens about 660 px in a
-  760 px panel, visible margins 73/68/68/76. Pairs 1 to 3 keep the annotated region.
-  `--frame trim|whole|crop` switches the modes.
-- The pair table in `docs/frozen_eda_workbook_20261118.md` and the workbook now carry the oriented
-  values (IoU 0.93 / 0.87 / 1.00 / 0.80). The 18 November draft keeps the upright column and is
-  marked superseded for that table; the rebuilt file is
-  `reports/frozen_eda_20261123/FMD_Frozen_EDA_draft_20261123.xlsx` (196 checks, 0 failures). The
-  verifier now compares the workbook against `pairs_obb_meta.json`, not against a copy of the numbers.
-  The old largest-shift column could not be reproduced on either basis, so it is not carried forward.
-- The pair-4 framing is not a new method: it is the content-anchored border crop specified on
-  2026-09-03 in `reports/preprocessing/fixed_size_crop_spec.md`. The run-length detection there
-  answers that spec's own guard-cause note about a far streak inflating the content box. Noted in
-  that doc and in the figure reference; present it as the original border crop.
+`docs/decisions/2026-12-07-exploration-vs-frozen.md`.
 
-## Crop on hold (24 November)
+- Everything run or ideated before the frozen dataset arrived on **2026-11-17 is
+  exploration**. Its methods, arenas and pitfalls carry over; its numbers do not. A
+  delta from an exploration row is never quoted against a frozen-data run.
+- Only work scored on `frozen_data_20261117` or a `frozen_70_15_15_*` split is
+  quotable as a project result.
+- **A new experiment runs only when the lead asks for it.** Nothing launches on our
+  own initiative, including registry rows still marked active.
+- Answers settled on 2026-12-07 stand until the user says otherwise.
 
-- **No cropping in the next task.** The frozen set stays full-frame. The crop returns only after a
-  controlled A/B on the same split, model and seed beats the run-to-run band and is worth the storage.
-- Decision: `docs/decisions/2026-11-24-crop-on-hold.md`. Final read and the 23-class size table:
-  `reports/preprocessing/draft2_crop_sizes_20261124.md`.
-- The VM crop output was deleted: `/data/FMD_Data_26082026/frozen_data_20261117/crops`, 6,815 BMPs plus
-  manifests, **18.679 GB**. Source images 13,682 remain, every other folder untouched; `/data` is 269 GB
-  free. Local manifest, run summary, audit CSVs and figures remain under `run/frozen_crop_eda_20261123/`.
-- The lens body is cut in **40 of 6,574 frames at above 2 (0.61 percent)**, 9 over 1 percent, 1 over 5
-  percent, 0 over 10 percent. The report's 473 / 7.2 percent is the above-1 upper bound and includes the
-  dim halo.
-- The 20 HEMA box clips are oriented annotation boxes, not crop content. The audit uses the four OBB
-  corners; the first explainer drew the upright bounding box and was corrected. One Bubble clip is 6 px.
-- Draft 2 has 23 classes, not 17. The five absent entries are Folded Lens, Edge Bottle-Capped, Torn Lens,
-  Lens Rupture and Surface Groove; Dirty Strobe and Bubble Scatter already have entries.
-- Old 12-class single-size result: ResNet50 95.52 against ResNet50-SE 97.51, +1.99 points (4 net pictures
-  of 201). It is not a comparison on the frozen set.
-- The crop code and fixed-size spec remain in the repository. Nothing from the crop work was deleted
-  except the VM output.
+## In flight
 
-## Open with the lead
-
-1. Sign-off on the pass/fail counts.
-2. The 147 held add-backs wait on client confirmation; 27 legacy pictures are discarded.
-3. The four duplicate pairs: the split keeps the highest-box copy; not yet confirmed.
+Nothing. The last GPU check found the A100 idle at 0 MiB, no compute process, no
+tmux session.
 
 ## Next, in order
 
-No crop. The next task starts when the user says. The frozen work below is unchanged.
+1. **Sort the working tree into small commits by concern.** Several sessions of
+   untracked work plus everything the docs pass added. The session docs list what
+   each session touched.
+2. **Verify the teammate's new splits against the 158 standalone-conflict pictures**
+   (P1_PPM 95, P1_MPP 51, P1_COC 11, P2_FOV 1; 101 train, 31 validation, 26 test). He
+   reports his splits already handled it; that is unverified here.
+3. **Registry rows for the frozen runs.** The three LP10 arms, the aug2 arm and the
+   OOI7 detector baseline have no rows in `experiments/registry.json`. Deferred by
+   the user on 2026-12-07; the LP10 README currently carries the record.
+4. **Raise the two streamlit apps with the teammate.** About 7 GB of GPU memory, idle
+   and orphaned, confirmed not docker. His to close.
 
-1. Push `3214483` when an off-machine copy is wanted.
-2. Review the workbook with the user.
-3. Decide whether the main table stays at 0.5 or moves to the provisional validation cuts.
-4. Confirm the AUROC and AUPRC framing with the lead.
-5. Finalize the workbook.
-6. When the Surface Groove augmentation lands and the class clears 200 pictures: add it as an 18th column,
-   retrain, and say in the report that the result is not comparable with the 17-column run.
+The microns-per-pixel scale and the URS update are **closed on our side** and are not
+on this list; see State worth carrying.
 
-## Housekeeping state
+## Parked on other people
 
-- `.gitignore` now excludes the raw annotation export (40 MB, 27 XML files, re-exportable from CVAT).
-  `data/Annotations.zip` goes too, because it only repacks XMLs already tracked.
-- `notiondocs.md` is deprioritised: the board is rarely used and the knowledge base at `D:/SecondBrain`
-  is where information is kept. Backlog if it is ever resumed: 12 entries verified but unpushed,
-  5 still draft.
-- `docs/INDEX.md` regenerated: 202 files, 0 without a header.
-- The 24 November crop output was deleted from the VM (18.679 GB); the local evidence is kept.
-  `docs/INDEX.md` is regenerated again after the crop decision and the final-read note.
-- The wayfinder effort for OOI point 4 is closed; its kanban card is an index card only.
-- Stale Word lock file removed from `reports/frozen_multilabel_cnn_20261119/`. The `.bak` files stay: the
-  ignore rules keep them on disk on purpose.
-- Split verifier re-run today: 31 of 31 checks pass, md5s unchanged.
+- **Part 2's augmented arm.** No owner, no staging, not launched. It runs when the
+  lead asks for part 2. The baseline it mirrors is measured.
+- **The 200-picture unlabelled batch.** Staged and parked on the client at
+  `/data/FMD_Data_26082026/frozen_data_20261117/PRISTINE_CONFIRMED/` (200 files,
+  1.0 GB, MD5-verified, 4 content repeats of pictures we already hold). Three
+  questions wait on the client; the name's Pass/Fail stays a triage signal only and
+  the folder is never promoted into `images/`. Record:
+  `docs/pristine_batch_20261201.md`.
+- **Excel timesheets.** Parked behind the new ESS portal. No sheet is due unless the
+  requester asks for the Excel flow.
 
-## Decisions settled, do not relitigate
+## State worth carrying
 
-- Clear is excluded: 42 pictures.
-- The six classes under 200 pictures are removed as columns only; no picture drops.
-- One copy per duplicate pair, highest box count; the 7/7 tie keeps the plain name.
-- Split 70/15/15, seed 42, rows sorted by md5 before assignment.
-- Counts first, not percentages.
-- The workbook main table uses 0.5; the validation-chosen cuts are a separate provisional sheet.
-- Pass/fail rule as written in `docs/decisions/2026-11-20-pass-fail-rule.md`, with the scope confirmed in
-  `docs/decisions/2026-11-23-fm-debris-scope.md`.
-- Oriented boxes everywhere; upright only on request and labelled as upright.
-- The watcher uses a 10-minute quiet window below 10,000 MiB and 20 percent; a new compute process resets
-  it.
-- Crops are on hold. No crop without a controlled A/B that beats the run-to-run band.
+- **Experiment 2 part 2 baseline is measured.** Stock `yolo26n` on the frozen OOI7
+  split, 100 epochs, test 1,526 pictures and 18,277 instances: mAP50-95 0.2529,
+  mAP50 0.4958, precision 0.5640, recall 0.5129. Per-image wall clock 27.14 ms at
+  batch 1 and 20.86 ms at batch 8, no warmup trimmed. The augmented arm is next and
+  uses the same split.
+- **Part 1's arms are delivered.** Baseline macro AUPRC 0.9618, unweighted 0.9418
+  (weighting stays, it is worth 0.0200). The augmented arm of record is the 4 December
+  run at 0.9660; the 27 November run's 0.9603 is discarded for comparison.
+- **The aug2 run is read for the first time.** Finished 4 December, status ok, macro
+  AUPRC 0.9660, a wash against 0.9603 by the pre-registered 0.01 rule. **Not
+  confirmed**, because Folded Lens reached 0.8015 against a sealed ceiling of 0.785;
+  **not refuted**, because none of the four triggers fired; no leakage signal at
+  0.9660 against the 0.972 flag. Exact match 87.61 beat its range. Full result and
+  the per-class table are in `docs/lp10_aug2_prereg_20261204.md`, now `status: done`.
+- **The microns-per-pixel scale and the URS update are closed on our side.** Both were
+  raised in the meeting. The answers will reach the clients, but from the director's
+  side rather than the lead's, so it is not ours to carry. We use the figures we are
+  given and answer what is asked of us, and the item is not raised again.
+- **The LP10 workbook now compares baseline against the newer augmented run only.** The
+  27 November augmented arm is discarded for comparison and kept as evidence. The book
+  was rebuilt from the 4 December run, both checkers pass (verifier 1,036, hygiene
+  1,862), and the prose that still quoted 9,238 rows and 2,792 copies was corrected to
+  10,352 and 3,906, with those counts threaded from the split so they cannot drift again.
+- **Lens-only pass/fail rule stands:** among the ten LP tags only No Lens and
+  Multiple Lens fail a picture. Baseline 990/31/335/0, newer augmented 1009/12/334/1
+  (TA/FR/TR/FA) over the 1,356 test pictures. The discarded 27 November arm read
+  999/22/329/6.
+- **Registry at `schema_version` 3.** All 58 rows and 4 pending reruns carry
+  `phase: exploration`. The backlog resolved to 7 active, 5 parked, 19 dropped with
+  a reason, 27 done untouched.
+- **Nine wayfinder tickets closed** (037 to 045, the exp3-1 chain, whose run artifacts
+  are on disk). Five left open because their work has not run: 004, 005 and 006 (the
+  bubble-merge 2x2 is still `ideated`), 013b blocked on the client, and 022 with
+  three named checks open.
+- **Presentation block approved** into `AGENTS.md` with the six open points folded
+  in: counts are primary, a share column appears only when the population is too
+  small for a count to stand alone, the population is named in every header, extra
+  findings are not sent until asked for, workbooks only, and the earlier
+  share-leading workbooks are superseded as a class.
+
+## Carried forward, unchanged
+
+- Crop stays on hold; oriented boxes everywhere; Clear stays out of the label space;
+  classes under 200 pictures stay out as columns only.
+- Counts first, not percentages. A published folder is never edited; a new state is a
+  new folder.
+- The size-tag split rule was declined by the lead on 3 December and stays dormant as
+  an idea, not a todo. Its measured impact is in
+  `docs/size_tag_split_impact_20261202.md`; the prepared builder
+  `vm/ops/build_gated_ooi7_split.py` has never been run and is unproven if it returns.
+- `docs/INDEX.md` is generated by `tools/index_docs.py`, never edited by hand.
 
 ## Where the history lives
 
-`docs/sessions/2026-W47.md` covers 16 to 19 November, and `docs/sessions/2026-W48.md` covers 23 to 24
-November. Decisions are one file each under `docs/decisions/`. Split and run records are under
-`experiments/frozen_data_experiments/`. The EDA workbook and its verifier are in
-`reports/frozen_eda_20261118/`, with state in `docs/frozen_eda_workbook_20261118.md`. The crop decision
-and final read are `docs/decisions/2026-11-24-crop-on-hold.md` and
-`reports/preprocessing/draft2_crop_sizes_20261124.md`.
+`docs/sessions/2026-W49.md` covers 1 to 4 December; `docs/sessions/2026-W50.md`
+covers 7 December, the open-item review, the exploration ruling and the docs pass.
+Decisions are one file each under `docs/decisions/`. Split and run records are under
+`experiments/frozen_data_experiments/`.

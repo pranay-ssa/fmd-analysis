@@ -61,3 +61,10 @@ boxes are HEMA Fragment. Verified counts:
 - Whether the 289 cavity-state pictures stay in the training set as an
   out-of-frame bucket or drop out.
 - Confirm the `P3_HE` reading with the client in ticket 018.
+
+
+**Closed 2026-12-07.** The 300 micron gate is pass/fail reporting only: no box is dropped from
+training at preprocessing. The 289 cavity-state pictures no longer raise the out-of-frame
+question, because the frozen detector trains every picture and an empty label file marks
+background. Confirming the `P3_HE` reading with the client is superseded by the frozen
+annotation, which carries HEMA as one class.

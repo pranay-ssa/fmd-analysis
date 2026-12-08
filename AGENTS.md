@@ -72,6 +72,41 @@ Anything a lead or a client will read is written for them, not for us.
 - The five-line doc header is for repository docs only; a workbook page does
   not carry it.
 
+### Presentation block (approved 2026-12-07)
+
+Every workbook we send follows one set of conventions, held in code and not in
+a prompt. The full decision is
+`docs/decisions/2026-11-26-presentation-conventions.md`; this is the working
+form, with the six open points settled on 2026-12-07 folded in.
+
+1. **Headers use the field-standard term**: precision, recall, F1, threshold,
+   AUPRC, AUROC, exact match, macro average. No plain substitute such as
+   "missed", "carried" or "false marks", and no bracketed gloss beyond the
+   standard abbreviation. Every term is defined once on a definitions sheet.
+2. **Counts are the primary number.** A share column appears only when the
+   population is small enough that a count alone misleads, and never without
+   the two counts that produced it. A 0 to 1 score such as AUPRC or AUROC never
+   shares a column with a percent, and a fraction never shares a column with a
+   percent.
+3. **Scope: workbooks we send.** Internal comparison tables keep their shares,
+   because they are read by us and not quoted.
+4. **Every count names its population in the header**, and says which population
+   it is: labelled pictures (13,635) or all records (13,682) in the frozen set.
+5. **Totals and averages are two rows.** A totals row carries counts only; a
+   macro average row carries rates only. Two operating points are two tables,
+   not sixteen columns in one row.
+6. **Extra findings are not sent until asked for.** They go to a separate note
+   that names itself as extra, never beside the asked number.
+7. **Format: workbooks.** Decks and chat messages follow the reader-facing
+   prose rules above instead.
+8. **Result first, method last.** The asked number is the first table; how it
+   was obtained is at most one plain sentence.
+9. **Workbooks delivered before 2026-12-07 that lead with a share column are
+   superseded as a class.** They stay on file as the record of what was sent
+   and are not edited, because a sent artifact is never overwritten. The
+   supersession lives here and in the decision doc, not inside the file. A
+   metric printed as a percent is not part of this.
+
 ## The Notion Work OS board
 
 - The board shows state; this repository holds the facts. A push writes titles, notes and numbers

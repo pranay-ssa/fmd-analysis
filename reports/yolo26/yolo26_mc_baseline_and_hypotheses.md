@@ -14,6 +14,11 @@ where: reports/yolo26/yolo26_mc_baseline_and_hypotheses.md
 > client rules which folder is authoritative. The pictures, the boxes and the other classes are not
 > affected. Detail: `docs/naming_open_question_20260922.md`.
 
+> **Resolved 2026-12-07.** The frozen annotation counts take precedence over both folders, so
+> the class boundary does not need a client answer and the per-class figures below stand as
+> reported.
+
+
 **Date:** 2026-09-11
 **Dataset:** dataset_multiclass (346 train / 88 val, 10 defect classes, AABB labels from OBB conversion)
 **Model:** YOLO26n, 100 epochs, batch 8, imgsz 1280, auto LR, seed 42

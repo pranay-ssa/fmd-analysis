@@ -2,7 +2,7 @@
 title: The Fiber and Extraneous Polymer naming question, and why the current results stand
 date: 2026-09-22
 type: reference
-status: active
+status: superseded
 where: docs/naming_open_question_20260922.md
 ---
 

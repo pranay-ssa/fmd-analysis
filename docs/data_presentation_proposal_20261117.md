@@ -2,7 +2,7 @@
 title: How we present results to the lead - proposal for discussion
 date: 2026-11-17
 type: protocol
-status: active
+status: superseded
 where: docs/data_presentation_proposal_20261117.md
 ---
 

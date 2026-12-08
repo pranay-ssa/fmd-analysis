@@ -2,7 +2,7 @@
 title: "Ticket 040: score the Experiment 1 checkpoint on the Experiment 3.1 test population"
 date: 2026-11-16
 type: protocol
-status: active
+status: done
 where: docs/wayfinder/tickets/040-exp3-1-stage0-score.md
 ---
 Type: run, AFK. Map: [Experiment 3.1](../exp3_1_size_gate_20261116.md).
@@ -38,3 +38,7 @@ How does the Experiment 1 nineteen-column checkpoint score the four gated classe
 1,533 predictions written, the double-score check passes, `run.json` status ok, and the AUROC is
 reported with its support (79 gated against 380 unflagged for Foreign Matter). Report the number
 in the card; the scorer recomputes it independently in ticket 043.
+
+## Resolution (2026-12-07)
+
+Closed as stale-header cleanup. The work ran and its artifacts are on disk: `run/exp3_1_gate4_224_20261117/` and `run/exp3_1_gate4_448_20261117/` each hold `run.json`, `metrics.json`, `predictions.npz` and `thresholds.json`, with `run/exp3_1_scores_20261117/` and `run/exp3_1_stage0_20261117/` beside them. The readout is `docs/wayfinder/exp3_1_size_gate_20261116.md` and the workbooks are `reports/multilabel_production/size_gate_pilot_20261116.xlsx` and `size_gate_redo_20261116.xlsx`.

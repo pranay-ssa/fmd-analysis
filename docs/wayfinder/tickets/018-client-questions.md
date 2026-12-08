@@ -16,6 +16,12 @@ Type: task, HITL. Map:
 The draft is written at `reports/eda_full/client_questions_20261015.md`. Sending it
 is the user's, since the user sends lead-facing messages directly.
 
+> **Closed 2026-12-07.** The draft was deleted without being sent. Of its eight
+> questions, six are settled by the frozen annotation and one, the microns-per-pixel
+> scale, is taken to the lead directly rather than through a document. The surviving
+> questions are few enough to ask in chat. This ticket is done and stays as the
+> record of how the list was ordered.
+
 Eight questions, in the order they change what we can say:
 
 0. The scale itself, which is now the top item. The client's own gate inverts to about

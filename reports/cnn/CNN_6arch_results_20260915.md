@@ -14,6 +14,11 @@ where: reports/cnn/CNN_6arch_results_20260915.md
 > client rules which folder is authoritative. The pictures, the boxes and the other classes are not
 > affected. Detail: `docs/naming_open_question_20260922.md`.
 
+> **Resolved 2026-12-07.** The frozen annotation counts take precedence over both folders, so
+> the class boundary does not need a client answer and the per-class figures below stand as
+> reported.
+
+
 **Date:** 2026-09-15
 **Scope:** the six-architecture matrix (ResNet18, ResNet50, MultiLevel MultiScale, MultiLevel Attention,
 Inception plus branch attention, Inception plus refined decode) on the combined 22-class dataset, plus the

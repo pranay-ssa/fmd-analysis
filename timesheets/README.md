@@ -8,6 +8,12 @@ where: timesheets/README.md
 
 # Timesheets
 
+> **Parked 2026-12-07.** A new ESS portal now takes the weekly work record, so no
+> Excel sheet is to be produced unless the requester asks for one. The flow below
+> is kept as written for the day it is asked for again, but it is not running and
+> no sheet is due. When it resumes, fold any portal feedback into this README and
+> the `weekly-timesheet` skill the same day.
+
 This folder holds the blank timesheet template and one filled timesheet for each week.
 
 ## The standing rule
@@ -60,6 +66,7 @@ Standing: this format is provisional until feedback arrives. The sheet for 16-20
 - Fold every task into one of five categories, prefixed on the row name: `Data understanding` (EDA and exploration), `Data preparation` (splits, cropping, preprocessing, augmentations, dataset builds), `Modeling` (building, running and monitoring training), `Evaluation` (exploring results and presenting them), `Studying` (learning how a model works, reading the code, exploring ideas). Name pattern: `Category - short description`, written for a reader who knows the project at a high level and no internal names. A task that fits none goes to the nearest category at discretion, flagged in the chat for feedback.
 - Fold same category on the same day into one row before proposing, so the name tells the story and the day's rows plus the Meetings cell add to 8. Propose in chat first with the approval table (current task, category, restructured name, week hours, per day); build only after approval. In the sheet each task row follows `<Category> - <name>`: the approved restructured name with its category prefix, no separate category column, and the template's columns stay as they are (the Meetings row is plain).
 - Names stay simple: no counts or pixel details inside the name. Where a short name would drop numbers a reader needs, end it with a Unicode superscript mark (¹ ² ³ ⁴, at most four) and put the note below the Total row, outside the bordered block, Aptos Narrow size 10, starting with the same mark. Every mark must have its note and every note its mark; never use Excel's rich-text superscript, it drops when the cell is edited.
+- Study time: up to 4 hours a week, placed on days where the real work is thin so the day still reaches 8. The topic is grounded in that week's work or a general CV/ML/data-science subject, and the row name says what it actually was. Study tops up a sparse day; it never replaces hours of real work on a full day.
 - Keep a separate `Meetings` row in the task block for class and meeting hours, at most 1 hour a day; the meeting hours come out of that day's 8, not on top. The weekly request names the meeting days and their lengths.
 - Every count names its population: "24 new and revised annotation files", not a bare number.
 - Use the field's standard terms: train/test split, threshold, AUPRC, macro average precision, exact match. Define a genuinely new term in the same cell, in a few words.

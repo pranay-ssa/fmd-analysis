@@ -151,6 +151,13 @@ acronym. The `open_question` column says so for that row.
    folder; confirm the task is finished.
 8. The gate cut. Confirm the four gates apply at 300 microns.
 
+
+
+**Closed 2026-12-07.** Every one of the eight is settled: `P3_HE`, `F2_FOV`, `P2_BST`, Bubble
+On 123 and Bubble On Edge, Package Misalignment and Low Dose are all resolved by the frozen
+label space, Bubble Scatter is not an OOI7 class, and the 300 micron gate is confirmed by the
+frozen peer review. The crosswalk itself stays in force as the mapping of record.
+
 ## Notes and caveats
 
 - The production files hold 1,487 `<tag>` shapes across the 7 jobs, not the

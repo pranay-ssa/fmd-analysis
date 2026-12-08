@@ -62,6 +62,10 @@ YOLO26 experiments use the same frozen split (346/88, seed 42) as YOLO11. Three 
 - Do check the GPU is free (one-at-a-time on the shared A100) before launching.
 - Do use batch size consistently within a comparison set (batch 8 for batch-2+; batch-1 at 16 is reference only).
 - Do treat precision/recall as diagnostics and mAP + IoU as the decision metrics.
+- Do keep every pre-frozen row marked `phase: exploration`. Its numbers do not
+  carry into the frozen data (decision `2026-12-07-exploration-vs-frozen`).
+- Do add a frozen-phase row only from a run scored on `frozen_data_20261117` or
+  a `frozen_70_15_15_*` split, never by editing an exploration row.
 
 ## 5. Don'ts
 
@@ -76,6 +80,7 @@ YOLO26 experiments use the same frozen split (346/88, seed 42) as YOLO11. Three 
 - Don't omit the head-level yaml keys when forking (`end2end`, `reg_max`) or shorten a module's arg list (`SPPF [1024, 5]` instead of `[1024, 5, 3, True]`). `parse_model` fills the gaps with different defaults and the fork silently becomes a different detector; see ADR-011 and pitfall P-9.
 - Don't add raw backbone features directly to the head unprocessed. The FPN's sequential fusion is the design that works; if you want to add features, process them first (C3k2, channel reduction) and keep the standard FPN path intact. Note the supporting *evidence* for this is pending (V1/V2 were unattributable, R1 pending).
 - Don't compare a fork trained from scratch against a control trained from pretrained weights. Match the initialisation (ADR-012).
+- Don't launch an experiment because the registry lists it. **A new experiment runs only when the lead asks for it** (decision `2026-12-07-exploration-vs-frozen`); an ideated row is a backlog, not a queue.
 
 ## 6. Pitfalls (specific to this experiment line)
 
