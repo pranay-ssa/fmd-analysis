@@ -1,0 +1,7 @@
+2026-11-26T06:07:48+00:00 watcher pid=791653 mode=now host=vm-amd-a100-westus2 started=2026-11-26T06:07:48+00:00
+2026-11-26T06:07:48+00:00 policy: quiet 600s, check 60s, max wait 43200s, mem<10000 MiB, util<20%, new PID resets
+2026-11-26T06:07:48+00:00 launch 2026-11-26T06:07:48+00:00 columns=lp10 table=/data/FMD_Data_26082026/frozen_data_20261117/splits/frozendata_split_lp10_70_15_15/labels_10.csv
+2026-11-26T06:26:17+00:00 trainer exited rc=0
+run.json written: /home/pranayp/frozen_data_experiments/multilabel_lp10/runs/20261126_resnet50_224_seed42/run.json status=ok rc=0
+stage status updated: /home/pranayp/frozen_data_experiments/multilabel_lp10/runs/20261126_resnet50_224_seed42/stage_status.json status=ok
+2026-11-26T06:26:17+00:00 done rc=0

@@ -1,0 +1,64 @@
+{
+ "experiment": "multilabel_lp10",
+ "part": "Experiment 2, part 1 - ten LP tags, no pass/fail",
+ "run_id": "20261126_resnet50_224_seed42",
+ "status": "ok",
+ "started_at": "2026-11-26T06:07:48+00:00",
+ "checked_at": "2026-11-26T06:07:48+00:00",
+ "mode": "now",
+ "policy": {
+  "quiet_seconds": 600,
+  "check_seconds": 60,
+  "max_wait_seconds": 43200,
+  "memory_ceiling_mib": 10000,
+  "utilization_ceiling_pct": 20
+ },
+ "gpu": {
+  "memory_used_mib": null,
+  "utilization_pct": null,
+  "quiet_seconds_so_far": 0
+ },
+ "launched_at": "2026-11-26T06:07:48+00:00",
+ "table": "/data/FMD_Data_26082026/frozen_data_20261117/splits/frozendata_split_lp10_70_15_15/labels_10.csv",
+ "image_root": "/data/FMD_Data_26082026/frozen_data_20261117/images",
+ "columns": [
+  "P1_MPP",
+  "P1_ML",
+  "P2_LOC",
+  "P2_DC",
+  "P1_NL",
+  "P1_FL",
+  "P2_LD",
+  "P1_COC",
+  "P2_FOV",
+  "P1_PPM"
+ ],
+ "recipe": "ResNet50, 224 px, BCEWithLogitsLoss with inverse-frequency pos_weight, SGD 1e-4 momentum 0.9 Nesterov, batch 8, 50 epochs, seed 42",
+ "pid": 791653,
+ "pid_running": false,
+ "log": "/home/pranayp/frozen_data_experiments/multilabel_lp10/runs/20261126_resnet50_224_seed42/watcher.log",
+ "run_log": "/home/pranayp/frozen_data_experiments/multilabel_lp10/runs/20261126_resnet50_224_seed42/run.log",
+ "stop": "touch /home/pranayp/frozen_data_experiments/multilabel_lp10/runs/20261126_resnet50_224_seed42/watcher.stop or kill $(cat /home/pranayp/frozen_data_experiments/multilabel_lp10/runs/20261126_resnet50_224_seed42/watcher.pid)",
+ "completed_at": "2026-11-26T06:26:17+00:00",
+ "exit_code": 0,
+ "run_json": "/home/pranayp/frozen_data_experiments/multilabel_lp10/runs/20261126_resnet50_224_seed42/run.json",
+ "result": {
+  "primary": {
+   "name": "macro_auprc_lp10",
+   "value": 0.9617968001533361
+  },
+  "headline": {
+   "macro_auprc": 0.9617968001533361,
+   "macro_auroc": 0.9951194688214617,
+   "macro_f1_0.5": 0.9171088268723592,
+   "macro_f1_chosen": 0.9241368763230554,
+   "macro_precision_0.5": 0.8774776906831623,
+   "macro_recall_0.5": 0.9705369735355888,
+   "macro_precision_chosen": 0.9084196686280682,
+   "macro_recall_chosen": 0.9463001595539,
+   "exact_match_0.5": 0.8466076696165191,
+   "hamming_0.5": 0.01910029498525074
+  },
+  "test_pictures": 1356
+ }
+}

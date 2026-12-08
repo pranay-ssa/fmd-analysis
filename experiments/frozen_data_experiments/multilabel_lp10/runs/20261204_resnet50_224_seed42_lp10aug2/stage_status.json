@@ -1,0 +1,64 @@
+{
+ "experiment": "multilabel_lp10_trainaug2",
+ "part": "Experiment 2, part 1 second augmented arm - ten LP tags, December delivery, no pass/fail",
+ "run_id": "20261204_resnet50_224_seed42_lp10aug2",
+ "status": "ok",
+ "started_at": "2026-12-04T08:59:58+00:00",
+ "checked_at": "2026-12-04T08:59:58+00:00",
+ "mode": "now",
+ "policy": {
+  "quiet_seconds": 600,
+  "check_seconds": 60,
+  "max_wait_seconds": 43200,
+  "memory_ceiling_mib": 10000,
+  "utilization_ceiling_pct": 20
+ },
+ "gpu": {
+  "memory_used_mib": null,
+  "utilization_pct": null,
+  "quiet_seconds_so_far": 0
+ },
+ "launched_at": "2026-12-04T08:59:58+00:00",
+ "table": "/data/FMD_Data_26082026/frozen_data_20261117/splits/frozendata_split_lp10_70_15_15_trainaug2/labels_10.csv",
+ "image_root": "/data/FMD_Data_26082026",
+ "columns": [
+  "P1_MPP",
+  "P1_ML",
+  "P2_LOC",
+  "P2_DC",
+  "P1_NL",
+  "P1_FL",
+  "P2_LD",
+  "P1_COC",
+  "P2_FOV",
+  "P1_PPM"
+ ],
+ "recipe": "ResNet50, 224 px, BCEWithLogitsLoss with inverse-frequency pos_weight, SGD 1e-4 momentum 0.9 Nesterov, batch 8, 50 epochs, seed 42; train = baseline 6,446 + 3,906 augmented",
+ "pid": 1059437,
+ "pid_running": false,
+ "log": "/home/pranayp/frozen_data_experiments/multilabel_lp10/runs/20261204_resnet50_224_seed42_lp10aug2/watcher.log",
+ "run_log": "/home/pranayp/frozen_data_experiments/multilabel_lp10/runs/20261204_resnet50_224_seed42_lp10aug2/run.log",
+ "stop": "touch /home/pranayp/frozen_data_experiments/multilabel_lp10/runs/20261204_resnet50_224_seed42_lp10aug2/watcher.stop or kill $(cat /home/pranayp/frozen_data_experiments/multilabel_lp10/runs/20261204_resnet50_224_seed42_lp10aug2/watcher.pid)",
+ "completed_at": "2026-12-04T09:29:14+00:00",
+ "exit_code": 0,
+ "run_json": "/home/pranayp/frozen_data_experiments/multilabel_lp10/runs/20261204_resnet50_224_seed42_lp10aug2/run.json",
+ "result": {
+  "primary": {
+   "name": "macro_auprc_lp10",
+   "value": 0.9659689385328175
+  },
+  "headline": {
+   "macro_auprc": 0.9659689385328175,
+   "macro_auroc": 0.9958147763653088,
+   "macro_f1_0.5": 0.9298954299791496,
+   "macro_f1_chosen": 0.934704830926902,
+   "macro_precision_0.5": 0.902046507569219,
+   "macro_recall_0.5": 0.9623733246642365,
+   "macro_precision_chosen": 0.9216400690771588,
+   "macro_recall_chosen": 0.9497816683599865,
+   "exact_match_0.5": 0.8613569321533924,
+   "hamming_0.5": 0.016887905604719766
+  },
+  "test_pictures": 1356
+ }
+}

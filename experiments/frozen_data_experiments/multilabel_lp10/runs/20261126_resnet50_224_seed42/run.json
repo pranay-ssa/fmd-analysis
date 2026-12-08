@@ -1,0 +1,204 @@
+{
+  "run_id": "20261126_resnet50_224_seed42",
+  "experiment": "multilabel_lp10",
+  "date": "2026-11-26",
+  "status": "ok",
+  "started_at": "2026-11-26T06:07:48+00:00",
+  "completed_at": "2026-11-26T06:26:17+00:00",
+  "exit_code": 0,
+  "command": "/home/pranayp/fmd-analysis/.venv/bin/python experiments/multilabel_ooi/train_multilabel.py --columns lp10 --table /data/FMD_Data_26082026/frozen_data_20261117/splits/frozendata_split_lp10_70_15_15/labels_10.csv --image-root /data/FMD_Data_26082026/frozen_data_20261117/images --out /home/pranayp/frozen_data_experiments/multilabel_lp10/runs/20261126_resnet50_224_seed42 --arch resnet50 --imgsz 224 --batch 8 --epochs 50 --lr 1e-4 --seed 42 --pos-weight on --expect-counts on --workers 8",
+  "trainer": {
+    "path": "experiments/multilabel_ooi/train_multilabel.py",
+    "md5": "db22ce7b2f3261701227c07c51a60992"
+  },
+  "host": "vm-amd-a100-westus2",
+  "artifacts": {
+    "metrics.json": "/home/pranayp/frozen_data_experiments/multilabel_lp10/runs/20261126_resnet50_224_seed42/metrics.json",
+    "thresholds.json": "/home/pranayp/frozen_data_experiments/multilabel_lp10/runs/20261126_resnet50_224_seed42/thresholds.json",
+    "predictions.npz": "/home/pranayp/frozen_data_experiments/multilabel_lp10/runs/20261126_resnet50_224_seed42/predictions.npz",
+    "final.pt": "/home/pranayp/frozen_data_experiments/multilabel_lp10/runs/20261126_resnet50_224_seed42/final.pt",
+    "run.log": "/home/pranayp/frozen_data_experiments/multilabel_lp10/runs/20261126_resnet50_224_seed42/run.log",
+    "metrics_md5": "d161bcc9f78a4286932e97e6788fc58d",
+    "predictions_md5": "c0ef329dd5160e82e622b045e5c108bc"
+  },
+  "columns_mode": "lp10",
+  "split": {
+    "path": "/data/FMD_Data_26082026/frozen_data_20261117/splits/frozendata_split_lp10_70_15_15/labels_10.csv",
+    "md5": "3a6b04eed104dc40ee16f6a8cfd20236",
+    "source": "split column of the lp10 label table",
+    "counts": {
+      "train": 6446,
+      "val": 1397,
+      "test": 1356
+    },
+    "frozen": {
+      "train": 6446,
+      "val": 1397,
+      "test": 1356
+    },
+    "split_file": "/data/FMD_Data_26082026/frozen_data_20261117/splits/frozendata_split_lp10_70_15_15/split.csv",
+    "split_file_md5": "1fdfe53924f75401992d62149928b025",
+    "parent": "frozen_70_15_15_20261124 (17-column assignment, object columns dropped)"
+  },
+  "config": {
+    "columns": "lp10",
+    "gated_target": "ignored",
+    "pos_weight": "on",
+    "output_columns": [
+      "P1_MPP",
+      "P1_ML",
+      "P2_LOC",
+      "P2_DC",
+      "P1_NL",
+      "P1_FL",
+      "P2_LD",
+      "P1_COC",
+      "P2_FOV",
+      "P1_PPM"
+    ],
+    "arch": "resnet50",
+    "imgsz": 224,
+    "batch": 8,
+    "epochs": 50,
+    "lr": 0.0001,
+    "seed": 42,
+    "device": "cuda",
+    "split_shape": "70/15/15",
+    "threshold_source": "val",
+    "recipe": "resnet50, 224, batch 8, 50 epochs, no early stopping, SGD lr 1e-4 momentum 0.9 (nesterov, weight decay 1e-4), seed 42, BCEWithLogitsLoss",
+    "table": "/data/FMD_Data_26082026/frozen_data_20261117/splits/frozendata_split_lp10_70_15_15/labels_10.csv",
+    "table_md5": "3a6b04eed104dc40ee16f6a8cfd20236",
+    "split_md5": "1fdfe53924f75401992d62149928b025",
+    "truth": "class-level for the ten lens columns; no object column, no gate, no pass/fail verdict"
+  },
+  "metrics": {
+    "primary": {
+      "name": "macro_auprc_lp10",
+      "value": 0.9617968001533361
+    },
+    "headline": {
+      "macro_auprc": 0.9617968001533361,
+      "macro_auroc": 0.9951194688214617,
+      "macro_f1_0.5": 0.9171088268723592,
+      "macro_f1_chosen": 0.9241368763230554,
+      "macro_precision_0.5": 0.8774776906831623,
+      "macro_recall_0.5": 0.9705369735355888,
+      "macro_precision_chosen": 0.9084196686280682,
+      "macro_recall_chosen": 0.9463001595539,
+      "exact_match_0.5": 0.8466076696165191,
+      "hamming_0.5": 0.01910029498525074
+    },
+    "per_class": {
+      "P1_MPP": {
+        "name": "Missing Primary Package",
+        "test_pictures_actual": 214,
+        "test_pictures_predicted": 214,
+        "auprc": 1.0,
+        "auroc": 1.0,
+        "precision_chosen": 1.0,
+        "recall_chosen": 1.0,
+        "f1_chosen": 1.0
+      },
+      "P1_ML": {
+        "name": "Multiple Lens",
+        "test_pictures_actual": 227,
+        "test_pictures_predicted": 256,
+        "auprc": 0.9888790405758983,
+        "auroc": 0.9980431788296532,
+        "precision_chosen": 0.88671875,
+        "recall_chosen": 1.0,
+        "f1_chosen": 0.9399585921325052
+      },
+      "P2_LOC": {
+        "name": "Lens Off Center",
+        "test_pictures_actual": 236,
+        "test_pictures_predicted": 276,
+        "auprc": 0.9224850369025311,
+        "auroc": 0.9851240920096852,
+        "precision_chosen": 0.8007246376811594,
+        "recall_chosen": 0.9364406779661016,
+        "f1_chosen": 0.86328125
+      },
+      "P2_DC": {
+        "name": "Dirty Camera",
+        "test_pictures_actual": 299,
+        "test_pictures_predicted": 283,
+        "auprc": 0.9760182225548084,
+        "auroc": 0.991067671171328,
+        "precision_chosen": 0.9717314487632509,
+        "recall_chosen": 0.919732441471572,
+        "f1_chosen": 0.9450171821305843
+      },
+      "P1_NL": {
+        "name": "No Lens",
+        "test_pictures_actual": 108,
+        "test_pictures_predicted": 110,
+        "auprc": 0.9985373905377213,
+        "auroc": 0.9998850011870846,
+        "precision_chosen": 0.9818181818181818,
+        "recall_chosen": 1.0,
+        "f1_chosen": 0.9908256880733944
+      },
+      "P1_FL": {
+        "name": "Folded Lens",
+        "test_pictures_actual": 88,
+        "test_pictures_predicted": 123,
+        "auprc": 0.7702777524768463,
+        "auroc": 0.9825064525379983,
+        "precision_chosen": 0.6016260162601627,
+        "recall_chosen": 0.8409090909090909,
+        "f1_chosen": 0.7014218009478673
+      },
+      "P2_LD": {
+        "name": "Low Dose",
+        "test_pictures_actual": 319,
+        "test_pictures_predicted": 286,
+        "auprc": 0.9890378031512378,
+        "auroc": 0.9957043920399754,
+        "precision_chosen": 0.986013986013986,
+        "recall_chosen": 0.8840125391849529,
+        "f1_chosen": 0.9322314049586777
+      },
+      "P1_COC": {
+        "name": "Cavity Off Center",
+        "test_pictures_actual": 122,
+        "test_pictures_predicted": 123,
+        "auprc": 0.9994219366516959,
+        "auroc": 0.9999402184021043,
+        "precision_chosen": 0.983739837398374,
+        "recall_chosen": 0.9918032786885246,
+        "f1_chosen": 0.9877551020408164
+      },
+      "P2_FOV": {
+        "name": "View Obstructed",
+        "test_pictures_actual": 33,
+        "test_pictures_predicted": 33,
+        "auprc": 0.9765128210465202,
+        "auroc": 0.9993357612405231,
+        "precision_chosen": 0.9090909090909091,
+        "recall_chosen": 0.9090909090909091,
+        "f1_chosen": 0.9090909090909091
+      },
+      "P1_PPM": {
+        "name": "Package Misalignment",
+        "test_pictures_actual": 158,
+        "test_pictures_predicted": 161,
+        "auprc": 0.996797997636102,
+        "auroc": 0.9995879207962638,
+        "precision_chosen": 0.9627329192546584,
+        "recall_chosen": 0.9810126582278481,
+        "f1_chosen": 0.9717868338557994
+      }
+    },
+    "timing": {
+      "seconds_total": 1103.9,
+      "seconds_training": 1095.1,
+      "seconds_per_epoch": 21.9,
+      "seconds_validation": 4.4,
+      "seconds_inference": 4.3,
+      "inference_images": 1356,
+      "inference_ms_per_image": 3.19
+    }
+  },
+  "notes": "Trainer exit 0; every number above is from this arm's metrics.json."
+}

@@ -1,0 +1,72 @@
+{
+ "name": "frozen_70_15_15_20261124_lp10_trainaug_bmp",
+ "date": "2026-11-27",
+ "head": "LP presentation tags",
+ "assignment": "baseline lp10 rows unchanged (assignment inherited from frozen_70_15_15_20261124); 2,792 augmented copies appended, all train; val and test membership identical to the baseline folder",
+ "parent": {
+  "folder": "frozendata_split_lp10_70_15_15",
+  "labels_10.csv": "3a6b04eed104dc40ee16f6a8cfd20236"
+ },
+ "supersedes": {
+  "folder": "frozendata_split_lp10_70_15_15_trainaug",
+  "run": "20261127_resnet50_224_seed42_lp10aug",
+  "reason": "the augmented set was converted to BMP, the lead's final format, and the PNG tree was deleted by its owner; manifests verified identical row by row before publishing"
+ },
+ "augmentation": {
+  "source": "/home/amd100-user/FMD_Data_26082026/augmented_bmp",
+  "classes": {
+   "COC": "P1_COC",
+   "FL": "P1_FL",
+   "FOV": "P2_FOV",
+   "NL": "P1_NL"
+  },
+  "rows": 2792,
+  "techniques": "A = two safe transforms (brightness, contrast, gamma, gauss_noise, vignette, hflip, rot180); D = LaMa erase of safe bubble boxes, then A; labels inherited from the source row",
+  "csv_md5": {
+   "COC": "10699cdfdfc3624efb7b31e8eb50099c",
+   "FL": "0ace276f36628d536189bb8196a611e7",
+   "FOV": "617b6ec5fd22c1cf8377f64520c866a8",
+   "NL": "f78dcd33a217ba09a4e8c2abb5f240e6"
+  },
+  "generators": "/home/srikantht/scripts/agumentation/augment_{coc,fl,fov,nl}.py"
+ },
+ "images": {
+  "root": "/data/FMD_Data_26082026/frozen_data_20261117",
+  "note": "image_path is root-relative: frozen rows images/<basename>.bmp, augmented rows images_aug_lp10/<CLS>/<file>.bmp; images_aug_lp10/<CLS> is a symlink to /home/amd100-user/FMD_Data_26082026/augmented_bmp/<CLS>/images, nothing copied.",
+  "identity": "the md5 column of augmented rows carries the SOURCE image md5 (decision of 2026-11-27); the per-file content md5 of every augmented BMP is in images_md5.csv beside this table."
+ },
+ "no_split_csv": "the trainer's md5-keyed split.csv cross-check cannot hold once rows share a source md5; the file is deliberately absent and the trainer skips it",
+ "columns": [
+  "P1_MPP",
+  "P1_ML",
+  "P2_LOC",
+  "P2_DC",
+  "P1_NL",
+  "P1_FL",
+  "P2_LD",
+  "P1_COC",
+  "P2_FOV",
+  "P1_PPM"
+ ],
+ "split_counts": {
+  "train": 9238,
+  "val": 1397,
+  "test": 1356
+ },
+ "class_totals": {
+  "P1_MPP": 1427,
+  "P1_ML": 2191,
+  "P2_LOC": 2131,
+  "P2_DC": 2248,
+  "P1_NL": 1416,
+  "P1_FL": 1273,
+  "P2_LD": 2141,
+  "P1_COC": 1382,
+  "P2_FOV": 1066,
+  "P1_PPM": 1055
+ },
+ "files": {
+  "labels_10.csv": "712e122c4b60fceae8b2ea5b54b6876a",
+  "images_md5.csv": "c968395ff63e8830178fda23794de972"
+ }
+}

@@ -1,0 +1,76 @@
+lp10 table: /data/FMD_Data_26082026/frozen_data_20261117/splits/frozendata_split_lp10_70_15_15/labels_10.csv md5 3a6b04eed104dc40ee16f6a8cfd20236
+rows: 9199: 6446 train / 1397 val / 1356 test
+lp10 expected counts from: /data/FMD_Data_26082026/frozen_data_20261117/splits/frozendata_split_lp10_70_15_15/meta.json
+lp10 train positives: P1_MPP=999, P1_ML=1060, P2_LOC=1099, P2_DC=1393, P1_NL=505, P1_FL=410, P2_LD=1486, P1_COC=572, P2_FOV=156, P1_PPM=739
+image root ok: 40 sampled pictures found under /data/FMD_Data_26082026/frozen_data_20261117/images
+/home/pranayp/fmd-analysis/experiments/multilabel_ooi/train_multilabel.py:1599: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=(device.type == "cuda"))
+/home/pranayp/fmd-analysis/experiments/multilabel_ooi/train_multilabel.py:1610: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=(device.type == "cuda")):
+epoch 01/50  train loss 1.1124
+epoch 02/50  train loss 0.8574
+epoch 03/50  train loss 0.6417
+epoch 04/50  train loss 0.4979
+epoch 05/50  train loss 0.4155
+epoch 06/50  train loss 0.3731
+epoch 07/50  train loss 0.3299
+epoch 08/50  train loss 0.3017
+epoch 09/50  train loss 0.2728
+epoch 10/50  train loss 0.2561
+epoch 11/50  train loss 0.2326
+epoch 12/50  train loss 0.2168
+epoch 13/50  train loss 0.2088
+epoch 14/50  train loss 0.1941
+epoch 15/50  train loss 0.1856
+epoch 16/50  train loss 0.1756
+epoch 17/50  train loss 0.1678
+epoch 18/50  train loss 0.1579
+epoch 19/50  train loss 0.1564
+epoch 20/50  train loss 0.1471
+epoch 21/50  train loss 0.1409
+epoch 22/50  train loss 0.1370
+epoch 23/50  train loss 0.1330
+epoch 24/50  train loss 0.1284
+epoch 25/50  train loss 0.1222
+epoch 26/50  train loss 0.1187
+epoch 27/50  train loss 0.1124
+epoch 28/50  train loss 0.1123
+epoch 29/50  train loss 0.1072
+epoch 30/50  train loss 0.1085
+epoch 31/50  train loss 0.1044
+epoch 32/50  train loss 0.0970
+epoch 33/50  train loss 0.0949
+epoch 34/50  train loss 0.0913
+epoch 35/50  train loss 0.0877
+epoch 36/50  train loss 0.0864
+epoch 37/50  train loss 0.0842
+epoch 38/50  train loss 0.0812
+epoch 39/50  train loss 0.0782
+epoch 40/50  train loss 0.0764
+epoch 41/50  train loss 0.0733
+epoch 42/50  train loss 0.0714
+epoch 43/50  train loss 0.0680
+epoch 44/50  train loss 0.0688
+epoch 45/50  train loss 0.0662
+epoch 46/50  train loss 0.0666
+epoch 47/50  train loss 0.0639
+epoch 48/50  train loss 0.0619
+epoch 49/50  train loss 0.0584
+epoch 50/50  train loss 0.0598
+/home/pranayp/fmd-analysis/experiments/multilabel_ooi/train_multilabel.py:1544: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=(device.type == "cuda")):
+thresholds chosen on 1397 val pictures: 10 tuned, 0 default
+  P1_MPP                   0.40  (val, val F1 0.998 vs 0.995 at 0.5)
+  P1_ML                    0.40  (val, val F1 0.927 vs 0.925 at 0.5)
+  P2_LOC                   0.60  (val, val F1 0.830 vs 0.822 at 0.5)
+  P2_DC                    0.60  (val, val F1 0.922 vs 0.912 at 0.5)
+  P1_NL                    0.65  (val, val F1 0.986 vs 0.981 at 0.5)
+  P1_FL                    0.60  (val, val F1 0.681 vs 0.646 at 0.5)
+  P2_LD                    0.90  (val, val F1 0.963 vs 0.941 at 0.5)
+  P1_COC                   0.65  (val, val F1 0.979 vs 0.968 at 0.5)
+  P2_FOV                   0.90  (val, val F1 0.930 vs 0.857 at 0.5)
+  P1_PPM                   0.90  (val, val F1 0.987 vs 0.972 at 0.5)
+metrics written: /home/pranayp/frozen_data_experiments/multilabel_lp10/runs/20261126_resnet50_224_seed42/metrics.json
+thresholds written: /home/pranayp/frozen_data_experiments/multilabel_lp10/runs/20261126_resnet50_224_seed42/thresholds.json
+timing: train 1095.1s (21.9s/epoch), val 4.4s, test 4.3s = 3.19 ms/image on 1356 test pictures
+primary: macro_auprc_lp10 = 0.9618

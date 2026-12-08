@@ -1,0 +1,66 @@
+{
+ "name": "frozen_70_15_15_20261124_lp10_trainaug",
+ "date": "2026-11-27",
+ "head": "LP presentation tags",
+ "assignment": "baseline lp10 rows unchanged (assignment inherited from frozen_70_15_15_20261124); 2,792 augmented copies appended, all train; val and test membership identical to the baseline folder",
+ "parent": {
+  "folder": "frozendata_split_lp10_70_15_15",
+  "labels_10.csv": "3a6b04eed104dc40ee16f6a8cfd20236"
+ },
+ "augmentation": {
+  "source": "/home/srikantht/augmented",
+  "classes": {
+   "COC": "P1_COC",
+   "FL": "P1_FL",
+   "FOV": "P2_FOV",
+   "NL": "P1_NL"
+  },
+  "rows": 2792,
+  "techniques": "A = two safe transforms (brightness, contrast, gamma, gauss_noise, vignette, hflip, rot180); D = LaMa erase of safe bubble boxes, then A; labels inherited from the source row",
+  "csv_md5": {
+   "COC": "57b15e58b32fa16947405759e9051ad1",
+   "FL": "b8e529a762736097629ab599ff70747c",
+   "FOV": "e043cd128c9492ad06b486270dfa140e",
+   "NL": "12542886385132a2b2d3f743038e0227"
+  },
+  "generators": "/home/srikantht/scripts/agumentation/augment_{coc,fl,fov,nl}.py"
+ },
+ "images": {
+  "root": "/data/FMD_Data_26082026/frozen_data_20261117",
+  "note": "image_path is root-relative: frozen rows images/<basename>.bmp, augmented rows images_aug_lp10/<CLS>/<file>.png; images_aug_lp10/<CLS> is a symlink to /home/srikantht/augmented/<CLS>/images, nothing copied.",
+  "identity_todo": "the md5 column of augmented rows carries the SOURCE image md5 by decision of 2026-11-27; a unique per-PNG content md5 is recorded follow-up work and must land before any artifact keys on md5."
+ },
+ "no_split_csv": "the trainer's md5-keyed split.csv cross-check cannot hold once rows share a source md5; the file is deliberately absent and the trainer skips it",
+ "columns": [
+  "P1_MPP",
+  "P1_ML",
+  "P2_LOC",
+  "P2_DC",
+  "P1_NL",
+  "P1_FL",
+  "P2_LD",
+  "P1_COC",
+  "P2_FOV",
+  "P1_PPM"
+ ],
+ "split_counts": {
+  "train": 9238,
+  "val": 1397,
+  "test": 1356
+ },
+ "class_totals": {
+  "P1_MPP": 1427,
+  "P1_ML": 2191,
+  "P2_LOC": 2131,
+  "P2_DC": 2248,
+  "P1_NL": 1416,
+  "P1_FL": 1273,
+  "P2_LD": 2141,
+  "P1_COC": 1382,
+  "P2_FOV": 1066,
+  "P1_PPM": 1055
+ },
+ "files": {
+  "labels_10.csv": "6dcb007945edcf77e6ffbf7a0ced5d30"
+ }
+}

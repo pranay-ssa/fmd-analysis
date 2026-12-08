@@ -1,0 +1,1332 @@
+{
+ "root": "/data/FMD_Data_26082026/fmd_temp_images",
+ "asked": 147,
+ "present": 147,
+ "missing": [],
+ "md5_mismatch": [],
+ "files": [
+  {
+   "basename": "20241106_092701_L24_C11_9148.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241106_092701_L24_C11_9148.bmp",
+   "bytes": 5014582,
+   "md5": "8d8aca84c61ebcc8617aa6dd5e0c9ca6",
+   "md5_expected": "8d8aca84c61ebcc8617aa6dd5e0c9ca6",
+   "md5_match": true,
+   "sha256": "75b47134b9c81224a352f75cd902d93d4a94767b1c559381810985a9c8964b83"
+  },
+  {
+   "basename": "20241106_093336_L24_C5_9968.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241106_093336_L24_C5_9968.bmp",
+   "bytes": 5014582,
+   "md5": "6a0eb2c6dfe432230f72594e781fe3c6",
+   "md5_expected": "6a0eb2c6dfe432230f72594e781fe3c6",
+   "md5_match": true,
+   "sha256": "84cb3a308b2bfb678f0d570ea794c71f01f17131695923bb4c00afbc7b0931d9"
+  },
+  {
+   "basename": "20241106_093655_L24_C14_9759.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241106_093655_L24_C14_9759.bmp",
+   "bytes": 5014582,
+   "md5": "92cef8e379b9b0b120012bd748145975",
+   "md5_expected": "92cef8e379b9b0b120012bd748145975",
+   "md5_match": true,
+   "sha256": "cc91bbf284a8c7fd051f9e6b51fd69c2f38c82a56dbad6920b4ee4c31eb5a498"
+  },
+  {
+   "basename": "20241106_102110_L24_C3_9823.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241106_102110_L24_C3_9823.bmp",
+   "bytes": 5014582,
+   "md5": "a30225f6f6069c614f0931e166202e7d",
+   "md5_expected": "a30225f6f6069c614f0931e166202e7d",
+   "md5_match": true,
+   "sha256": "3e08f0147b142c98a1cb1dc570468714fa0cda11b3b437ef62e2aeab60702b48"
+  },
+  {
+   "basename": "20241106_114517_L24_C14_9714.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241106_114517_L24_C14_9714.bmp",
+   "bytes": 5014582,
+   "md5": "88dfaa93c64c6872531dfe9c1b8b1a5d",
+   "md5_expected": "88dfaa93c64c6872531dfe9c1b8b1a5d",
+   "md5_match": true,
+   "sha256": "244f5747a642e261656bee8f1837b084ccff12ced78c95e16ba9d5abc73a4c10"
+  },
+  {
+   "basename": "20241106_125840_L24_C3_9756.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241106_125840_L24_C3_9756.bmp",
+   "bytes": 5014582,
+   "md5": "aa2a9b6fae8a86c41f1c8e8745dab7ec",
+   "md5_expected": "aa2a9b6fae8a86c41f1c8e8745dab7ec",
+   "md5_match": true,
+   "sha256": "1596b49a5c44517c2c14154d8d998725a6937fc327c5b98ad5374f7497e9c534"
+  },
+  {
+   "basename": "20241106_145408_L24_C7_9188.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241106_145408_L24_C7_9188.bmp",
+   "bytes": 5014582,
+   "md5": "170f4fa12e24f1dc164ee5f29e4aeb3b",
+   "md5_expected": "170f4fa12e24f1dc164ee5f29e4aeb3b",
+   "md5_match": true,
+   "sha256": "5d56db6449da5e711ad06fe3f35658e71e42aca96a1eb1382334c309d654fd34"
+  },
+  {
+   "basename": "20241106_181317_L24_C6_9662.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241106_181317_L24_C6_9662.bmp",
+   "bytes": 5014582,
+   "md5": "a3d3b29028a27618ac5509b581dda336",
+   "md5_expected": "a3d3b29028a27618ac5509b581dda336",
+   "md5_match": true,
+   "sha256": "b8e53f6237d7b610bd41e70fa901af9e1cd5b1167de7f0dc485d4feb98766a0c"
+  },
+  {
+   "basename": "20241106_194358_L24_C7_9640.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241106_194358_L24_C7_9640.bmp",
+   "bytes": 5014582,
+   "md5": "369adc8477a712374d7433a1bcbcc1eb",
+   "md5_expected": "369adc8477a712374d7433a1bcbcc1eb",
+   "md5_match": true,
+   "sha256": "6f9248b6a04f95f5d0b5d45c8d778a89f3aa5586f7dc5453d2adae2507ddcf56"
+  },
+  {
+   "basename": "20241107_005834_L24_C3_9079.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241107_005834_L24_C3_9079.bmp",
+   "bytes": 5014582,
+   "md5": "7a4433d47c449278cb35a667d8237393",
+   "md5_expected": "7a4433d47c449278cb35a667d8237393",
+   "md5_match": true,
+   "sha256": "91f097fc4e30077a962ed6dbdfe8f3f60edf00d669c37fa734f4369958cfa89e"
+  },
+  {
+   "basename": "20241107_052316_L24_C3_9396.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241107_052316_L24_C3_9396.bmp",
+   "bytes": 5014582,
+   "md5": "dc06baf3527a183eb45115a8e934a75a",
+   "md5_expected": "dc06baf3527a183eb45115a8e934a75a",
+   "md5_match": true,
+   "sha256": "e3d1e6d9efe2944788e33a0229a120cadfe4b4c7c12334fd5a99cdc429000600"
+  },
+  {
+   "basename": "20241107_053445_L24_C3_9591.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241107_053445_L24_C3_9591.bmp",
+   "bytes": 5014582,
+   "md5": "f9b7c8de574504a124c9c9dfcfcfc1dd",
+   "md5_expected": "f9b7c8de574504a124c9c9dfcfcfc1dd",
+   "md5_match": true,
+   "sha256": "097db1211e324424d49f24eef20db1d899df6d36406692d27dbc4c79d5ed9991"
+  },
+  {
+   "basename": "20241107_054508_L24_C3_9712.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241107_054508_L24_C3_9712.bmp",
+   "bytes": 5014582,
+   "md5": "63bfe7d6074e0d750170147c2def30a0",
+   "md5_expected": "63bfe7d6074e0d750170147c2def30a0",
+   "md5_match": true,
+   "sha256": "67227857e1ce28a849176f9d3c19438eff0d6bad00eab76ea6d4171c2a206ea0"
+  },
+  {
+   "basename": "20241107_062323_L24_C2_9878.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241107_062323_L24_C2_9878.bmp",
+   "bytes": 5014582,
+   "md5": "2d12e3162b3eb23a47131cb4cd1a52c8",
+   "md5_expected": "2d12e3162b3eb23a47131cb4cd1a52c8",
+   "md5_match": true,
+   "sha256": "099ac09dd4997a4494555c1cf0415d44829d90608e1d546b447d80b3221c6f58"
+  },
+  {
+   "basename": "20241107_090843_L24_C14_9357.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241107_090843_L24_C14_9357.bmp",
+   "bytes": 5014582,
+   "md5": "3de91a823e9a5743d493d55b14d9581f",
+   "md5_expected": "3de91a823e9a5743d493d55b14d9581f",
+   "md5_match": true,
+   "sha256": "beee21ed7b82b0a63af31c6fb4aa79abaa0af77a610d76d5f1111394a3be767e"
+  },
+  {
+   "basename": "20241107_095807_L24_C5_9469.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241107_095807_L24_C5_9469.bmp",
+   "bytes": 5014582,
+   "md5": "04c87bae149fafbf3c9faaae488b4d29",
+   "md5_expected": "04c87bae149fafbf3c9faaae488b4d29",
+   "md5_match": true,
+   "sha256": "ce6392b4c3c05fb8fd57eb163741f8495976d88005f00ab14f1ba4f7efd14c9a"
+  },
+  {
+   "basename": "20241107_110254_L24_C13_9107.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241107_110254_L24_C13_9107.bmp",
+   "bytes": 5014582,
+   "md5": "a5a4c4b5f30403e9f709a26622eda2f8",
+   "md5_expected": "a5a4c4b5f30403e9f709a26622eda2f8",
+   "md5_match": true,
+   "sha256": "14a7ff015e37a163ce6f712e270e8c7cc7bc6c976429cd656a28eadf4d2548ef"
+  },
+  {
+   "basename": "20241107_115407_L24_C13_9732.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241107_115407_L24_C13_9732.bmp",
+   "bytes": 5014582,
+   "md5": "3938ee242e4e671f166a98236362c3e5",
+   "md5_expected": "3938ee242e4e671f166a98236362c3e5",
+   "md5_match": true,
+   "sha256": "dc850eb269a49796e7724d85acc6bc73a9f4f030ab9819bb9e479c6a4162d2a5"
+  },
+  {
+   "basename": "20241107_132904_L24_C13_9064.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241107_132904_L24_C13_9064.bmp",
+   "bytes": 5014582,
+   "md5": "66ec9cab03917ebc4a187db9258d01d2",
+   "md5_expected": "66ec9cab03917ebc4a187db9258d01d2",
+   "md5_match": true,
+   "sha256": "488f018bdb516911fd758dbaa5c6a2eeb0ea518703b486d273efe94ba483634f"
+  },
+  {
+   "basename": "20241107_193349_L24_C2_9332.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241107_193349_L24_C2_9332.bmp",
+   "bytes": 5014582,
+   "md5": "b9bc98b5d1e508ce14d5505c780d8d73",
+   "md5_expected": "b9bc98b5d1e508ce14d5505c780d8d73",
+   "md5_match": true,
+   "sha256": "14f4fd5930adb3dcdd07d815f8ea3035c44d908840fc9c167537ff006f2a078c"
+  },
+  {
+   "basename": "20241107_200439_L24_C2_9204.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241107_200439_L24_C2_9204.bmp",
+   "bytes": 5014582,
+   "md5": "f66289d17eca17e4ecb446eb03c0dca7",
+   "md5_expected": "f66289d17eca17e4ecb446eb03c0dca7",
+   "md5_match": true,
+   "sha256": "dccbfa931bc9b4d7bd86e330f7f4ed251d0463cfc537e392444c8463f863df5c"
+  },
+  {
+   "basename": "20241108_013651_L24_C4_9669.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241108_013651_L24_C4_9669.bmp",
+   "bytes": 5014582,
+   "md5": "c903fadafc5169c03516c96064c3bd41",
+   "md5_expected": "c903fadafc5169c03516c96064c3bd41",
+   "md5_match": true,
+   "sha256": "18bf91e8a03056e50dc656d0181a0ea3799fbce3aca5d49280db3f6b834c7c6a"
+  },
+  {
+   "basename": "20241109_064802_L24_C6_9771.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241109_064802_L24_C6_9771.bmp",
+   "bytes": 5014582,
+   "md5": "294ef72b4fa9d33d770ef133c03640a5",
+   "md5_expected": "294ef72b4fa9d33d770ef133c03640a5",
+   "md5_match": true,
+   "sha256": "9fb03139ef0a98f72a4797a2ebcd3587263210f7a25774bc781218daa7794e79"
+  },
+  {
+   "basename": "20241109_095317_L24_C11_9261.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241109_095317_L24_C11_9261.bmp",
+   "bytes": 5014582,
+   "md5": "415904439461f7584b459fbdc32c1443",
+   "md5_expected": "415904439461f7584b459fbdc32c1443",
+   "md5_match": true,
+   "sha256": "00f4fdb31d5eb8240e43aae27a93736344375d516d811e3491adf8febbfd41b8"
+  },
+  {
+   "basename": "20241109_095458_L24_C5_9786.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241109_095458_L24_C5_9786.bmp",
+   "bytes": 5014582,
+   "md5": "726e2fc131d2354a3c552a31060a0696",
+   "md5_expected": "726e2fc131d2354a3c552a31060a0696",
+   "md5_match": true,
+   "sha256": "4ab80171959b047b00cc29a5c16fd0f6b7a20edbe1f36af11c58d0bbf102ddfb"
+  },
+  {
+   "basename": "20241109_113854_L24_C2_9552.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241109_113854_L24_C2_9552.bmp",
+   "bytes": 5014582,
+   "md5": "71bd8ed18c6d722ee5295bd2eb65c010",
+   "md5_expected": "71bd8ed18c6d722ee5295bd2eb65c010",
+   "md5_match": true,
+   "sha256": "5c722bec95abe06decac2758f5475851ae3997698b7864251a52c2f201aed302"
+  },
+  {
+   "basename": "20241109_121652_L24_C13_9816.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241109_121652_L24_C13_9816.bmp",
+   "bytes": 5014582,
+   "md5": "8ef593d3d0c14c8e109226a6ece82bcc",
+   "md5_expected": "8ef593d3d0c14c8e109226a6ece82bcc",
+   "md5_match": true,
+   "sha256": "1a11d64df939b486825a5204f6a6a3a87c260c438ec04fefcba7cd338b9cd148"
+  },
+  {
+   "basename": "20241109_125007_L24_C1_9062.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241109_125007_L24_C1_9062.bmp",
+   "bytes": 5014582,
+   "md5": "774b332a1d4f6269e2cba4edc470c1b3",
+   "md5_expected": "774b332a1d4f6269e2cba4edc470c1b3",
+   "md5_match": true,
+   "sha256": "e9a586dafba9316b20b314dff07eabac5549dd10dcfbd496418cf16e0542ddc8"
+  },
+  {
+   "basename": "20241109_152835_L24_C1_9310.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241109_152835_L24_C1_9310.bmp",
+   "bytes": 5014582,
+   "md5": "de0c175cb7175ba376d6fddfc755ac7d",
+   "md5_expected": "de0c175cb7175ba376d6fddfc755ac7d",
+   "md5_match": true,
+   "sha256": "e91049079828a8fb20e0ebb367c32bf87dd1081f7a2e495e8cf0a81a58fbc73c"
+  },
+  {
+   "basename": "20241109_180846_L24_C8_9999.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241109_180846_L24_C8_9999.bmp",
+   "bytes": 5014582,
+   "md5": "50e44fa947eaa6eb9abb6c39cb99f646",
+   "md5_expected": "50e44fa947eaa6eb9abb6c39cb99f646",
+   "md5_match": true,
+   "sha256": "a83f189fe442c1f48946d77e085bc15cc11e204ff669c7ff02a814caecf3f548"
+  },
+  {
+   "basename": "20241109_201340_L24_C12_9217.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241109_201340_L24_C12_9217.bmp",
+   "bytes": 5014582,
+   "md5": "4309db8b574779b4e6beaff0359418d9",
+   "md5_expected": "4309db8b574779b4e6beaff0359418d9",
+   "md5_match": true,
+   "sha256": "79e7f96abf82e3fddbcd9d152465f3b0a30f7d9b7ef50ff9640b319384b92c37"
+  },
+  {
+   "basename": "20241109_202018_L24_C15_9730.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241109_202018_L24_C15_9730.bmp",
+   "bytes": 5014582,
+   "md5": "44ae3fde10b2a4175eb679542a69bea0",
+   "md5_expected": "44ae3fde10b2a4175eb679542a69bea0",
+   "md5_match": true,
+   "sha256": "167ae49da7e69934cfc5924560ed2a6689b6dc79f3dcff22a6904bbabe5c9f97"
+  },
+  {
+   "basename": "20241109_212928_L24_C9_9998.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241109_212928_L24_C9_9998.bmp",
+   "bytes": 5014582,
+   "md5": "b454f5049dd2fbcda7db0819edab124f",
+   "md5_expected": "b454f5049dd2fbcda7db0819edab124f",
+   "md5_match": true,
+   "sha256": "762cb809c71416a4230c8e859517f494ff690f41ad1f85287227855266672033"
+  },
+  {
+   "basename": "20241110_005124_L24_C1_9812.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241110_005124_L24_C1_9812.bmp",
+   "bytes": 5014582,
+   "md5": "fb8ea23a21153ba83e847edbc95b3d5d",
+   "md5_expected": "fb8ea23a21153ba83e847edbc95b3d5d",
+   "md5_match": true,
+   "sha256": "518f4927f767378d348b0d07f1d6ba6a6c2ed1208dda410bbc4cb9683383c0a0"
+  },
+  {
+   "basename": "20241110_012942_L24_C10_9046.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241110_012942_L24_C10_9046.bmp",
+   "bytes": 5014582,
+   "md5": "0ba5f32fb035e3d6b913c11fb814cb43",
+   "md5_expected": "0ba5f32fb035e3d6b913c11fb814cb43",
+   "md5_match": true,
+   "sha256": "03d7391f14b5a71a095bd23a953ab22a37fae189736665f8d2ea359e3c1382b0"
+  },
+  {
+   "basename": "20241110_053221_L24_C8_9347.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241110_053221_L24_C8_9347.bmp",
+   "bytes": 5014582,
+   "md5": "1c3d14fdeeb8bbffbf5718e75d829175",
+   "md5_expected": "1c3d14fdeeb8bbffbf5718e75d829175",
+   "md5_match": true,
+   "sha256": "41694d03201fa7fd9e55cab8102d5ae1b0f219f12c78c3d3471801918fe7427c"
+  },
+  {
+   "basename": "20241110_054132_L24_C2_9612.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241110_054132_L24_C2_9612.bmp",
+   "bytes": 5014582,
+   "md5": "a6bbd50ffd0208881c179aed61870c28",
+   "md5_expected": "a6bbd50ffd0208881c179aed61870c28",
+   "md5_match": true,
+   "sha256": "2353ea918a4b2dc0ea0129f38b20ed1bed2b7e0b6e9dd93b383daf0fa97c9ed1"
+  },
+  {
+   "basename": "20241110_105145_L24_C8_9923.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241110_105145_L24_C8_9923.bmp",
+   "bytes": 5014582,
+   "md5": "2f84c2c6770842e43dee3683ebf2b6b6",
+   "md5_expected": "2f84c2c6770842e43dee3683ebf2b6b6",
+   "md5_match": true,
+   "sha256": "e5804c30e8a04af8db944d2f35fa23fbed4a842b9bc7a415d7ade5be9bafcadf"
+  },
+  {
+   "basename": "20241110_121133_L24_C1_9757.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241110_121133_L24_C1_9757.bmp",
+   "bytes": 5014582,
+   "md5": "a9579c4560e3537f88304bf00f6ed54d",
+   "md5_expected": "a9579c4560e3537f88304bf00f6ed54d",
+   "md5_match": true,
+   "sha256": "72a3dc2a61750e452546fee19bf814c057c1bc2eb22bab38f0eb149fce7ca887"
+  },
+  {
+   "basename": "20241110_152128_L24_C10_9185.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241110_152128_L24_C10_9185.bmp",
+   "bytes": 5014582,
+   "md5": "9b078b2ea4ed5a55dc7fc5df4b17c155",
+   "md5_expected": "9b078b2ea4ed5a55dc7fc5df4b17c155",
+   "md5_match": true,
+   "sha256": "e5dab775b38b8ae11779ec24a9a3ed5ad46352bed1c3442667b3045f9db1dd78"
+  },
+  {
+   "basename": "20241110_190603_L25_C15_9243.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241110_190603_L25_C15_9243.bmp",
+   "bytes": 5014582,
+   "md5": "24d54e44b76a8804f802f6a6c62fb24c",
+   "md5_expected": "24d54e44b76a8804f802f6a6c62fb24c",
+   "md5_match": true,
+   "sha256": "d46a35b242010f1f1e0aa49f7c62a4039050125ff69e295ffaeb590e5a8e66be"
+  },
+  {
+   "basename": "20241110_210318_L25_C15_9515.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241110_210318_L25_C15_9515.bmp",
+   "bytes": 5014582,
+   "md5": "d73decd9b1da501b17cc4f5ed86da538",
+   "md5_expected": "d73decd9b1da501b17cc4f5ed86da538",
+   "md5_match": true,
+   "sha256": "d6123939c042c9a1dbc238582fcbbc219991a4a2639283d5e3f695becfc3f2b5"
+  },
+  {
+   "basename": "20241110_235002_L25_C2_9502.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241110_235002_L25_C2_9502.bmp",
+   "bytes": 5014582,
+   "md5": "ae2337c67383e01f8bf2967b330c06db",
+   "md5_expected": "ae2337c67383e01f8bf2967b330c06db",
+   "md5_match": true,
+   "sha256": "07127976ed8426c5dd9c88bcbe3a98a833ca20f13cf3245c8135b3140495425a"
+  },
+  {
+   "basename": "20241111_000607_L25_C10_9689.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241111_000607_L25_C10_9689.bmp",
+   "bytes": 5014582,
+   "md5": "6d9e5c3e99a88df8fd5d4796c90f5bd1",
+   "md5_expected": "6d9e5c3e99a88df8fd5d4796c90f5bd1",
+   "md5_match": true,
+   "sha256": "0190089872db6c47785e4d59eaa415b93277462c85887640a7f864a0925b46b4"
+  },
+  {
+   "basename": "20241111_001402_L25_C15_9995.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241111_001402_L25_C15_9995.bmp",
+   "bytes": 5014582,
+   "md5": "ad9c8e521ccae6eb35d5322b6e6ef0cb",
+   "md5_expected": "ad9c8e521ccae6eb35d5322b6e6ef0cb",
+   "md5_match": true,
+   "sha256": "4dd327dec2c18c659c095111dd4fcd4ef70633b3e87dd61561a59d3a10d6e5b4"
+  },
+  {
+   "basename": "20241111_051848_L24_C11_1.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241111_051848_L24_C11_1.bmp",
+   "bytes": 5014582,
+   "md5": "50b9862f2db8d354ae58f3306b2ce9a9",
+   "md5_expected": "50b9862f2db8d354ae58f3306b2ce9a9",
+   "md5_match": true,
+   "sha256": "b70ddc81e6ec7849402bbac00e2c104c374bbb4933f74da67d77ec4c19f92071"
+  },
+  {
+   "basename": "20241111_053351_L24_C1_1.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241111_053351_L24_C1_1.bmp",
+   "bytes": 5014582,
+   "md5": "3078e7c1262229a5ac972318ad1d3194",
+   "md5_expected": "3078e7c1262229a5ac972318ad1d3194",
+   "md5_match": true,
+   "sha256": "af154f3cafbb82739040641fc67ade4442514a0519df289e0748407789c6ff86"
+  },
+  {
+   "basename": "20241111_055029_L24_C1_1.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241111_055029_L24_C1_1.bmp",
+   "bytes": 5014582,
+   "md5": "77b607e264b54f951375d58449f39068",
+   "md5_expected": "77b607e264b54f951375d58449f39068",
+   "md5_match": true,
+   "sha256": "dbbc75447bff8dca93e76b1ae246c0eed76cddc0e489b252cd9542ac91e77519"
+  },
+  {
+   "basename": "20241111_055504_L24_C9_1.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241111_055504_L24_C9_1.bmp",
+   "bytes": 5014582,
+   "md5": "c61a8245645237bbe487be43519517cf",
+   "md5_expected": "c61a8245645237bbe487be43519517cf",
+   "md5_match": true,
+   "sha256": "c4826380bf4a608a089100b9ae949c7c4609c95b7bb04be8045e0ea4ef67a403"
+  },
+  {
+   "basename": "20241111_055534_L24_C4_1.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241111_055534_L24_C4_1.bmp",
+   "bytes": 5014582,
+   "md5": "c63a4a64ba63756379df2b8970079363",
+   "md5_expected": "c63a4a64ba63756379df2b8970079363",
+   "md5_match": true,
+   "sha256": "39a36cf1564797c735324e7ab5bb7f5eba3cfd1365c094adc157d868510bb0e7"
+  },
+  {
+   "basename": "20241111_063752_L24_C4_9350.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241111_063752_L24_C4_9350.bmp",
+   "bytes": 5014582,
+   "md5": "27f4eaa92e1ac05273bedbc79d960cfc",
+   "md5_expected": "27f4eaa92e1ac05273bedbc79d960cfc",
+   "md5_match": true,
+   "sha256": "80445b7843e025068a6b1153e8edad08f7193fb0bb3b15efb5b5f10628fdab1c"
+  },
+  {
+   "basename": "20241111_130708_L24_C14_9790.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241111_130708_L24_C14_9790.bmp",
+   "bytes": 5014582,
+   "md5": "32d752e9c73ffc45d5544bf32c1bb9bf",
+   "md5_expected": "32d752e9c73ffc45d5544bf32c1bb9bf",
+   "md5_match": true,
+   "sha256": "06e03909d2d9f10d7492a37b3bc966f375da6830539b81cb2bee0663cbec20d6"
+  },
+  {
+   "basename": "20241111_181753_L24_C10_9280.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241111_181753_L24_C10_9280.bmp",
+   "bytes": 5014582,
+   "md5": "206b196d108ee6c23654e960eb2ed860",
+   "md5_expected": "206b196d108ee6c23654e960eb2ed860",
+   "md5_match": true,
+   "sha256": "a979f06d423e6dfb15022719ee738c90adab42ae141a8e78dc5fcf7f71039c0e"
+  },
+  {
+   "basename": "20241111_185144_L24_C7_9787.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241111_185144_L24_C7_9787.bmp",
+   "bytes": 5014582,
+   "md5": "ff6072179ec698d76ff8ffd233f50ee8",
+   "md5_expected": "ff6072179ec698d76ff8ffd233f50ee8",
+   "md5_match": true,
+   "sha256": "cf3f13cecd09194700e0104abf98ce12cc84ace88cdab3e40ff4eda705e7041f"
+  },
+  {
+   "basename": "20241111_190049_L24_C14_9891.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241111_190049_L24_C14_9891.bmp",
+   "bytes": 5014582,
+   "md5": "b75789280eae7e86da972ec11c95fe45",
+   "md5_expected": "b75789280eae7e86da972ec11c95fe45",
+   "md5_match": true,
+   "sha256": "87a3674ad0369ea4896b36cdf628ce92e55912f78bda801952fe9474a2000b1e"
+  },
+  {
+   "basename": "20241111_203541_L25_C15_9130.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241111_203541_L25_C15_9130.bmp",
+   "bytes": 5014582,
+   "md5": "3de1e475889d37f28360cb7ec666ac7f",
+   "md5_expected": "3de1e475889d37f28360cb7ec666ac7f",
+   "md5_match": true,
+   "sha256": "7e363e9bb907b8682ce4983d0ac91678e51046b1cf283175a69d2728b63d76e6"
+  },
+  {
+   "basename": "20241111_203813_L25_C14_9168.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241111_203813_L25_C14_9168.bmp",
+   "bytes": 5014582,
+   "md5": "623da6e161f539f6b51f64a3a5db2c08",
+   "md5_expected": "623da6e161f539f6b51f64a3a5db2c08",
+   "md5_match": true,
+   "sha256": "a038473cf2c01d8c0aa3557ca1f122299daf0f2795dacedc72edecb79dc4dfc8"
+  },
+  {
+   "basename": "20241111_205832_L25_C8_9593.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241111_205832_L25_C8_9593.bmp",
+   "bytes": 5014582,
+   "md5": "1e969f578c4d3e1e3fc90b973d0a36e6",
+   "md5_expected": "1e969f578c4d3e1e3fc90b973d0a36e6",
+   "md5_match": true,
+   "sha256": "105b0f5743cfb27680670548ac9bcd21a6b6d983d5699bc0519a67547b781a2d"
+  },
+  {
+   "basename": "20241111_205842_L25_C3_9317.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241111_205842_L25_C3_9317.bmp",
+   "bytes": 5014582,
+   "md5": "e4569b4a45e5917165d7ceca209e7d96",
+   "md5_expected": "e4569b4a45e5917165d7ceca209e7d96",
+   "md5_match": true,
+   "sha256": "5e07d3e8fdf7d79eda14d63c1880ea8e08565a294f127b74ba597db64b65923d"
+  },
+  {
+   "basename": "20241111_210557_L25_C15_9319.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241111_210557_L25_C15_9319.bmp",
+   "bytes": 5014582,
+   "md5": "8359fd9f06d45bc308a8e2fb08e1aebf",
+   "md5_expected": "8359fd9f06d45bc308a8e2fb08e1aebf",
+   "md5_match": true,
+   "sha256": "40ae8f6176794df463cc380c23ee93c00d36afabd7b2c047b6c68b7cf4df8ec9"
+  },
+  {
+   "basename": "20241111_230435_L25_C4_9879.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241111_230435_L25_C4_9879.bmp",
+   "bytes": 5014582,
+   "md5": "f865e3aa7e2a8fc80016e64767d403fe",
+   "md5_expected": "f865e3aa7e2a8fc80016e64767d403fe",
+   "md5_match": true,
+   "sha256": "f7c66eef2e3c780c64b3e3b63158323af524f2791355af37757f3cee8b891284"
+  },
+  {
+   "basename": "20241113_155322_L26_PalletGHP1113210610_Cavity9_B0179G8_Fail4_Score(0.9390881).bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241113_155322_L26_PalletGHP1113210610_Cavity9_B0179G8_Fail4_Score(0.9390881).bmp",
+   "bytes": 5014582,
+   "md5": "70242d1cd68cd8223e114e6e8229b2d5",
+   "md5_expected": "70242d1cd68cd8223e114e6e8229b2d5",
+   "md5_match": true,
+   "sha256": "e2781fd20695542e996fe17ffe83dac1073b3fac21221650d0b6191b5080017b"
+  },
+  {
+   "basename": "20241114_012631_L26_PalletGHA1114063920_Cavity10_B0179GB_Fail3_Score(0.9225338).bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241114_012631_L26_PalletGHA1114063920_Cavity10_B0179GB_Fail3_Score(0.9225338).bmp",
+   "bytes": 5014582,
+   "md5": "bf1f0d963acf6dd2dfbe121ef7a602b1",
+   "md5_expected": "bf1f0d963acf6dd2dfbe121ef7a602b1",
+   "md5_match": true,
+   "sha256": "856a1e032645c1c69d595657023695ac8da8e8c0f9474a2bb5fd5139dc5519de"
+  },
+  {
+   "basename": "20241114_134259_L25_C1_1.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241114_134259_L25_C1_1.bmp",
+   "bytes": 5014582,
+   "md5": "869097697a9623b5a4c02785c3c7a889",
+   "md5_expected": "869097697a9623b5a4c02785c3c7a889",
+   "md5_match": true,
+   "sha256": "0e9857ec8c31eaecb25c68a5c1b5e839370ab65fee41ea3cf84677dc8eb37e0c"
+  },
+  {
+   "basename": "20241114_140044_L25_C10_9011.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241114_140044_L25_C10_9011.bmp",
+   "bytes": 5014582,
+   "md5": "5964910ba40b6e05e98d95db6518d805",
+   "md5_expected": "5964910ba40b6e05e98d95db6518d805",
+   "md5_match": true,
+   "sha256": "7b5ab2012c6f440255fb35da2d744958aae65205c24f9d0a57ee375684dc487c"
+  },
+  {
+   "basename": "20241114_141248_L25_C1_1.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241114_141248_L25_C1_1.bmp",
+   "bytes": 5014582,
+   "md5": "3f70be73693c55cf1cdb7259f7506ac8",
+   "md5_expected": "3f70be73693c55cf1cdb7259f7506ac8",
+   "md5_match": true,
+   "sha256": "d1e9e2f6053e0745453001f1a826626624b75e89b5dfb02fb8847e56ea22fbb9"
+  },
+  {
+   "basename": "20241114_142803_L25_C1_1.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241114_142803_L25_C1_1.bmp",
+   "bytes": 5014582,
+   "md5": "868aa89031502e1e1f7704d8eba28545",
+   "md5_expected": "868aa89031502e1e1f7704d8eba28545",
+   "md5_match": true,
+   "sha256": "1d8bcc64c0373c646dbaf3ab3e72ec141850d09b0ffb8b8e55208c340d965e7e"
+  },
+  {
+   "basename": "20241114_144710_L25_C1_1.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241114_144710_L25_C1_1.bmp",
+   "bytes": 5014582,
+   "md5": "04a2023c820954aa6c44df7f64324acf",
+   "md5_expected": "04a2023c820954aa6c44df7f64324acf",
+   "md5_match": true,
+   "sha256": "37327ea8f30ae74ec9589b12608a3dc8abaab5fb6035ef2baffcb2c8672209a6"
+  },
+  {
+   "basename": "20241114_144721_L25_C1_1.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241114_144721_L25_C1_1.bmp",
+   "bytes": 5014582,
+   "md5": "e94ea6159571db07180fa21837255a18",
+   "md5_expected": "e94ea6159571db07180fa21837255a18",
+   "md5_match": true,
+   "sha256": "83b7e441433de6a9d84f6223a4937aaa08747f3daf541ac68d57112baebfb29d"
+  },
+  {
+   "basename": "20241114_191942_L25_C15_9120.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241114_191942_L25_C15_9120.bmp",
+   "bytes": 5014582,
+   "md5": "906d02d4e00fbbcaca118f50123061a1",
+   "md5_expected": "906d02d4e00fbbcaca118f50123061a1",
+   "md5_match": true,
+   "sha256": "52c297b4f42456d51042e83b874c39058ed59234a1645e9a393cf5a7a5f244e8"
+  },
+  {
+   "basename": "20241215_174000_L24_C6_1.bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20241215_174000_L24_C6_1.bmp",
+   "bytes": 5014582,
+   "md5": "a0c90ec54395c38b98831cef98922837",
+   "md5_expected": "a0c90ec54395c38b98831cef98922837",
+   "md5_match": true,
+   "sha256": "a9574c344935dedee1159f46e6b2288d75169327ad756493821e7260e95c3ae5"
+  },
+  {
+   "basename": "20260805_063014_L24_PalletGHQ0805104535_Cavity11_D009G9N_Fail7_Score(0.9915763).bmp",
+   "manifest_path": "ICube Defects Library/Bubble/20260805_063014_L24_PalletGHQ0805104535_Cavity11_D009G9N_Fail7_Score(0.9915763).bmp",
+   "bytes": 5014582,
+   "md5": "9177171736f6e9050662e98904e44a7f",
+   "md5_expected": "9177171736f6e9050662e98904e44a7f",
+   "md5_match": true,
+   "sha256": "6f87723e3571ac42a338af2b1d3ae13450b9a9dbc1cb5174a3a9b7da29d1a830"
+  },
+  {
+   "basename": "20241109_212741_L24_C2_9249.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Cluster/20241109_212741_L24_C2_9249.bmp",
+   "bytes": 5014582,
+   "md5": "4bf2fd5510e17651e718dd283ba9ca4b",
+   "md5_expected": "4bf2fd5510e17651e718dd283ba9ca4b",
+   "md5_match": true,
+   "sha256": "9f7d628a56c897b602c036b8a20a31bcecf03dd10338d5532675a3fad71e13d0"
+  },
+  {
+   "basename": "20241110_234333_L25_C1_9922.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Cluster/20241110_234333_L25_C1_9922.bmp",
+   "bytes": 5014582,
+   "md5": "2d904ab0be9f315c68ef5e1b2efa137b",
+   "md5_expected": "2d904ab0be9f315c68ef5e1b2efa137b",
+   "md5_match": true,
+   "sha256": "465170d7f4436e376eabf7f1a8da6b8b41148da63b86187a6a1eb1a144e47ef7"
+  },
+  {
+   "basename": "20241111_124549_L24_C13_9905.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Cluster/20241111_124549_L24_C13_9905.bmp",
+   "bytes": 5014582,
+   "md5": "f1d27e14a25cc677bae27f8b5db72aff",
+   "md5_expected": "f1d27e14a25cc677bae27f8b5db72aff",
+   "md5_match": true,
+   "sha256": "de67c392f0c9e13d63a668245db1edf44ede80e1f7c0c54eee17790560c4621b"
+  },
+  {
+   "basename": "20241111_132823_L24_C9_9272.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Cluster/20241111_132823_L24_C9_9272.bmp",
+   "bytes": 5014582,
+   "md5": "dcb972ee76634c3db5c22d44fa181be0",
+   "md5_expected": "dcb972ee76634c3db5c22d44fa181be0",
+   "md5_match": true,
+   "sha256": "9a8481e29bda1c8e0d0c216dc6322d0e5b4a441082ab7436fc2ba952d20ada39"
+  },
+  {
+   "basename": "20241114_125100_L24_PalletGHF1114175023_Cavity15_B01795H_Fail7_Score(1).bmp",
+   "manifest_path": "ICube Defects Library/Bubble Cluster/20241114_125100_L24_PalletGHF1114175023_Cavity15_B01795H_Fail7_Score(1).bmp",
+   "bytes": 5014582,
+   "md5": "fd2486a0485077fab8c6de5d82ceb863",
+   "md5_expected": "fd2486a0485077fab8c6de5d82ceb863",
+   "md5_match": true,
+   "sha256": "f4cc7cf1318f3610feae7bdc8660f48b93e385229c8719dcf70379ce09f4b3ce"
+  },
+  {
+   "basename": "20241114_125105_L24_PalletGHI1114175031_Cavity15_B01795H_Fail7_Score(1).bmp",
+   "manifest_path": "ICube Defects Library/Bubble Cluster/20241114_125105_L24_PalletGHI1114175031_Cavity15_B01795H_Fail7_Score(1).bmp",
+   "bytes": 5014582,
+   "md5": "b5b1f7c03df53e888c9e6bbdd52b5ce8",
+   "md5_expected": "b5b1f7c03df53e888c9e6bbdd52b5ce8",
+   "md5_match": true,
+   "sha256": "0b7cc99d168d07ce6041546a26ecb8ebc75e8434046e0cfc0a9409c24551dfde"
+  },
+  {
+   "basename": "20241117_104827_L27_C6_9167.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Cluster/20241117_104827_L27_C6_9167.bmp",
+   "bytes": 5014582,
+   "md5": "2aa16bf5e76314263fb7cc73d4a0ba64",
+   "md5_expected": "2aa16bf5e76314263fb7cc73d4a0ba64",
+   "md5_match": true,
+   "sha256": "6cfd8ae5a2590e023db6c729b94c7b49c4da8c83bd9911b27b1bf667066d6e25"
+  },
+  {
+   "basename": "20241117_125203_L27_C10_9695.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Cluster/20241117_125203_L27_C10_9695.bmp",
+   "bytes": 5014582,
+   "md5": "60219a870b60f556055a09fe8967c2cb",
+   "md5_expected": "60219a870b60f556055a09fe8967c2cb",
+   "md5_match": true,
+   "sha256": "770261c5e53edaeadc01c849212bfd45f100717c5ce7fd4c9c311ead4714a362"
+  },
+  {
+   "basename": "20241117_141409_L27_C7_9405.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Cluster/20241117_141409_L27_C7_9405.bmp",
+   "bytes": 5014582,
+   "md5": "716bde3208d63a46340009755102db5e",
+   "md5_expected": "716bde3208d63a46340009755102db5e",
+   "md5_match": true,
+   "sha256": "d59a7efb663473c904d4cb0d49df564188d05007b995b86e28540e88d7bf3418"
+  },
+  {
+   "basename": "20241117_151658_L27_C10_9558.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Cluster/20241117_151658_L27_C10_9558.bmp",
+   "bytes": 5014582,
+   "md5": "6c5c3042dee728d4144b583db564a5ef",
+   "md5_expected": "6c5c3042dee728d4144b583db564a5ef",
+   "md5_match": true,
+   "sha256": "5518c85bbb2c1f29a9ea2015391590e7b1e809a4089d8b67df3c3cb232ace7c8"
+  },
+  {
+   "basename": "20241117_173107_L27_C4_9604.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Cluster/20241117_173107_L27_C4_9604.bmp",
+   "bytes": 5014582,
+   "md5": "85dd2470096d4c5f6780dc1fa4bc264e",
+   "md5_expected": "85dd2470096d4c5f6780dc1fa4bc264e",
+   "md5_match": true,
+   "sha256": "0d554061c1febf1706274c7901f96180c61b3b55487f35a2d6d49cf7e16c609f"
+  },
+  {
+   "basename": "20241117_180538_L27_C2_9815.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Cluster/20241117_180538_L27_C2_9815.bmp",
+   "bytes": 5014582,
+   "md5": "f83fc7fe4980e2bb21432a3a9e54ee49",
+   "md5_expected": "f83fc7fe4980e2bb21432a3a9e54ee49",
+   "md5_match": true,
+   "sha256": "6a22f350867a5b6da2d7d985220211342acb8066ec74c22a62fc9d3f25ecbbeb"
+  },
+  {
+   "basename": "20241117_191050_L27_C5_9850.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Cluster/20241117_191050_L27_C5_9850.bmp",
+   "bytes": 5014582,
+   "md5": "40d7674de3b929eb4cb94a5ed49791a1",
+   "md5_expected": "40d7674de3b929eb4cb94a5ed49791a1",
+   "md5_match": true,
+   "sha256": "d4443495e6a028a788b6c24c48569f0c901067f9970c5ccba84e064f19a37e7e"
+  },
+  {
+   "basename": "20241117_205925_L27_C1_9800.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Cluster/20241117_205925_L27_C1_9800.bmp",
+   "bytes": 5014582,
+   "md5": "0f0b9dfa82f9e0b073f512fc59c20461",
+   "md5_expected": "0f0b9dfa82f9e0b073f512fc59c20461",
+   "md5_match": true,
+   "sha256": "df0c2cb79be9524a4833524d9644619ff229398575a88ef96c334b9807f53a57"
+  },
+  {
+   "basename": "20241118_010623_L27_C2_9980.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Cluster/20241118_010623_L27_C2_9980.bmp",
+   "bytes": 5014582,
+   "md5": "eed4e5b9549ccb53b8d70f00a2444c8c",
+   "md5_expected": "eed4e5b9549ccb53b8d70f00a2444c8c",
+   "md5_match": true,
+   "sha256": "1ccb55270a127c6883a02335edc7cceff9ba315526ebe85dac9fca7ef0f768f1"
+  },
+  {
+   "basename": "20241118_055435_L27_C5_9033.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Cluster/20241118_055435_L27_C5_9033.bmp",
+   "bytes": 5014582,
+   "md5": "950b162847969269048ef28563206062",
+   "md5_expected": "950b162847969269048ef28563206062",
+   "md5_match": true,
+   "sha256": "41307b95184d334dc48f59ab9a58c58fb41fc15f8736482b5ec7f7525bfb5ea1"
+  },
+  {
+   "basename": "20241215_173635_L24_C6_1.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Cluster/20241215_173635_L24_C6_1.bmp",
+   "bytes": 5014582,
+   "md5": "e1b70c85028e076d920edecfda233e1d",
+   "md5_expected": "e1b70c85028e076d920edecfda233e1d",
+   "md5_match": true,
+   "sha256": "80e730968664f2c68681713afb86a95b01fc183b158514d5bfc01c7dfed6a7d8"
+  },
+  {
+   "basename": "20241215_174500_L24_C6_1.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Cluster/20241215_174500_L24_C6_1.bmp",
+   "bytes": 5014582,
+   "md5": "850d5e90d7b61ab95fbb0439491d17ad",
+   "md5_expected": "850d5e90d7b61ab95fbb0439491d17ad",
+   "md5_match": true,
+   "sha256": "deec0daae899d87a80557aa76c7ccf781f7ea1abc2d33174f2508ba51c4b409c"
+  },
+  {
+   "basename": "20260807_223901_L24_PalletGHR0808025232_Cavity3_D009GGC_Fail7_Score(0.985067).bmp",
+   "manifest_path": "ICube Defects Library/Bubble Cluster/20260807_223901_L24_PalletGHR0808025232_Cavity3_D009GGC_Fail7_Score(0.985067).bmp",
+   "bytes": 5014582,
+   "md5": "890fb229dd8ca00fce1c03b19aa3543c",
+   "md5_expected": "890fb229dd8ca00fce1c03b19aa3543c",
+   "md5_match": true,
+   "sha256": "9e858759397fc78aa76684dc8dc98b2ec16b1947c9784bbc321affee483d132b"
+  },
+  {
+   "basename": "20260808_145520_L31_PalletGHA0808193114_Cavity14_B01BGTZ_Fail6_Score(0.9804375).bmp",
+   "manifest_path": "ICube Defects Library/Bubble Cluster/20260808_145520_L31_PalletGHA0808193114_Cavity14_B01BGTZ_Fail6_Score(0.9804375).bmp",
+   "bytes": 5014582,
+   "md5": "7d4704bfd9fee4a73d20f507e6810691",
+   "md5_expected": "7d4704bfd9fee4a73d20f507e6810691",
+   "md5_match": true,
+   "sha256": "c4e78bd630ac44694af1a19dd0026dc9f6022823583769d151d2c5780b11f50d"
+  },
+  {
+   "basename": "20260813_075849_L31_PalletGHD0813123502_Cavity3_B01BHKF_Fail7_Score(0.999911).bmp",
+   "manifest_path": "ICube Defects Library/Bubble Cluster/20260813_075849_L31_PalletGHD0813123502_Cavity3_B01BHKF_Fail7_Score(0.999911).bmp",
+   "bytes": 5014582,
+   "md5": "451f45409d3c52fff4cb02c484da486d",
+   "md5_expected": "451f45409d3c52fff4cb02c484da486d",
+   "md5_match": true,
+   "sha256": "9f0390b09a2f2cadc33fe03de601f7bf8e1ffe9db25175962354e93d2611a1bb"
+  },
+  {
+   "basename": "20241102_141640_L27_C8_9246.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Irregular/20241102_141640_L27_C8_9246.bmp",
+   "bytes": 5014582,
+   "md5": "2281e976cfed5c38d3ac1c1ee17547d5",
+   "md5_expected": "2281e976cfed5c38d3ac1c1ee17547d5",
+   "md5_match": true,
+   "sha256": "8677051548307b73cdf20081d23d3caf3608c5ca57a1b74dec3af55730cd77e1"
+  },
+  {
+   "basename": "20241102_143656_L27_C15_9231.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Irregular/20241102_143656_L27_C15_9231.bmp",
+   "bytes": 5014582,
+   "md5": "9274c23944240147b6b4c8bf9d69920e",
+   "md5_expected": "9274c23944240147b6b4c8bf9d69920e",
+   "md5_match": true,
+   "sha256": "975592de8bb926de7dc956d73fba44f8f0c879d4c725f7004863a664d9b85721"
+  },
+  {
+   "basename": "20241102_170721_L27_C2_9599.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Irregular/20241102_170721_L27_C2_9599.bmp",
+   "bytes": 5014582,
+   "md5": "7323c53cd799feac7c9f85bee003916e",
+   "md5_expected": "7323c53cd799feac7c9f85bee003916e",
+   "md5_match": true,
+   "sha256": "62b07e1f663eb7315c386b0e255b0a91ff1e6b8b866ec2ed92ce49287cf67e8c"
+  },
+  {
+   "basename": "20241102_173420_L27_C15_9991.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Irregular/20241102_173420_L27_C15_9991.bmp",
+   "bytes": 5014582,
+   "md5": "7b9f7952fce5c41f63127d3feae9e332",
+   "md5_expected": "7b9f7952fce5c41f63127d3feae9e332",
+   "md5_match": true,
+   "sha256": "43d0aac601aa73a2d89b0e476cb05b7e862b27f4a73bbc9d8d59bf86923bf89c"
+  },
+  {
+   "basename": "20241102_202559_L26_C12_9399.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Irregular/20241102_202559_L26_C12_9399.bmp",
+   "bytes": 5014582,
+   "md5": "2b3e7c9615759e8cdc860271932e8ce4",
+   "md5_expected": "2b3e7c9615759e8cdc860271932e8ce4",
+   "md5_match": true,
+   "sha256": "da94a69fb25028aecfadba327e1d6b19f35690f9ee7b5c0558c7839f175ebd3a"
+  },
+  {
+   "basename": "20241103_063558_L27_C12_9633.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Irregular/20241103_063558_L27_C12_9633.bmp",
+   "bytes": 5014582,
+   "md5": "e5fb215d9afa7e049a6a4f67b8d1a297",
+   "md5_expected": "e5fb215d9afa7e049a6a4f67b8d1a297",
+   "md5_match": true,
+   "sha256": "4024c98be0709f2d99a46bf21a6e47fad4255ffa22eac4822cffb985ff62d07b"
+  },
+  {
+   "basename": "20241104_105211_L24_C2_9753.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Irregular/20241104_105211_L24_C2_9753.bmp",
+   "bytes": 5014582,
+   "md5": "563fde491ce074de02b894b6b8c091b6",
+   "md5_expected": "563fde491ce074de02b894b6b8c091b6",
+   "md5_match": true,
+   "sha256": "7c9dc291f616baaeb83ae0b41bd70401bcb01b320f2b9bd9235208d3deb374fa"
+  },
+  {
+   "basename": "20241104_151305_L24_C7_9206.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Irregular/20241104_151305_L24_C7_9206.bmp",
+   "bytes": 5014582,
+   "md5": "3b18e2841ac7d2b3251412fbf797f617",
+   "md5_expected": "3b18e2841ac7d2b3251412fbf797f617",
+   "md5_match": true,
+   "sha256": "47a0675f975780aa4fff637e683790339e1c4b0667672673aac37e5acaf6f894"
+  },
+  {
+   "basename": "20241105_191956_L27_C4_9065.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Irregular/20241105_191956_L27_C4_9065.bmp",
+   "bytes": 5014582,
+   "md5": "81ffc315ce69a5799d04e04078969788",
+   "md5_expected": "81ffc315ce69a5799d04e04078969788",
+   "md5_match": true,
+   "sha256": "e41c82580e5e18c6595fbb95bee8c2f3a6173475ceddff4701a7595c62f2e828"
+  },
+  {
+   "basename": "20241105_222703_L27_C15_9959.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Irregular/20241105_222703_L27_C15_9959.bmp",
+   "bytes": 5014582,
+   "md5": "4ab2a75779e25949199b93253a4c5a14",
+   "md5_expected": "4ab2a75779e25949199b93253a4c5a14",
+   "md5_match": true,
+   "sha256": "2079f33e5b23a51718717d419792c820752e97f024b2c276002748372f2320ae"
+  },
+  {
+   "basename": "20241106_001022_L27_C12_9504.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Irregular/20241106_001022_L27_C12_9504.bmp",
+   "bytes": 5014582,
+   "md5": "2edfca4b602add24b7588a8d17671dd3",
+   "md5_expected": "2edfca4b602add24b7588a8d17671dd3",
+   "md5_match": true,
+   "sha256": "c57d3da55430e914ed4b42ac5493476a1e15b15910f850178ac7837bb5731a38"
+  },
+  {
+   "basename": "20241106_083307_L24_C11_9201.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Irregular/20241106_083307_L24_C11_9201.bmp",
+   "bytes": 5014582,
+   "md5": "a72df0d007ff52c1274eaf1f56ef1af9",
+   "md5_expected": "a72df0d007ff52c1274eaf1f56ef1af9",
+   "md5_match": true,
+   "sha256": "5eb8d835b223d7a5d7c8d60420030a144520d2c1fbe2d4ccb39bc1bfa5b32ba4"
+  },
+  {
+   "basename": "20241106_091559_L24_C8_9440.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Irregular/20241106_091559_L24_C8_9440.bmp",
+   "bytes": 5014582,
+   "md5": "f365e9ea8d067e0c99bc4ff5c994075e",
+   "md5_expected": "f365e9ea8d067e0c99bc4ff5c994075e",
+   "md5_match": true,
+   "sha256": "c311d377e15f8c1af9a054c788aede102b034c6c3ea80c53f5f7dbc6ce19b821"
+  },
+  {
+   "basename": "20241106_092421_L27_C11_9149.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Irregular/20241106_092421_L27_C11_9149.bmp",
+   "bytes": 5014582,
+   "md5": "ca231d730705d3f990620ff3ef9fa291",
+   "md5_expected": "ca231d730705d3f990620ff3ef9fa291",
+   "md5_match": true,
+   "sha256": "afe0eb9ab103d36b14b06e84be6029ba3ce5c599bdbc3b597e03136413a21e27"
+  },
+  {
+   "basename": "20241106_095939_L27_C9_9713.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Irregular/20241106_095939_L27_C9_9713.bmp",
+   "bytes": 5014582,
+   "md5": "e8ce8a4c73ba527b1f9b4419045df9df",
+   "md5_expected": "e8ce8a4c73ba527b1f9b4419045df9df",
+   "md5_match": true,
+   "sha256": "d6a53a238457481df4011f16ff6a67667e0476ffcf5da3d7e11f4eb9ad8688d5"
+  },
+  {
+   "basename": "20241106_110332_L27_C15_9209.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Irregular/20241106_110332_L27_C15_9209.bmp",
+   "bytes": 5014582,
+   "md5": "58b2550918ffdc8c80b04182a6a3b88d",
+   "md5_expected": "58b2550918ffdc8c80b04182a6a3b88d",
+   "md5_match": true,
+   "sha256": "e2c69387a3da2efc09e1c46f818ee416b5c661595552e86a5edd737ef5790625"
+  },
+  {
+   "basename": "20241106_144506_L24_C9_9870.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Irregular/20241106_144506_L24_C9_9870.bmp",
+   "bytes": 5014582,
+   "md5": "b97c2df385e88bc77dc6fd5263ce91b7",
+   "md5_expected": "b97c2df385e88bc77dc6fd5263ce91b7",
+   "md5_match": true,
+   "sha256": "565747ce1c0f20a1a8f4022d4a41fc3bf781bd28f5cef5950c47f357017dc578"
+  },
+  {
+   "basename": "20241106_150559_L27_C1_9556.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Irregular/20241106_150559_L27_C1_9556.bmp",
+   "bytes": 5014582,
+   "md5": "7d6edcec57085ba93c0f0b747831ba13",
+   "md5_expected": "7d6edcec57085ba93c0f0b747831ba13",
+   "md5_match": true,
+   "sha256": "04a31a2942a24bc113d6503f533daa0bb2a6354c7af3d754e5f9aec7b2c902b5"
+  },
+  {
+   "basename": "20241106_194725_L27_C14_9308.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Irregular/20241106_194725_L27_C14_9308.bmp",
+   "bytes": 5014582,
+   "md5": "e54b5d3d9b5acaf716853f90edd181e3",
+   "md5_expected": "e54b5d3d9b5acaf716853f90edd181e3",
+   "md5_match": true,
+   "sha256": "7d577dcfdd631d0dd226bfbc19a6318067b4ab786bc8a12ad3cf2edcc16f1241"
+  },
+  {
+   "basename": "20241108_120803_L26_C7_9482.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Irregular/20241108_120803_L26_C7_9482.bmp",
+   "bytes": 5014582,
+   "md5": "cad26ebcefa9902864536b2fecb02388",
+   "md5_expected": "cad26ebcefa9902864536b2fecb02388",
+   "md5_match": true,
+   "sha256": "3678c4f114c5cb5626e6e74e8366bbe139b4880e111af974847abdac5c2b0ad2"
+  },
+  {
+   "basename": "20241108_171956_L26_C7_9249.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Irregular/20241108_171956_L26_C7_9249.bmp",
+   "bytes": 5014582,
+   "md5": "1edba363670a309a1955c840de17c258",
+   "md5_expected": "1edba363670a309a1955c840de17c258",
+   "md5_match": true,
+   "sha256": "62c9eecfb5b21ae1efbeb59d7b0e845c06d45eccaa8ceec2d2ec20be868475ea"
+  },
+  {
+   "basename": "20241109_003645_L26_C11_9340.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Irregular/20241109_003645_L26_C11_9340.bmp",
+   "bytes": 5014582,
+   "md5": "09f7fd7a9eabb516f034ea68de356fd8",
+   "md5_expected": "09f7fd7a9eabb516f034ea68de356fd8",
+   "md5_match": true,
+   "sha256": "64aa2c111c58fc288c043e27a26b92e65d09e8753d70f3e919ab3f2c11803643"
+  },
+  {
+   "basename": "20241114_015030_L26_C14_9073.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Irregular/20241114_015030_L26_C14_9073.bmp",
+   "bytes": 5014582,
+   "md5": "d934cb4afeefa9e5b56ebc1449942f63",
+   "md5_expected": "d934cb4afeefa9e5b56ebc1449942f63",
+   "md5_match": true,
+   "sha256": "f6d8a75322f732547cfb1bff45ea02ecc8a29647b9e7d2c28c0051b0dbc13e25"
+  },
+  {
+   "basename": "20241117_024641_L27_C12_9867.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Irregular/20241117_024641_L27_C12_9867.bmp",
+   "bytes": 5014582,
+   "md5": "d4e68f596636f40e7fe6b7aa225f06d6",
+   "md5_expected": "d4e68f596636f40e7fe6b7aa225f06d6",
+   "md5_match": true,
+   "sha256": "13d06b5ce6a6fcf66602ab1839e2968d1f11e04003de79c57f7d55114ba14c02"
+  },
+  {
+   "basename": "20241117_131502_L27_C12_9639.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Irregular/20241117_131502_L27_C12_9639.bmp",
+   "bytes": 5014582,
+   "md5": "26dd2a1efff82abbd662c0c48f1bc5ab",
+   "md5_expected": "26dd2a1efff82abbd662c0c48f1bc5ab",
+   "md5_match": true,
+   "sha256": "651951dcd4ae0f7aa356c38a6eccb38e1aa1f065ba1392ef1aafa6336d80a0f9"
+  },
+  {
+   "basename": "20241117_131628_L27_C3_9855.bmp",
+   "manifest_path": "ICube Defects Library/Bubble Irregular/20241117_131628_L27_C3_9855.bmp",
+   "bytes": 5014582,
+   "md5": "a912fed1f22ec93dcc9a8c0330cb65e3",
+   "md5_expected": "a912fed1f22ec93dcc9a8c0330cb65e3",
+   "md5_match": true,
+   "sha256": "10628aabeb484f21b867465e1289a348020f537040573f08775c1355038d68dc"
+  },
+  {
+   "basename": "20241104_210946_L26_PalletGHP1105022154_Cavity1_B0178LL_Fail3_Score(0.9332645).bmp",
+   "manifest_path": "ICube Defects Library/Fiber/20241104_210946_L26_PalletGHP1105022154_Cavity1_B0178LL_Fail3_Score(0.9332645).bmp",
+   "bytes": 5014582,
+   "md5": "d0cecaf3d7470222ab335145d539d8ca",
+   "md5_expected": "d0cecaf3d7470222ab335145d539d8ca",
+   "md5_match": true,
+   "sha256": "3ab4d3b7d49f3bbfb8bf78fcc74c09710fdc680458400fea4dbf59ad5d9f9edc"
+  },
+  {
+   "basename": "20241114_001422_L25_C5_9744.bmp",
+   "manifest_path": "Updated ICube Categorical Classes 20260915/Multiple Lenses/20241114_001422_L25_C5_9744.bmp",
+   "bytes": 5014582,
+   "md5": "4666a64d162d136fc8c271b95c126639",
+   "md5_expected": "4666a64d162d136fc8c271b95c126639",
+   "md5_match": true,
+   "sha256": "1e7b0a25f3027dd7ff9be59ec580bdf6139274085671235af59a371ae0ad596d"
+  },
+  {
+   "basename": "20241118_065204_L24_C10_9730_0.8552.bmp",
+   "manifest_path": "Updated ICube Categorical Classes 20260915/Multiple Lenses/20241118_065204_L24_C10_9730_0.8552.bmp",
+   "bytes": 5014582,
+   "md5": "2ab603765e6382b0de8fd5c235765810",
+   "md5_expected": "2ab603765e6382b0de8fd5c235765810",
+   "md5_match": true,
+   "sha256": "75fb8fb25135994960755fb48ecfe277c9af78be0136fe662ba580b5b18022f6"
+  },
+  {
+   "basename": "20260809_160103_L31_PalletGHI0809203708_Cavity14_B01BGVB_Fail7_Score(0.9930445).bmp",
+   "manifest_path": "Updated ICube Categorical Classes 20260915/Multiple Lenses/20260809_160103_L31_PalletGHI0809203708_Cavity14_B01BGVB_Fail7_Score(0.9930445).bmp",
+   "bytes": 5014582,
+   "md5": "ab5c9abe06c8cc7156e8caf6e3a90011",
+   "md5_expected": "ab5c9abe06c8cc7156e8caf6e3a90011",
+   "md5_match": true,
+   "sha256": "240c57037de9ee80f62c2d4965adcf30ac682298e47eea38847e28986b077848"
+  },
+  {
+   "basename": "20241104_201441_L26_PalletGHN1105012656_Cavity10_B0178LL_Fail5_Score(0.95096).bmp",
+   "manifest_path": "ICube Defects Library/Wet Package/20241104_201441_L26_PalletGHN1105012656_Cavity10_B0178LL_Fail5_Score(0.95096).bmp",
+   "bytes": 5014582,
+   "md5": "3fe971ef28b37a5cf6f82baac66b17f6",
+   "md5_expected": "3fe971ef28b37a5cf6f82baac66b17f6",
+   "md5_match": true,
+   "sha256": "1bfcac4606383d7fa60c24feadd5c533acc6ea3a03b0b986e4514015909cbb89"
+  },
+  {
+   "basename": "20241104_210536_L26_PalletGHC1105021743_Cavity8_B0178LL_Fail6_Score(0.9721047).bmp",
+   "manifest_path": "ICube Defects Library/Wet Package/20241104_210536_L26_PalletGHC1105021743_Cavity8_B0178LL_Fail6_Score(0.9721047).bmp",
+   "bytes": 5014582,
+   "md5": "07cc9ba20c796fdf8efd6df60be2720a",
+   "md5_expected": "07cc9ba20c796fdf8efd6df60be2720a",
+   "md5_match": true,
+   "sha256": "bc88d655e6eb32e9259d1dcb0e2afb56a2e9ebafe3e77a877e15cc9f9e313d6e"
+  },
+  {
+   "basename": "20241105_030638_L26_PalletGHL1105081849_Cavity8_B0178LN_Fail5_Score(0.9601004).bmp",
+   "manifest_path": "ICube Defects Library/Wet Package/20241105_030638_L26_PalletGHL1105081849_Cavity8_B0178LN_Fail5_Score(0.9601004).bmp",
+   "bytes": 5014582,
+   "md5": "74c290d1db4f6e12c2d37bb2f991480b",
+   "md5_expected": "74c290d1db4f6e12c2d37bb2f991480b",
+   "md5_match": true,
+   "sha256": "840449a31c1cdb220b455973e6ec08afdd95cad8353f23fdad935c9be0cd4e82"
+  },
+  {
+   "basename": "20241105_031204_L26_PalletGHL1105082416_Cavity14_B0178LN_Fail7_Score(0.9971284).bmp",
+   "manifest_path": "ICube Defects Library/Wet Package/20241105_031204_L26_PalletGHL1105082416_Cavity14_B0178LN_Fail7_Score(0.9971284).bmp",
+   "bytes": 5014582,
+   "md5": "6b6514a1183c4a8731a1581e2d5213b6",
+   "md5_expected": "6b6514a1183c4a8731a1581e2d5213b6",
+   "md5_match": true,
+   "sha256": "5c3b84f4f1f9c2cd182b5a04592ecdeb4418f90604fb5449b12b5f53b9863367"
+  },
+  {
+   "basename": "20241105_052129_L26_PalletGHQ1105103340_Cavity7_B0178LN_Fail5_Score(0.9524736).bmp",
+   "manifest_path": "ICube Defects Library/Wet Package/20241105_052129_L26_PalletGHQ1105103340_Cavity7_B0178LN_Fail5_Score(0.9524736).bmp",
+   "bytes": 5014582,
+   "md5": "430d5e85322dfe4d71534fe52a14ff4e",
+   "md5_expected": "430d5e85322dfe4d71534fe52a14ff4e",
+   "md5_match": true,
+   "sha256": "7c0005d7e7ffaf9bf3e7943d585fc61df7770484284bc2ca4cae134854baa16c"
+  },
+  {
+   "basename": "20241105_063516_L26_PalletGHI1105114730_Cavity15_B0178LN_Fail2_Score(0.9056665).bmp",
+   "manifest_path": "ICube Defects Library/Wet Package/20241105_063516_L26_PalletGHI1105114730_Cavity15_B0178LN_Fail2_Score(0.9056665).bmp",
+   "bytes": 5014582,
+   "md5": "fbdcfd1ca4bff6ff7ac8c326d3fb596c",
+   "md5_expected": "fbdcfd1ca4bff6ff7ac8c326d3fb596c",
+   "md5_match": true,
+   "sha256": "06755de6b69112a8a3065a13d5ad7c3606819a8e4cba2cbe809cdc4df2437b8a"
+  },
+  {
+   "basename": "20241106_165443_L24_C6_9949.bmp",
+   "manifest_path": "ICube Defects Library/Wet Package/20241106_165443_L24_C6_9949.bmp",
+   "bytes": 5014582,
+   "md5": "2060dcc7978503aff04c6163d8dc2e9b",
+   "md5_expected": "2060dcc7978503aff04c6163d8dc2e9b",
+   "md5_match": true,
+   "sha256": "eb76dbcc48bf88717c631056db8afa0272c3e3237ed1c3cdeb0e6781915ae229"
+  },
+  {
+   "basename": "20241107_025129_L26_C7_9990.bmp",
+   "manifest_path": "ICube Defects Library/Wet Package/20241107_025129_L26_C7_9990.bmp",
+   "bytes": 5014582,
+   "md5": "5ba7028d62665ca7cc2c2434a91e3ad5",
+   "md5_expected": "5ba7028d62665ca7cc2c2434a91e3ad5",
+   "md5_match": true,
+   "sha256": "3667fdb118ac2bc45237129b325984b91bd52186b6cd9059144d23eedba15dfb"
+  },
+  {
+   "basename": "20241107_043504_L26_C9_9812.bmp",
+   "manifest_path": "ICube Defects Library/Wet Package/20241107_043504_L26_C9_9812.bmp",
+   "bytes": 5014582,
+   "md5": "acc9b65cac2b8b9bb37559465a65f7a4",
+   "md5_expected": "acc9b65cac2b8b9bb37559465a65f7a4",
+   "md5_match": true,
+   "sha256": "25ba6dec49499957ee23e9ac506ea2d22a00291fe0fa2e7055e5ae38794f0055"
+  },
+  {
+   "basename": "20241107_045607_L26_C13_9120.bmp",
+   "manifest_path": "ICube Defects Library/Wet Package/20241107_045607_L26_C13_9120.bmp",
+   "bytes": 5014582,
+   "md5": "0c6b987290ce26effa6df2d2bdb03d6b",
+   "md5_expected": "0c6b987290ce26effa6df2d2bdb03d6b",
+   "md5_match": true,
+   "sha256": "0428e5708711c368ab549003d8dfadccd543f41ad2e5e0b2570fd8f63137d1cf"
+  },
+  {
+   "basename": "20241107_155622_L26_C15_9977.bmp",
+   "manifest_path": "ICube Defects Library/Wet Package/20241107_155622_L26_C15_9977.bmp",
+   "bytes": 5014582,
+   "md5": "7d07085e69d1b57351b5af5d65374258",
+   "md5_expected": "7d07085e69d1b57351b5af5d65374258",
+   "md5_match": true,
+   "sha256": "66b348b5c32f68749993c4c473b24cadd8a5553de3df14eb3bf9e56b13fc388f"
+  },
+  {
+   "basename": "20241108_045733_L24_C4_9845.bmp",
+   "manifest_path": "ICube Defects Library/Wet Package/20241108_045733_L24_C4_9845.bmp",
+   "bytes": 5014582,
+   "md5": "d244a6aa5567da0645bf6e0fa01222a5",
+   "md5_expected": "d244a6aa5567da0645bf6e0fa01222a5",
+   "md5_match": true,
+   "sha256": "066c58ebcbf8f0966bba330bea1a1bc8a86a09254522cc4a86b51f6402b6f966"
+  },
+  {
+   "basename": "20241109_100233_L24_C11_9778.bmp",
+   "manifest_path": "ICube Defects Library/Wet Package/20241109_100233_L24_C11_9778.bmp",
+   "bytes": 5014582,
+   "md5": "d293eadc5b4b1923d5da5fce0bbfc5ec",
+   "md5_expected": "d293eadc5b4b1923d5da5fce0bbfc5ec",
+   "md5_match": true,
+   "sha256": "99d5915c341feccd84900403323c74a0f2e3f1931e14a0982e09d317172fc550"
+  },
+  {
+   "basename": "20241110_150730_L24_C11_9011.bmp",
+   "manifest_path": "ICube Defects Library/Wet Package/20241110_150730_L24_C11_9011.bmp",
+   "bytes": 5014582,
+   "md5": "c4ed4068254522a08a712d4f3f33441f",
+   "md5_expected": "c4ed4068254522a08a712d4f3f33441f",
+   "md5_match": true,
+   "sha256": "ef2dd74986dc09c0457398cc2690481f0811aecb4b921ac4ae3e37993772dadc"
+  },
+  {
+   "basename": "20241111_001527_L25_PalletGHH1111030423_Cavity8_B017963_Fail3_Score(0.9299055).bmp",
+   "manifest_path": "ICube Defects Library/Wet Package/20241111_001527_L25_PalletGHH1111030423_Cavity8_B017963_Fail3_Score(0.9299055).bmp",
+   "bytes": 5014582,
+   "md5": "16b693782e2bdeff514b3dffe25df990",
+   "md5_expected": "16b693782e2bdeff514b3dffe25df990",
+   "md5_match": true,
+   "sha256": "7de78dfd72456b28976153c97c0c1c38de3e93b987eb4a92769c3d7103254dd1"
+  },
+  {
+   "basename": "20241112_110859_L26_C6_9857.bmp",
+   "manifest_path": "ICube Defects Library/Wet Package/20241112_110859_L26_C6_9857.bmp",
+   "bytes": 5014582,
+   "md5": "9660ed07c1b0d574160455606ac892cd",
+   "md5_expected": "9660ed07c1b0d574160455606ac892cd",
+   "md5_match": true,
+   "sha256": "595357a1ad5720f007557dffb9576ca7d8412fb816abb819eb61881b60f7cb29"
+  },
+  {
+   "basename": "20241112_190158_L26_C9_9629.bmp",
+   "manifest_path": "ICube Defects Library/Wet Package/20241112_190158_L26_C9_9629.bmp",
+   "bytes": 5014582,
+   "md5": "925a4337785a8714126a61368c396433",
+   "md5_expected": "925a4337785a8714126a61368c396433",
+   "md5_match": true,
+   "sha256": "9f04e8cdadcef7d1166004e8cf57dd8cfb051faf3cd7c8873579ede3876647fc"
+  },
+  {
+   "basename": "20241112_202049_L26_C13_9450.bmp",
+   "manifest_path": "ICube Defects Library/Wet Package/20241112_202049_L26_C13_9450.bmp",
+   "bytes": 5014582,
+   "md5": "08ba2b555321b76adc34a8ba09ad6aea",
+   "md5_expected": "08ba2b555321b76adc34a8ba09ad6aea",
+   "md5_match": true,
+   "sha256": "c2e3105f77abccc85e44f6da24ec64d0e931ca4013f7424f08d103f3c196e025"
+  },
+  {
+   "basename": "20241112_212736_L26_C14_9021.bmp",
+   "manifest_path": "ICube Defects Library/Wet Package/20241112_212736_L26_C14_9021.bmp",
+   "bytes": 5014582,
+   "md5": "825e93a6e924cb1b55f2dc3aa50c68ff",
+   "md5_expected": "825e93a6e924cb1b55f2dc3aa50c68ff",
+   "md5_match": true,
+   "sha256": "0635180814d1f5e6be2ac01d9c93413eca0c86fd86b8770780b7066ef2316e21"
+  },
+  {
+   "basename": "20241113_025847_L26_C8_9697.bmp",
+   "manifest_path": "ICube Defects Library/Wet Package/20241113_025847_L26_C8_9697.bmp",
+   "bytes": 5014582,
+   "md5": "053f4aa6a25570ae490d3e49b5a0389b",
+   "md5_expected": "053f4aa6a25570ae490d3e49b5a0389b",
+   "md5_match": true,
+   "sha256": "5e46cc5e9efd233a284af4aee7c287bd720482c454734ee999831b8bc6d6d18e"
+  },
+  {
+   "basename": "20241113_080405_L26_C12_9564.bmp",
+   "manifest_path": "ICube Defects Library/Wet Package/20241113_080405_L26_C12_9564.bmp",
+   "bytes": 5014582,
+   "md5": "367f710ccb2ba8c30d32a53255ee9001",
+   "md5_expected": "367f710ccb2ba8c30d32a53255ee9001",
+   "md5_match": true,
+   "sha256": "ffed91eddb4f7aef0a2e5a9b68ef463dc12040f5755533224812be981d275f74"
+  },
+  {
+   "basename": "20241113_105717_L26_C3_9988.bmp",
+   "manifest_path": "ICube Defects Library/Wet Package/20241113_105717_L26_C3_9988.bmp",
+   "bytes": 5014582,
+   "md5": "17ed2fab7e4509d34b7e1628eec4aade",
+   "md5_expected": "17ed2fab7e4509d34b7e1628eec4aade",
+   "md5_match": true,
+   "sha256": "71898b60fa2b7331b166a9815cf314b9740cdd8099c3074016634ad3c76b521d"
+  },
+  {
+   "basename": "20241113_113149_L26_C2_9096.bmp",
+   "manifest_path": "ICube Defects Library/Wet Package/20241113_113149_L26_C2_9096.bmp",
+   "bytes": 5014582,
+   "md5": "52040b56caef34b0937dadc0a652a3c2",
+   "md5_expected": "52040b56caef34b0937dadc0a652a3c2",
+   "md5_match": true,
+   "sha256": "82e1a3637f418dfc6e945808d68abeb2dbfefd8d21a9cb32165091d23e8d518c"
+  },
+  {
+   "basename": "20260728_133621_L24_PalletGHI0728175231_Cavity5_D009FTK_Fail6_Score(0.9830682).bmp",
+   "manifest_path": "ICube Defects Library/Wet Package/20260728_133621_L24_PalletGHI0728175231_Cavity5_D009FTK_Fail6_Score(0.9830682).bmp",
+   "bytes": 5014582,
+   "md5": "9581e439cedb45c1bbdb351fa96386ad",
+   "md5_expected": "9581e439cedb45c1bbdb351fa96386ad",
+   "md5_match": true,
+   "sha256": "a953a87e3f9ce632b46cd53c05d8f807ead0e2041968855bffcf547e5b8418de"
+  }
+ ]
+}

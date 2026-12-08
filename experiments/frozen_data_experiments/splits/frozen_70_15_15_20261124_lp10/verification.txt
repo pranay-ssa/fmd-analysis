@@ -1,0 +1,22 @@
+PASS  frozen_70_15_15_20261124_lp10 holds 9199 rows  [9199 / 9199]
+PASS  split.csv names the same pictures as the label table
+PASS  no picture appears twice
+PASS  picture set equals the recomputation from the view  [0 extra, 0 missing]
+PASS  columns are the head's own, in order
+PASS  image_full_path is images.root plus image_path, every row  [0 wrong]
+PASS  every label cell equals the parent's cell  [[]]
+PASS  every picture keeps the parent's split  [[]]
+PASS  every row has at least one positive
+PASS  split counts match meta.json  [{'train': 6446, 'val': 1397, 'test': 1356}]
+PASS  train share within 1 point of 70%  [70.07%]
+PASS  val share within 1 point of 15%  [15.19%]
+PASS  test share within 1 point of 15%  [14.74%]
+PASS  class totals equal the parent's totals for the same columns  [{}]
+PASS  class totals match meta.json
+PASS  no gate table in a split with no gated class
+PASS  split.csv md5 matches meta.json  [1fdfe53924f75401992d62149928b025]
+PASS  labels_10.csv md5 matches meta.json  [3a6b04eed104dc40ee16f6a8cfd20236]
+PASS  tamper probe: clearing one cell is caught
+PASS  tamper probe: moving one row is caught
+
+20 passed, 0 failed

@@ -1,0 +1,65 @@
+{
+ "name": "frozen_70_15_15_20261124_lp10",
+ "date": "2026-11-24",
+ "head": "LP presentation tags",
+ "assignment": "subset of frozen_70_15_15_20261124: every picture keeps the split it already had, and rows without a label in this head are dropped",
+ "parent": {
+  "folder": "frozen_70_15_15_20261124",
+  "labels_17.csv": "13fdf02a7a23c5342c0274f54c4c6afa",
+  "split.csv": "922129e1c10b4062b828fc4ddb79b714"
+ },
+ "images": {
+  "root": "/data/FMD_Data_26082026/frozen_data_20261117/images",
+  "note": "image_full_path is root plus image_path, generated for the A100 box. The bare name is the key; if the full path stops opening, join image_path to this root."
+ },
+ "population": {
+  "parent_rows": 13778,
+  "kept_rows": 9199,
+  "dropped_no_label_in_head": 4579
+ },
+ "columns": [
+  "P1_MPP",
+  "P1_ML",
+  "P2_LOC",
+  "P2_DC",
+  "P1_NL",
+  "P1_FL",
+  "P2_LD",
+  "P1_COC",
+  "P2_FOV",
+  "P1_PPM"
+ ],
+ "column_sources": {
+  "P1_MPP": "P1_MPP",
+  "P1_ML": "P1_ML",
+  "P2_LOC": "P2_LOC",
+  "P2_DC": "P2_DC",
+  "P1_NL": "P1_NL",
+  "P1_FL": "P1_FL",
+  "P2_LD": "P2_LD",
+  "P1_COC": "P1_COC",
+  "P2_FOV": "F2_FOV",
+  "P1_PPM": "P1_PPM"
+ },
+ "split_counts": {
+  "train": 6446,
+  "val": 1397,
+  "test": 1356
+ },
+ "class_totals": {
+  "P1_MPP": 1427,
+  "P1_ML": 1514,
+  "P2_LOC": 1570,
+  "P2_DC": 1991,
+  "P1_NL": 721,
+  "P1_FL": 586,
+  "P2_LD": 2124,
+  "P1_COC": 816,
+  "P2_FOV": 222,
+  "P1_PPM": 1055
+ },
+ "files": {
+  "split.csv": "1fdfe53924f75401992d62149928b025",
+  "labels_10.csv": "3a6b04eed104dc40ee16f6a8cfd20236"
+ }
+}

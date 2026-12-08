@@ -1,0 +1,42 @@
+{
+ "name": "frozen_store_20261124",
+ "date": "2026-11-24",
+ "built_from": "run/frozen_eda_20261117/store",
+ "approval": "docs/decisions/2026-11-24-addback-approval.md",
+ "population": {
+  "store_records_20261117": 13682,
+  "addbacks_added": 147,
+  "records_v2": 13829,
+  "duplicate_records_dropped": 4,
+  "kept_v2": 13825,
+  "distinct_pictures_v2": 13825
+ },
+ "duplicate_rule": "one record per content pair: most boxes wins; on a tie the plain name wins",
+ "labels": {
+  "tags_v2": 16301,
+  "boxes_v2": 120243,
+  "tags_dropped_with_duplicate_records": 8,
+  "boxes_dropped_with_duplicate_records": 43,
+  "tags_added": 3,
+  "boxes_added": 994
+ },
+ "fold": {
+  "P2_BI": "P2_BB"
+ },
+ "addback_by_class": {
+  "P2_BB": 98,
+  "P2_WP": 24,
+  "P3_FIB": 1,
+  "P2_BC": 21
+ },
+ "addback_tagged": {
+  "P1_ML": 3
+ },
+ "files": {
+  "manifest_v2.csv": "16dc4cfbd985e447dfe3323177cc2804",
+  "labels/tags_v2.csv": "d4ebbd00ba20690208e29900693de756",
+  "labels/boxes_v2.csv": "0cc0498515d2683b6fa57ed752a3c8cc",
+  "addbacks_147.csv": "6c967be855a8a1e4f04e27e6c0af2599",
+  "duplicates_8.csv": "230748e25b590626d08aff229995f419"
+ }
+}
