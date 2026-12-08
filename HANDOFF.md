@@ -19,9 +19,10 @@ raised from 18 sources, 70 were decided, 19 were eliminated on the frozen-annota
 rule, and none were left unanswered. The docs pass that recorded those decisions is
 complete and verified.
 
-**The one thing due next is the working tree: sort the uncommitted paths into small
-commits by concern.** That was deliberately deferred until after the docs pass, and
-the docs pass is now done. Nothing is staged.
+**The working tree is clean.** The 7 December docs pass and the work before it was
+sorted into seven commits by concern and pushed on 8 December, in the sequence
+recorded in `docs/sessions/2026-W50.md`. `git status` is empty and HEAD equals
+`origin/master`. Nothing is staged.
 
 ## The rules that now govern this work
 
@@ -43,16 +44,13 @@ tmux session.
 
 ## Next, in order
 
-1. **Sort the working tree into small commits by concern.** Several sessions of
-   untracked work plus everything the docs pass added. The session docs list what
-   each session touched.
-2. **Verify the teammate's new splits against the 158 standalone-conflict pictures**
+1. **Verify the teammate's new splits against the 158 standalone-conflict pictures**
    (P1_PPM 95, P1_MPP 51, P1_COC 11, P2_FOV 1; 101 train, 31 validation, 26 test). He
    reports his splits already handled it; that is unverified here.
-3. **Registry rows for the frozen runs.** The three LP10 arms, the aug2 arm and the
+2. **Registry rows for the frozen runs.** The three LP10 arms, the aug2 arm and the
    OOI7 detector baseline have no rows in `experiments/registry.json`. Deferred by
    the user on 2026-12-07; the LP10 README currently carries the record.
-4. **Raise the two streamlit apps with the teammate.** About 7 GB of GPU memory, idle
+3. **Raise the two streamlit apps with the teammate.** About 7 GB of GPU memory, idle
    and orphaned, confirmed not docker. His to close.
 
 The microns-per-pixel scale and the URS update are **closed on our side** and are not
