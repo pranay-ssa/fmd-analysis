@@ -58,10 +58,14 @@ on this list; see State worth carrying.
 
 ## Parked on other people
 
-- **An FMD training set in ADC.** Needed before any FMD run can be linked: the console
-  builds a training set from accepted annotation tasks, freezes it, and issues the name
-  and digest the run must carry. Ask them to create it, or for the role to create it
-  ourselves, and which accepted tasks it should cover.
+- **An FMD training set in ADC, blocked at acceptance.** Seven FMD tasks, 41,749
+  images, none accepted: `PRODUCTION_20260925` (10,438 images) and
+  `PRODUCTION_20261031` (3,247) wait at acceptance, the other five are mid-pipeline,
+  and a draft cannot freeze an unaccepted task. Our `ml_engineer` account cannot open
+  the acceptance review, so this needs the acceptance role. Those two batches are the
+  population our frozen set came from (10,435 + 3,247 kept, plus 147 add-backs); the
+  add-backs are in no task and the console builds its own split from fractions and a
+  seed, which may not match our 70/15/15 at seed 42.
 - **Part 2's augmented arm.** No owner, no staging, not launched. It runs when the
   lead asks for part 2. The baseline it mirrors is measured.
 - **The 200-picture unlabelled batch.** Staged and parked on the client at
@@ -80,12 +84,14 @@ on this list; see State worth carrying.
   corrected one: FINISHED, `model/` artifact with `MLmodel`, `model_name` parameter, no
   client-side registration, loadable through `runs:/e931b31d.../model`. `6d728589...`
   was logged before their steps were known and registered a version client side. The
-  console is release-centric: a training set is a frozen release of accepted CVAT
-  tasks with a split and a 64-character digest, runs are linked to one, and the
-  Lineage view compares the run's `adc.release.*` tags against it. So no FMD run can
-  appear in the console until an FMD training set exists. Walkthrough for their side
-  and the question list: `docs/reference/adc_lineage_walkthrough_20261208.md`; technical
-  record: `tools/adc_mlflow/README.md`.
+  console matches a program by an **experiment-level** `program` tag, so nothing showed
+  until `program=FMD` was set on experiment 80; both runs now appear under Experiments
+  with Decide actions. The console is release-centric: a training set is a frozen
+  release of accepted CVAT tasks with a split and a 64-character digest, runs are
+  linked to one, and the Lineage view compares the run's `adc.release.*` tags against
+  it. Walkthrough for their side and the question list:
+  `docs/reference/adc_lineage_walkthrough_20261208.md`; technical record:
+  `tools/adc_mlflow/README.md`.
 
 - **Experiment 2 part 2 baseline is measured.** Stock `yolo26n` on the frozen OOI7
   split, 100 epochs, test 1,526 pictures and 18,277 instances: mAP50-95 0.2529,

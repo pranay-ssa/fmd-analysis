@@ -82,6 +82,27 @@ characters. Without them it produces a shape check that cannot be linked.
 Runs so far: `6d728589...` (wrong shape, registered client side) and `e931b31d...`
 (correct shape, no registration), both in experiment `FMD_Model_Development` (id 80).
 
+### Why the console showed nothing, and the training-set gate
+
+The console matches a program by an **experiment-level** tag, not a run tag. Its own
+wording: "Experiments of FMD: those tagged program = FMD in MLflow. Case doesn't
+matter. Untagged experiments belong to no program and don't show here." Experiment 80
+had no tags, so it was invisible; `program=FMD` is now set on the experiment and both
+runs appear under Experiments with a Decide action.
+
+Training sets are still blocked. The console holds 7 FMD tasks and 41,749 images, and
+0 are accepted: `PRODUCTION_20260925` (10,438 images) and `PRODUCTION_20261031` (3,247)
+wait at acceptance, the other five are mid-pipeline. A draft cannot select or freeze
+any task, the Save and Freeze buttons stay disabled, and the Review action returns to
+the overview for an `ml_engineer` account, so acceptance is a different role's call.
+
+Population note: the frozen store's `source_batch` column shows our dataset is exactly
+`PRODUCTION-20260925` (10,435 kept) plus `PRODUCTION-20261031` (3,247) plus 147
+add-backs, 13,825 pictures. So those two tasks are the ones whose acceptance would let
+a training set cover our data. The 147 add-backs are in no task, and the console builds
+its own split from fractions and a seed, which may differ from our stratified 70/15/15
+at seed 42 (9,636 / 2,071 / 2,071).
+
 ## Files
 
 | File | Purpose |
