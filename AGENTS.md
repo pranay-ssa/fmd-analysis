@@ -106,6 +106,14 @@ form, with the six open points settled on 2026-12-07 folded in.
    and are not edited, because a sent artifact is never overwritten. The
    supersession lives here and in the decision doc, not inside the file. A
    metric printed as a percent is not part of this.
+10. **One vocabulary, one meaning, and a number in a cell.** Every word a workbook
+    uses is defined on its definitions sheet with its sense: a count, a rate, a
+    score or a rule. A label may not use a word the sheet does not define, and a
+    number named in a sentence must also exist as a cell. Field-standard ML terms
+    come first; an invented word is a defect. Deliverable workbooks are built by a
+    delegated workbook worker and verified by a second agent against
+    `docs/reference/workbook_rules.md`; the main session writes the spec and
+    reports, it never builds the book inline.
 
 ## The Notion Work OS board
 
