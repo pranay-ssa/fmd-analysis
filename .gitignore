@@ -109,3 +109,9 @@ timesheets/*.xlsx
 # already tracked (Annotations.zip repacks the PRODUCTION_20260925_300 XMLs) or re-exportable from CVAT.
 data/Annotations.zip
 data/Frozen Annotation Dataset/
+
+# Deck sample working folders (deliverables live in deck_ready_final/)
+decks/samples/deck_ready/
+decks/samples/task1a_contradicting/
+decks/samples/task1a_final/
+decks/samples/task1b_clear_false_positives/
