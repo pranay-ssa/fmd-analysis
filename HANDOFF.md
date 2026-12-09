@@ -1,6 +1,6 @@
 ---
 title: Handoff (state of the work)
-date: 2026-12-07
+date: 2026-12-09
 type: state
 status: active
 where: HANDOFF.md
@@ -14,15 +14,29 @@ State only: where to pick up, what is in flight, what is next. History lives in
 
 ## Next session starts here
 
-**The open-item review and the docs pass are both finished.** 89 open items were
-raised from 18 sources, 70 were decided, 19 were eliminated on the frozen-annotation
-rule, and none were left unanswered. The docs pass that recorded those decisions is
-complete and verified.
+**Task 1 (deck sample images) is complete and delivered.** Six deck-ready images
+were built and shared with the lead on 9 December: two correctly predicted
+two-tagged LP test images (2 of 2 matched), two contradicting test images, and two
+clear pictures that the model fired on (Dirty Camera and Lens Off Center). Each
+image shows only Actual and Predicted with per-tag confidence, no FP/FN labels,
+per the lead's instruction. The samples sit in `decks/samples/deck_ready_final/`;
+the lead's modified zip with final file names is beside them for reference.
+Changes are only made if the lead asks.
 
-**The working tree is clean.** The 7 December docs pass and the work before it was
-sorted into seven commits by concern and pushed on 8 December, in the sequence
-recorded in `docs/sessions/2026-W50.md`. `git status` is empty and HEAD equals
-`origin/master`. Nothing is staged.
+**Task 2 (pass/fail CSV for the whole dataset) is next**, to start once the lead
+approves the Task 1 samples.
+
+**The clear-picture inference pass is recorded.** 238 pictures with no label (42
+Clear plus 196 new pristine) were scored by both the baseline and the augmented
+LP10 arm. Three tags fire on clear pictures at their own thresholds: Lens Off
+Center, Dirty Camera and Multiple Lens. Results, summaries, the draft workbook and
+its builder are in `experiments/frozen_data_experiments/multilabel_lp10/clear_inference/`;
+the inference script is `vm/ops/infer_clear_pristine.py`.
+
+**The working tree carries the 9 December work uncommitted until the housekeeping
+pass.** The 7 December docs pass and the work before it were sorted into seven
+commits by concern and pushed on 8 December, in the sequence recorded in
+`docs/sessions/2026-W50.md`.
 
 ## The rules that now govern this work
 
@@ -39,18 +53,21 @@ recorded in `docs/sessions/2026-W50.md`. `git status` is empty and HEAD equals
 
 ## In flight
 
-Nothing. The last GPU check found the A100 idle at 0 MiB, no compute process, no
-tmux session.
+Nothing running. The A100 is idle; the clear inference pass ran on CPU and
+finished.
 
 ## Next, in order
 
-1. **Verify the teammate's new splits against the 158 standalone-conflict pictures**
+1. **Task 2: pass/fail CSV for the whole dataset.** Starts when the lead approves
+   the Task 1 samples. The lens-only pass/fail rule stands: among the ten LP tags
+   only No Lens and Multiple Lens fail a picture.
+2. **Verify the teammate's new splits against the 158 standalone-conflict pictures**
    (P1_PPM 95, P1_MPP 51, P1_COC 11, P2_FOV 1; 101 train, 31 validation, 26 test). He
    reports his splits already handled it; that is unverified here.
-2. **Registry rows for the frozen runs.** The three LP10 arms, the aug2 arm and the
+3. **Registry rows for the frozen runs.** The three LP10 arms, the aug2 arm and the
    OOI7 detector baseline have no rows in `experiments/registry.json`. Deferred by
    the user on 2026-12-07; the LP10 README currently carries the record.
-3. **Raise the two streamlit apps with the teammate.** About 7 GB of GPU memory, idle
+4. **Raise the two streamlit apps with the teammate.** About 7 GB of GPU memory, idle
    and orphaned, confirmed not docker. His to close.
 
 The microns-per-pixel scale and the URS update are **closed on our side** and are not
