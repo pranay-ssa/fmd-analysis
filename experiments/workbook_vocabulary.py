@@ -84,8 +84,9 @@ DEFINITIONS: dict[str, str] = {
              "read it beside AUPRC rather than instead of it.",
     "Total row": "Adds the counts across the classes. It is not a metric and never carries a "
                  "rate; the macro average row carries the rates.",
-    "Clear picture": "A picture with no tag at all. The training data has none, so the model has "
-                     "never seen one.",
+    "Clean picture": "A picture that carries neither No Lens nor Multiple Lens, the two tags "
+                     "that fail a picture here. It may carry other tags: every clean test "
+                     "picture in this book does, and no test picture carries no tag at all.",
 }
 
 

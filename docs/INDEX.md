@@ -1,6 +1,6 @@
 ---
 title: Route through this repository
-date: 2026-12-08
+date: 2026-12-09
 type: reference
 status: active
 where: docs/INDEX.md

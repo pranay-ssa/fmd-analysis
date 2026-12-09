@@ -816,9 +816,9 @@ def build_definitions(wb, split_counts, aug_split_counts) -> None:
                      "the only two in this book."),
         ("Other tags", "The eight lens tags that never fail a picture here; they stay as quality "
                        "numbers on the per-tag sheets."),
-        ("TA, FR, TR, FA", "Per picture: TA accepts a picture that carries no fail tag and none "
-                           "predicted; FR wrongly fails one; TR fails a picture that carries a "
-                           "fail tag; FA misses one."),
+        ("TA, FR, TR, FA", "Per picture: TA accepts a clean picture, one carrying no fail tag, "
+                           "with none predicted; FR wrongly fails one; TR fails a picture that "
+                           "carries a fail tag; FA misses one."),
         ("TAR, TRR, FAR, FRR", "The four rates of the picture block: true accept, true reject, "
                                "false accept and false reject rate. TAR and FRR add to 100 "
                                "percent, as do TRR and FAR."),
