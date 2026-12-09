@@ -1,0 +1,117 @@
+{
+  "arm": "20261126_resnet50_224_seed42",
+  "pictures": 238,
+  "duplicates_excluded": 4,
+  "seconds": 10.3,
+  "read_failures": 0,
+  "cuts": {
+    "P1_MPP": 0.4,
+    "P1_ML": 0.4,
+    "P2_LOC": 0.6,
+    "P2_DC": 0.6,
+    "P1_NL": 0.65,
+    "P1_FL": 0.6,
+    "P2_LD": 0.9,
+    "P1_COC": 0.65,
+    "P2_FOV": 0.9,
+    "P1_PPM": 0.9
+  },
+  "groups": {
+    "clear": {
+      "pictures": 42,
+      "with_any_tag_at_chosen_cut": 32,
+      "with_any_tag_at_0.5": 37,
+      "max_prob_min": 0.313813,
+      "max_prob_median": 0.8349,
+      "max_prob_p90": 0.951725,
+      "max_prob_max": 0.981461,
+      "top_tag_counts": {
+        "P2_DC": 29,
+        "P2_LOC": 9,
+        "P1_ML": 4
+      }
+    },
+    "pristine_new": {
+      "pictures": 196,
+      "with_any_tag_at_chosen_cut": 164,
+      "with_any_tag_at_0.5": 174,
+      "max_prob_min": 0.288116,
+      "max_prob_median": 0.8075,
+      "max_prob_p90": 0.987723,
+      "max_prob_max": 0.99994,
+      "top_tag_counts": {
+        "P2_DC": 146,
+        "P2_LOC": 41,
+        "P1_ML": 6,
+        "P2_LD": 3
+      }
+    },
+    "all": {
+      "pictures": 238,
+      "with_any_tag_at_chosen_cut": 196,
+      "with_any_tag_at_0.5": 211,
+      "max_prob_min": 0.288116,
+      "max_prob_median": 0.8141,
+      "max_prob_p90": 0.980988,
+      "max_prob_max": 0.99994,
+      "top_tag_counts": {
+        "P2_DC": 175,
+        "P2_LOC": 50,
+        "P1_ML": 10,
+        "P2_LD": 3
+      }
+    }
+  },
+  "per_tag": {
+    "P1_MPP": {
+      "cut": 0.4,
+      "fired_at_chosen_cut": 0,
+      "fired_at_0.5": 0
+    },
+    "P1_ML": {
+      "cut": 0.4,
+      "fired_at_chosen_cut": 38,
+      "fired_at_0.5": 19
+    },
+    "P2_LOC": {
+      "cut": 0.6,
+      "fired_at_chosen_cut": 45,
+      "fired_at_0.5": 54
+    },
+    "P2_DC": {
+      "cut": 0.6,
+      "fired_at_chosen_cut": 149,
+      "fired_at_0.5": 163
+    },
+    "P1_NL": {
+      "cut": 0.65,
+      "fired_at_chosen_cut": 0,
+      "fired_at_0.5": 0
+    },
+    "P1_FL": {
+      "cut": 0.6,
+      "fired_at_chosen_cut": 1,
+      "fired_at_0.5": 1
+    },
+    "P2_LD": {
+      "cut": 0.9,
+      "fired_at_chosen_cut": 0,
+      "fired_at_0.5": 3
+    },
+    "P1_COC": {
+      "cut": 0.65,
+      "fired_at_chosen_cut": 0,
+      "fired_at_0.5": 0
+    },
+    "P2_FOV": {
+      "cut": 0.9,
+      "fired_at_chosen_cut": 0,
+      "fired_at_0.5": 0
+    },
+    "P1_PPM": {
+      "cut": 0.9,
+      "fired_at_chosen_cut": 0,
+      "fired_at_0.5": 0
+    }
+  }
+}
