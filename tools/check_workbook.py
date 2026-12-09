@@ -59,6 +59,81 @@ def base_term(header: str) -> str:
     return re.sub(r"\s*\((percent|%)\)\s*$", "", header.strip(), flags=re.IGNORECASE)
 
 
+#: A count written in a sentence: 335, 1,021, 9,636. A rate (97.0 percent) is not a
+#: count and is skipped by the lookahead.
+COUNT_RE = re.compile(r"(?<![\d.])(\d{1,3}(?:,\d{3})+|\d{3,})(?![\d.,]*\s*(?:%|percent))")
+WORD_RE = re.compile(r"[a-z][a-z\-]{2,}")
+
+#: Words that carry the label's grammar rather than its meaning. A content word not
+#: here must appear on the definitions sheet, so a term like "clean" cannot be used
+#: and left undefined. Nothing that carries a quantity's meaning belongs here.
+STOPWORDS = set("""
+the and for with from that this these those are was were will would can could should may
+might must does did done has have had being been they their there here about after before
+during while because however therefore all any each every other more most less least same
+only not yes one two three four five six seven eight nine ten eleven twelve first second
+third last next new old given chosen used using use uses per into over under between within
+across above below then than also both either neither if but so such when where which who
+what how why up down out off on in at to by as is it its he she we you they do get got
+make makes made take takes taken see seen say says said call called name named number
+numbers total totals row rows table tables sheet sheets book books value values picture
+pictures image images test train training validation model models run runs baseline
+augmented tag tags class classes true false positive positives negative negatives
+predicted prediction predictions actual actually fail fails failed failing pass passes
+passed accept accepts accepted reject rejected wrongly correctly correct incorrect missed
+miss misses rate rates percent share shares count counts macro micro average mean
+""".split())
+
+
+def numeric_cells(ws) -> set[int]:
+    """Every whole number held in a cell of this sheet."""
+    out: set[int] = set()
+    for row in ws.iter_rows():
+        for cell in row:
+            value = cell.value
+            if isinstance(value, (int, float)) and not isinstance(value, bool):
+                out.add(int(round(float(value))))
+    return out
+
+
+def text_counts(ws) -> list[tuple[str, str]]:
+    """Counts written into sentences, with the cell coordinate, dates and ids skipped."""
+    found: list[tuple[str, str]] = []
+    for row in ws.iter_rows():
+        for cell in row:
+            if not isinstance(cell.value, str):
+                continue
+            text = cell.value
+            if re.search(r"\b\d{4}-\d{2}-\d{2}\b|\b20\d{6}\b", text):
+                continue
+            for match in COUNT_RE.finditer(text):
+                found.append((cell.coordinate, match.group(1)))
+    return found
+
+
+def label_texts(ws) -> list[str]:
+    """Strings a reader meets as labels: table headers and row labels with values beside."""
+    labels = [text for _row, _col, text in header_cells(ws)]
+    for row in range(1, ws.max_row + 1):
+        value = ws.cell(row=row, column=1).value
+        if not isinstance(value, str) or not value.strip():
+            continue
+        beside = [ws.cell(row=row, column=col).value for col in (2, 3, 4)]
+        if any(isinstance(v, (int, float)) and not isinstance(v, bool) for v in beside):
+            labels.append(value)
+    return labels
+
+
+def definitions_text(defs) -> str:
+    """Every word printed on the definitions sheet, term and meaning alike."""
+    parts = []
+    for row in defs.iter_rows():
+        for cell in row:
+            if isinstance(cell.value, str):
+                parts.append(cell.value.lower())
+    return " ".join(parts)
+
+
 def definitions_sheet(wb, wanted: str | None):
     if wanted:
         return wb[wanted] if wanted in wb.sheetnames else None
@@ -154,6 +229,29 @@ def main() -> int:
         for term in sorted(used & vocabulary):
             check(term in defined or any(entry.startswith(term) for entry in defined),
                   f"header {term!r} has no entry on the definitions sheet")
+
+        # 4c. every content word in a header or row label is on the definitions sheet
+        defined_words = set(WORD_RE.findall(definitions_text(defs)))
+        for ws in wb.worksheets:
+            if ws is defs:
+                continue
+            for label in label_texts(ws):
+                for word in sorted(set(WORD_RE.findall(label.lower()))):
+                    if word in STOPWORDS:
+                        continue
+                    check(word in defined_words,
+                          f"{ws.title}: label {label[:48]!r} uses {word!r}, which the "
+                          "definitions sheet does not carry")
+
+    # 4b. a count named in a sentence must exist as a cell somewhere in the book
+    all_cells: set[int] = set()
+    for ws in wb.worksheets:
+        all_cells |= numeric_cells(ws)
+    for ws in wb.worksheets:
+        for coord, raw in text_counts(ws):
+            value = int(raw.replace(",", ""))
+            check(value in all_cells,
+                  f"{ws.title}!{coord}: the number {raw} is named but no cell holds it")
 
     # 5 and 6. hygiene in every cell
     for ws in wb.worksheets:

@@ -83,15 +83,23 @@ Enforcement codes: **CHECK** `tools/check_workbook.py`, **BUILD** the builder,
 | P05 | The handoff quotes the checker's and verifier's check counts and failures. | xlsx skill | AGENT |
 | P06 | A correction is a rebuild through the builder, never a hand edit. | xlsx skill | AGENT |
 
-## What is not yet enforced in code
+## What the gate now enforces, and what it found
 
-The 2026-12-09 failure came from three gaps, now listed so they are closed deliberately:
+The 2026-12-09 failure came from three gaps. Two are now closed in
+`tools/check_workbook.py`; the third is held in code but not yet printed on the sheet.
 
-1. The checker scans headers only (rows with three or more strings and values beneath), so a row
-   label using an undefined word passes. W03 and W11 need a label scan over column A and W11 needs a
-   number-in-text check.
-2. The checker requires definitions only for a fixed list of 16 standard headers, so an
-   experiment-specific label can be used with no definition. W01 and W03 need every label, not only
-   the standard ones.
-3. Nothing asserts that a count named in prose is present as a cell, so "1,021 clean pictures" could
-   be stated in a message and exist nowhere in the book. W11 needs that check.
+1. **Row labels are scanned (W03).** Every header and every row label with values beside it
+   is tokenised; a content word not on the definitions sheet fails the gate. Proved both
+   ways: the delivered book fails twice on "clean" (`TA: clean pictures accepted` and
+   `FR: clean pictures wrongly failed`), and the corrected book passes that check.
+2. **A count in a sentence must exist as a cell (W11).** Every count written in prose is
+   looked up against the numbers held anywhere in the book. The corrected book still fails
+   20 pre-existing spots, all older than the clean row: exact-match counts 1,155 and 1,188,
+   the 3,906 augmented copies, the 1,173 in the tags-per-picture note, and the 200-picture
+   cut named in a definition. Each is either given a cell or dropped from the prose in the
+   next build.
+3. **Sense is held in code, not yet printed (W02).** `workbook_vocabulary.SENSE` gives every
+   term one of count, rate, score, rule, label or set, and `definition_rows()` returns term,
+   sense and meaning. The definitions sheet still prints two columns; the third is a
+   builder change for the next workbook, and the rules workbook carries the full table.
+

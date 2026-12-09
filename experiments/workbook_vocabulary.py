@@ -89,6 +89,35 @@ DEFINITIONS: dict[str, str] = {
                      "picture in this book does, and no test picture carries no tag at all.",
 }
 
+#: What kind of quantity each term is. A reader must be able to tell a count from a
+#: rate from a score without reading the neighbours; a term with no sense is a defect.
+SENSE: dict[str, str] = {
+    "Test pictures": "count",
+    "Tag": "label",
+    "Support": "count",
+    "Predicted positives": "count",
+    "True positives (TP)": "count",
+    "True negatives (TN)": "count",
+    "False negatives (FN)": "count",
+    "False positives (FP)": "count",
+    "Precision": "rate",
+    "Recall": "rate",
+    "F1": "rate",
+    "Macro average": "rate",
+    "Exact match": "rate",
+    "Threshold": "score",
+    "Difference": "count",
+    "AUPRC": "score",
+    "AUROC": "score",
+    "Total row": "count",
+    "Clean picture": "set",
+}
+
+
+def definition_rows() -> list[tuple[str, str, str]]:
+    """Term, sense and meaning, in the order the definitions sheet prints them."""
+    return [(term, SENSE[term], meaning) for term, meaning in DEFINITIONS.items()]
+
 
 def header(*keys: str) -> list[str]:
     """Return the canonical headers for the given keys, in the order asked."""
