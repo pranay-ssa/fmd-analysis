@@ -290,6 +290,7 @@ def pass_fail(rows_base: list[dict], data_base: dict,
         fr_mask = (~fail_truth.astype(bool) & fail_pred.astype(bool))
         out[label] = {
             "actual_fail": int(fail_truth.sum()),
+            "clean": ta + fr,
             "predicted_fail": int(fail_pred.sum()),
             "ta": ta, "fr": fr, "tr": tr, "fa": fa,
             "tar": ta / (ta + fr) if (ta + fr) else float("nan"),

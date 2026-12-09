@@ -335,6 +335,7 @@ def main() -> int:
     if header_row:
         for label, key, scale, decimals in (
                 ("Pictures that actually fail", "actual_fail", 1, 0),
+                ("Clean pictures", "clean", 1, 0),
                 ("Pictures predicted to fail", "predicted_fail", 1, 0),
                 ("TA: clean pictures accepted", "ta", 1, 0),
                 ("FR: clean pictures wrongly failed", "fr", 1, 0),
@@ -358,6 +359,10 @@ def main() -> int:
               "Pass fail: the baseline block does not sum to the test pictures")
         check(pf["aug"]["ta"] + pf["aug"]["fr"] + pf["aug"]["tr"] + pf["aug"]["fa"] == 1356,
               "Pass fail: the augmented block does not sum to the test pictures")
+        check(pf["base"]["clean"] + pf["base"]["actual_fail"] == 1356,
+              "Pass fail: clean plus failed does not make the test pictures, baseline")
+        check(pf["aug"]["clean"] + pf["aug"]["actual_fail"] == 1356,
+              "Pass fail: clean plus failed does not make the test pictures, augmented")
 
     header_row, cols = table_header(ws, "Fail tag and measure", "Baseline")
     check(header_row > 0, "Pass fail: per-fail-tag header not found")
@@ -547,7 +552,8 @@ def main() -> int:
     # 8. the two-run definitions and the fail-rule wording exist
     ws = wb["Tags and terms"]
     for term in ("Baseline run", "Augmented run", "Augmented copy", "Change",
-                 "Fail tag", "Other tags", "TA, FR, TR, FA", "TAR, TRR, FAR, FRR"):
+                 "Clean picture", "Fail tag", "Other tags", "TA, FR, TR, FA",
+                 "TAR, TRR, FAR, FRR"):
         found = any(str(ws.cell(row=r, column=1).value or "").strip() == term
                     for r in range(1, ws.max_row + 1))
         check(found, f"Tags and terms: definition for {term!r} missing")

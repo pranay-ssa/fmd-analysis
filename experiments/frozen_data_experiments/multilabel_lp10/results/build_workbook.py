@@ -549,13 +549,15 @@ def build_pass_fail(wb, pf_base, pf_aug, rows_base, rows_aug) -> None:
     r = subtitle(ws, r, "The rule for the lens tags: only No Lens and Multiple Lens fail a picture. "
                         "The other eight tags read as other and never fail one. A picture counts as "
                         "failed when it carries a fail tag, and as predicted failed when either fail "
-                        "tag's score passes that tag's validation-chosen threshold, in that run. "
-                        "The full production verdict still needs the object model.", 3)
+                        "tag's score passes that tag's validation-chosen threshold, in that run. A "
+                        "clean picture carries neither fail tag. The full production verdict still "
+                        "needs the object model.", 3)
     r += 1
     r = section(ws, r, "The picture block", 3)
     r = head(ws, r, ["Measure", "Baseline", "Augmented"], 25.5)
     lines = [
         ("Pictures that actually fail", "actual_fail", "#,##0"),
+        ("Clean pictures", "clean", "#,##0"),
         ("Pictures predicted to fail", "predicted_fail", "#,##0"),
         ("TA: clean pictures accepted", "ta", "#,##0"),
         ("FR: clean pictures wrongly failed", "fr", "#,##0"),
