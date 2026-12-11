@@ -1,0 +1,221 @@
+{
+ "scale_um_per_px": 15.337,
+ "cut_um": 300.0,
+ "cut_px": 19.5605,
+ "population": "frozen labelled pictures, 13,778 rows (9,636 train / 2,071 val / 2,071 test)",
+ "counting_unit": "image, once per class, measured by its largest box diagonal",
+ "splits": {
+  "train": 9636,
+  "val": 2071,
+  "test": 2071
+ },
+ "classes": {
+  "Foreign Matter": {
+   "train": {
+    "images_with_class": 1656,
+    "above": 1120,
+    "below": 536,
+    "client_tagged": 977,
+    "tagged_above": 977,
+    "tagged_below": 0,
+    "untagged_above": 143,
+    "untagged_below": 536
+   },
+   "val": {
+    "images_with_class": 355,
+    "above": 252,
+    "below": 103,
+    "client_tagged": 211,
+    "tagged_above": 211,
+    "tagged_below": 0,
+    "untagged_above": 41,
+    "untagged_below": 103
+   },
+   "test": {
+    "images_with_class": 355,
+    "above": 246,
+    "below": 109,
+    "client_tagged": 212,
+    "tagged_above": 212,
+    "tagged_below": 0,
+    "untagged_above": 34,
+    "untagged_below": 109
+   },
+   "all": {
+    "images_with_class": 2366,
+    "above": 1618,
+    "below": 748,
+    "client_tagged": 1400,
+    "tagged_above": 1400,
+    "tagged_below": 0,
+    "untagged_above": 218,
+    "untagged_below": 748
+   },
+   "boxes": 4812,
+   "boxes_above": 2169,
+   "boxes_below": 2643
+  },
+  "Fiber": {
+   "train": {
+    "images_with_class": 977,
+    "above": 929,
+    "below": 48,
+    "client_tagged": 913,
+    "tagged_above": 913,
+    "tagged_below": 0,
+    "untagged_above": 16,
+    "untagged_below": 48
+   },
+   "val": {
+    "images_with_class": 209,
+    "above": 198,
+    "below": 11,
+    "client_tagged": 196,
+    "tagged_above": 196,
+    "tagged_below": 0,
+    "untagged_above": 2,
+    "untagged_below": 11
+   },
+   "test": {
+    "images_with_class": 209,
+    "above": 198,
+    "below": 11,
+    "client_tagged": 195,
+    "tagged_above": 195,
+    "tagged_below": 0,
+    "untagged_above": 3,
+    "untagged_below": 11
+   },
+   "all": {
+    "images_with_class": 1395,
+    "above": 1325,
+    "below": 70,
+    "client_tagged": 1304,
+    "tagged_above": 1304,
+    "tagged_below": 0,
+    "untagged_above": 21,
+    "untagged_below": 70
+   },
+   "boxes": 2829,
+   "boxes_above": 2332,
+   "boxes_below": 497
+  },
+  "Extraneous Polymer": {
+   "train": {
+    "images_with_class": 712,
+    "above": 709,
+    "below": 3,
+    "client_tagged": 708,
+    "tagged_above": 708,
+    "tagged_below": 0,
+    "untagged_above": 1,
+    "untagged_below": 3
+   },
+   "val": {
+    "images_with_class": 152,
+    "above": 152,
+    "below": 0,
+    "client_tagged": 152,
+    "tagged_above": 152,
+    "tagged_below": 0,
+    "untagged_above": 0,
+    "untagged_below": 0
+   },
+   "test": {
+    "images_with_class": 153,
+    "above": 153,
+    "below": 0,
+    "client_tagged": 153,
+    "tagged_above": 153,
+    "tagged_below": 0,
+    "untagged_above": 0,
+    "untagged_below": 0
+   },
+   "all": {
+    "images_with_class": 1017,
+    "above": 1014,
+    "below": 3,
+    "client_tagged": 1013,
+    "tagged_above": 1013,
+    "tagged_below": 0,
+    "untagged_above": 1,
+    "untagged_below": 3
+   },
+   "boxes": 1083,
+   "boxes_above": 1071,
+   "boxes_below": 12
+  },
+  "HEMA": {
+   "train": {
+    "images_with_class": 236,
+    "above": 236,
+    "below": 0,
+    "client_tagged": 236,
+    "tagged_above": 236,
+    "tagged_below": 0,
+    "untagged_above": 0,
+    "untagged_below": 0
+   },
+   "val": {
+    "images_with_class": 50,
+    "above": 50,
+    "below": 0,
+    "client_tagged": 50,
+    "tagged_above": 50,
+    "tagged_below": 0,
+    "untagged_above": 0,
+    "untagged_below": 0
+   },
+   "test": {
+    "images_with_class": 51,
+    "above": 51,
+    "below": 0,
+    "client_tagged": 51,
+    "tagged_above": 51,
+    "tagged_below": 0,
+    "untagged_above": 0,
+    "untagged_below": 0
+   },
+   "all": {
+    "images_with_class": 337,
+    "above": 337,
+    "below": 0,
+    "client_tagged": 337,
+    "tagged_above": 337,
+    "tagged_below": 0,
+    "untagged_above": 0,
+    "untagged_below": 0
+   },
+   "boxes": 348,
+   "boxes_above": 348,
+   "boxes_below": 0
+  }
+ },
+ "union_any_of_four": {
+  "train": {
+   "images": 3141,
+   "above": 2753,
+   "below": 388,
+   "two_or_more_classes": 411
+  },
+  "val": {
+   "images": 674,
+   "above": 596,
+   "below": 78,
+   "two_or_more_classes": 84
+  },
+  "test": {
+   "images": 680,
+   "above": 599,
+   "below": 81,
+   "two_or_more_classes": 81
+  },
+  "all": {
+   "images": 4495,
+   "above": 3948,
+   "below": 547,
+   "two_or_more_classes": 576
+  }
+ },
+ "overlap_note": "Per-class image counts sum to more than the union because a picture can carry several of the four classes."
+}

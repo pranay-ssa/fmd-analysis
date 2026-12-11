@@ -1,0 +1,111 @@
+{
+ "scale_um_per_px": 15.337,
+ "cut_um": 300.0,
+ "cut_px": 19.561,
+ "labelled_images": 13778,
+ "fail_current_rule": 5270,
+ "fail_side": 7684,
+ "fail_diag": 8314,
+ "pass_side": 6094,
+ "pass_diag": 5464,
+ "added_fail_side": 2414,
+ "added_fail_diag": 3044,
+ "delta_diag_minus_side": 630,
+ "delta_caused_by_measure_only": 630,
+ "cause_counts_nonexclusive": {
+  "side": {
+   "gate_foreign_matter": 1400,
+   "P1_NL": 721,
+   "gate_fiber": 1304,
+   "P2_BB": 3475,
+   "P1_ML": 1514,
+   "gate_hema": 337,
+   "P2_BC": 2182,
+   "P2_WP": 791,
+   "gate_extraneous_polymer": 1013
+  },
+  "diag": {
+   "gate_foreign_matter": 1400,
+   "P2_BB": 4685,
+   "P1_NL": 721,
+   "gate_fiber": 1304,
+   "P1_ML": 1514,
+   "gate_hema": 337,
+   "P2_BC": 2657,
+   "P2_WP": 810,
+   "gate_extraneous_polymer": 1013
+  }
+ },
+ "computed_class_detail": {
+  "P2_BB": {
+   "pictures_with_class_box": 9869,
+   "over_cut_side": 3475,
+   "over_cut_diag": 4685
+  },
+  "P2_BC": {
+   "pictures_with_class_box": 5010,
+   "over_cut_side": 2182,
+   "over_cut_diag": 2657
+  },
+  "P2_WP": {
+   "pictures_with_class_box": 837,
+   "over_cut_side": 791,
+   "over_cut_diag": 810
+  }
+ },
+ "flip_zone_boxes": 1704,
+ "copies_head": 3906,
+ "copies_inherited": {
+  "Pass": 1629,
+  "Fail": 2277
+ },
+ "copies_source_unresolved": 0,
+ "second_implementation_match": true,
+ "full_dataset": {
+  "images": 19420,
+  "originals": 13778,
+  "copies": 5642,
+  "unresolved_sources": 0,
+  "fail_current": 8785,
+  "pass_current": 10635,
+  "fail_side": 11645,
+  "pass_side": 7775,
+  "fail_diag": 12364,
+  "pass_diag": 7056,
+  "added_fail_side": 2860,
+  "added_fail_diag": 3579,
+  "delta_full": 719,
+  "delta_originals_only": 630,
+  "cause_counts_nonexclusive": {
+   "side": {
+    "gate_foreign_matter": 1871,
+    "gate_fiber": 1909,
+    "P1_NL": 1467,
+    "P2_BB": 5281,
+    "P1_ML": 2571,
+    "gate_hema": 1323,
+    "P2_BC": 3033,
+    "P2_WP": 1535,
+    "gate_extraneous_polymer": 1619
+   },
+   "diag": {
+    "gate_foreign_matter": 1871,
+    "gate_fiber": 1909,
+    "P2_BB": 6911,
+    "P1_NL": 1467,
+    "P1_ML": 2571,
+    "gate_hema": 1323,
+    "P2_BC": 3681,
+    "P2_WP": 1575,
+    "gate_extraneous_polymer": 1619
+   }
+  },
+  "lp_union_full": 4038,
+  "gate_union_full": 6023,
+  "copies_fail_current": 3515,
+  "copies_pass_current": 2127,
+  "second_implementation_match": true
+ },
+ "gate_union_originals": 3739,
+ "lp_union_originals": 2235
+}

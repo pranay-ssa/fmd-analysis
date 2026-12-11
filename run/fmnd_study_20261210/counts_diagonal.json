@@ -1,0 +1,412 @@
+{
+ "parameters": {
+  "scale_um_per_px": 15.337,
+  "threshold_um": 300.0,
+  "cut_px": 19.56053987090044,
+  "measure": "diagonal hypot(xbr-xtl, ybr-ytl)",
+  "picture_rule": "largest diagonal per class"
+ },
+ "frozen": {
+  "images_with_any_4class_box": {
+   "train": {
+    "above": 2753,
+    "below": 388,
+    "images": 3141
+   },
+   "val": {
+    "above": 596,
+    "below": 78,
+    "images": 674
+   },
+   "test": {
+    "above": 599,
+    "below": 81,
+    "images": 680
+   },
+   "total": {
+    "above": 3948,
+    "below": 547,
+    "images": 4495
+   }
+  },
+  "per_class": {
+   "P3_FM": {
+    "train": {
+     "above": 1120,
+     "below": 536
+    },
+    "val": {
+     "above": 252,
+     "below": 103
+    },
+    "test": {
+     "below": 109,
+     "above": 246
+    },
+    "total": {
+     "above": 1618,
+     "below": 748
+    }
+   },
+   "P3_FIB": {
+    "train": {
+     "above": 929,
+     "below": 48
+    },
+    "val": {
+     "above": 198,
+     "below": 11
+    },
+    "test": {
+     "above": 198,
+     "below": 11
+    },
+    "total": {
+     "above": 1325,
+     "below": 70
+    }
+   },
+   "P3_EP": {
+    "train": {
+     "above": 709,
+     "below": 3
+    },
+    "val": {
+     "above": 152
+    },
+    "test": {
+     "above": 153
+    },
+    "total": {
+     "above": 1014,
+     "below": 3
+    }
+   },
+   "P3_HE": {
+    "train": {
+     "above": 236
+    },
+    "val": {
+     "above": 50
+    },
+    "test": {
+     "above": 51
+    },
+    "total": {
+     "above": 337
+    }
+   }
+  },
+  "per_class_total": {
+   "P3_FM": {
+    "above": 1618,
+    "below": 748
+   },
+   "P3_FIB": {
+    "above": 1325,
+    "below": 70
+   },
+   "P3_EP": {
+    "above": 1014,
+    "below": 3
+   },
+   "P3_HE": {
+    "above": 337
+   }
+  },
+  "combined": {
+   "train": {
+    "above": 2753,
+    "below": 388
+   },
+   "val": {
+    "above": 596,
+    "below": 78
+   },
+   "test": {
+    "above": 599,
+    "below": 81
+   },
+   "total": {
+    "above": 3948,
+    "below": 547
+   }
+  },
+  "combined_total": {
+   "above": 3948,
+   "below": 547
+  },
+  "boxes": {
+   "P3_FM": {
+    "above": 2169,
+    "below": 2643
+   },
+   "P3_FIB": {
+    "above": 2332,
+    "below": 497
+   },
+   "P3_EP": {
+    "above": 1071,
+    "below": 12
+   },
+   "P3_HE": {
+    "above": 348
+   }
+  },
+  "tag_vs_diagonal": {
+   "P3_FM": {
+    "train": {
+     "tag1_diag1": 977,
+     "tag0_diag0": 536,
+     "tag0_diag1": 143
+    },
+    "val": {
+     "tag1_diag1": 211,
+     "tag0_diag0": 103,
+     "tag0_diag1": 41
+    },
+    "test": {
+     "tag0_diag0": 109,
+     "tag1_diag1": 212,
+     "tag0_diag1": 34
+    },
+    "total": {}
+   },
+   "P3_FIB": {
+    "train": {
+     "tag1_diag1": 913,
+     "tag0_diag0": 48,
+     "tag0_diag1": 16
+    },
+    "val": {
+     "tag1_diag1": 196,
+     "tag0_diag0": 11,
+     "tag0_diag1": 2
+    },
+    "test": {
+     "tag1_diag1": 195,
+     "tag0_diag0": 11,
+     "tag0_diag1": 3
+    },
+    "total": {}
+   },
+   "P3_EP": {
+    "train": {
+     "tag1_diag1": 708,
+     "tag0_diag0": 3,
+     "tag0_diag1": 1
+    },
+    "val": {
+     "tag1_diag1": 152
+    },
+    "test": {
+     "tag1_diag1": 153
+    },
+    "total": {}
+   },
+   "P3_HE": {
+    "train": {
+     "tag1_diag1": 236
+    },
+    "val": {
+     "tag1_diag1": 50
+    },
+    "test": {
+     "tag1_diag1": 51
+    },
+    "total": {}
+   }
+  },
+  "pictures_with_boxes": 4495
+ },
+ "augmented": {
+  "images_with_any_4class_box": {
+   "train": {
+    "above": 2222,
+    "below": 269,
+    "images": 2491
+   },
+   "val": {
+    "above": 0,
+    "below": 0,
+    "images": 0
+   },
+   "test": {
+    "above": 0,
+    "below": 0,
+    "images": 0
+   },
+   "total": {
+    "above": 2222,
+    "below": 269,
+    "images": 2491
+   }
+  },
+  "per_class": {
+   "P3_FM": {
+    "train": {
+     "below": 382,
+     "above": 449
+    },
+    "val": {},
+    "test": {},
+    "total": {
+     "below": 382,
+     "above": 449
+    }
+   },
+   "P3_FIB": {
+    "train": {
+     "above": 556,
+     "below": 48
+    },
+    "val": {},
+    "test": {},
+    "total": {
+     "above": 556,
+     "below": 48
+    }
+   },
+   "P3_EP": {
+    "train": {
+     "above": 574,
+     "below": 4
+    },
+    "val": {},
+    "test": {},
+    "total": {
+     "above": 574,
+     "below": 4
+    }
+   },
+   "P3_HE": {
+    "train": {
+     "above": 944
+    },
+    "val": {},
+    "test": {},
+    "total": {
+     "above": 944
+    }
+   }
+  },
+  "per_class_total": {
+   "P3_FM": {
+    "below": 382,
+    "above": 449
+   },
+   "P3_FIB": {
+    "above": 556,
+    "below": 48
+   },
+   "P3_EP": {
+    "above": 574,
+    "below": 4
+   },
+   "P3_HE": {
+    "above": 944
+   }
+  },
+  "combined": {
+   "train": {
+    "above": 2222,
+    "below": 269
+   },
+   "val": {},
+   "test": {},
+   "total": {
+    "above": 2222,
+    "below": 269
+   }
+  },
+  "combined_total": {
+   "above": 2222,
+   "below": 269
+  },
+  "boxes": {
+   "P3_FM": {
+    "below": 789,
+    "above": 565
+   },
+   "P3_FIB": {
+    "above": 1007,
+    "below": 327
+   },
+   "P3_EP": {
+    "above": 606,
+    "below": 15
+   },
+   "P3_HE": {
+    "above": 969
+   }
+  },
+  "tag_vs_diagonal": {
+   "P3_FM": {
+    "train": {
+     "tag0_diag0": 378,
+     "tag1_diag1": 406,
+     "tag0_diag1": 43,
+     "tag1_diag0": 4
+    },
+    "val": {},
+    "test": {},
+    "total": {}
+   },
+   "P3_FIB": {
+    "train": {
+     "tag1_diag1": 540,
+     "tag0_diag1": 16,
+     "tag0_diag0": 48
+    },
+    "val": {},
+    "test": {},
+    "total": {}
+   },
+   "P3_EP": {
+    "train": {
+     "tag1_diag1": 572,
+     "tag0_diag0": 4,
+     "tag0_diag1": 2
+    },
+    "val": {},
+    "test": {},
+    "total": {}
+   },
+   "P3_HE": {
+    "train": {
+     "tag1_diag1": 944
+    },
+    "val": {},
+    "test": {},
+    "total": {}
+   }
+  },
+  "pictures_with_boxes": 2491
+ },
+ "whole": {
+  "P3_FM": {
+   "above": 2067,
+   "below": 1130
+  },
+  "P3_FIB": {
+   "above": 1881,
+   "below": 118
+  },
+  "P3_EP": {
+   "above": 1588,
+   "below": 7
+  },
+  "P3_HE": {
+   "above": 1281,
+   "below": 0
+  },
+  "combined": {
+   "above": 6170,
+   "below": 816
+  },
+  "images_with_any_4class_box": {
+   "above": 6170,
+   "below": 816
+  }
+ }
+}

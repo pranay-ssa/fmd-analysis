@@ -1,0 +1,50 @@
+PASS  summary P3_FM frozen: (1618, 748) vs (1618, 748)
+PASS  summary P3_FM augmented: (449, 382) vs (449, 382)
+PASS  summary P3_FM whole: (2067, 1130) vs (2067, 1130)
+PASS  summary P3_FIB frozen: (1325, 70) vs (1325, 70)
+PASS  summary P3_FIB augmented: (556, 48) vs (556, 48)
+PASS  summary P3_FIB whole: (1881, 118) vs (1881, 118)
+PASS  summary P3_EP frozen: (1014, 3) vs (1014, 3)
+PASS  summary P3_EP augmented: (574, 4) vs (574, 4)
+PASS  summary P3_EP whole: (1588, 7) vs (1588, 7)
+PASS  summary P3_HE frozen: (337, 0) vs (337, 0)
+PASS  summary P3_HE augmented: (944, 0) vs (944, 0)
+PASS  summary P3_HE whole: (1281, 0) vs (1281, 0)
+PASS  summary FM&D frozen: (3948, 547) vs (3948, 547)
+PASS  summary FM&D augmented: (2222, 269) vs (2222, 269)
+PASS  summary FM&D whole: (6170, 816) vs (6170, 816)
+PASS  test Foreign Matter: (246, 109) vs (246, 109)
+PASS  test pictures Foreign Matter: 355 vs 355
+PASS  test Fiber: (198, 11) vs (198, 11)
+PASS  test pictures Fiber: 209 vs 209
+PASS  test Extraneous Polymer: (153, 0) vs (153, 0)
+PASS  test pictures Extraneous Polymer: 153 vs 153
+PASS  test HEMA: (51, 0) vs (51, 0)
+PASS  test pictures HEMA: 51 vs 51
+PASS  test FM&D: (599, 81) vs (599, 81)
+PASS  test pictures FM&D: 680 vs 680
+PASS  boxes FM&D frozen: (5920, 3152) vs (5920, 3152)
+PASS  frozen Foreign Matter Train adds up: 1656 vs 1656
+PASS  frozen Foreign Matter Validation adds up: 355 vs 355
+PASS  frozen Foreign Matter Test adds up: 355 vs 355
+PASS  frozen Foreign Matter Total adds up: 2366 vs 2366
+PASS  frozen Foreign Matter Train adds up: 977 vs 977
+PASS  frozen Foreign Matter Validation adds up: 209 vs 209
+PASS  frozen Foreign Matter Test adds up: 209 vs 209
+PASS  frozen Foreign Matter Total adds up: 1395 vs 1395
+PASS  frozen Foreign Matter Train adds up: 712 vs 712
+PASS  frozen Foreign Matter Validation adds up: 152 vs 152
+PASS  frozen Foreign Matter Test adds up: 153 vs 153
+PASS  frozen Foreign Matter Total adds up: 1017 vs 1017
+PASS  frozen Foreign Matter Train adds up: 236 vs 236
+PASS  frozen Foreign Matter Validation adds up: 50 vs 50
+PASS  frozen Foreign Matter Test adds up: 51 vs 51
+PASS  frozen Foreign Matter Total adds up: 337 vs 337
+PASS  frozen FM&D Train adds up: 3141 vs 3141
+PASS  frozen FM&D Validation adds up: 674 vs 674
+PASS  frozen FM&D Test adds up: 680 vs 680
+PASS  frozen FM&D Total adds up: 4495 vs 4495
+PASS  frozen Foreign Matter splits sum to total: 337 vs 337
+PASS  frozen FM&D splits sum to total: 4495 vs 4495
+
+WORKBOOK AUDIT PASSED
