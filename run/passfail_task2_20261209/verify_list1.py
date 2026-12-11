@@ -19,15 +19,13 @@ HERE = Path(__file__).parent
 ROOT = HERE.parent.parent
 FROZEN = ROOT / "experiments/frozen_data_experiments/splits/frozen_70_15_15_20261124"
 CSV_PATH = ROOT / "reports/passfail_lists_20261209/frozen_dataset_pass_fail.csv"
-SUMMARY = HERE / "impact_summary.json"
-
-S = json.loads(SUMMARY.read_text(encoding="utf-8"))
-FD = S["full_dataset"]
-EXPECT_FAIL = S["fail_current_rule"]
-EXPECT_PASS = S["labelled_images"] - EXPECT_FAIL
-CC = S["cause_counts_nonexclusive"]["side"]
-GATE_UNION = S["gate_union_originals"]
-LP_UNION = S["lp_union_originals"]
+EXPECTED = HERE / "expected_after_standalone.json"
+E = json.loads(EXPECTED.read_text(encoding="utf-8"))
+EXPECT_FAIL = E["fail"]
+EXPECT_PASS = E["pass"]
+CC = E["cause_counts"]
+GATE_UNION = E["gate_union"]
+LP_UNION = E["lp_union"]
 
 failures = []
 

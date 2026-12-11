@@ -1,0 +1,16 @@
+{
+ "note": "Expected values for the frozen pass/fail list after the lead's standalone ruling (10 December): every picture carrying P1_MPP, P1_PPM, P1_COC or P2_FOV loses its other tags and its size gates. One picture flipped from Fail to Pass (20241206_211701_L25_C1_9610.bmp, its Fiber gate).",
+ "labelled_images": 13778,
+ "fail": 5269,
+ "pass": 8509,
+ "cause_counts": {
+  "P1_NL": 721,
+  "P1_ML": 1514,
+  "gate_foreign_matter": 1400,
+  "gate_fiber": 1303,
+  "gate_extraneous_polymer": 1013,
+  "gate_hema": 337
+ },
+ "gate_union": 3738,
+ "lp_union": 2235
+}

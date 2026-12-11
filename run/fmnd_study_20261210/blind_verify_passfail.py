@@ -66,8 +66,8 @@ check("frozen rows", len(rows), 13778)
 check("frozen order", [r[0] for r in rows], [r["image_full_path"] for r in split])
 check("frozen verdicts", [r[1] for r in rows], expected)
 fc = Counter(r[1] for r in rows)
-check("frozen fail count", fc["Fail"], 5270)
-check("frozen pass count", fc["Pass"], 8508)
+check("frozen fail count", fc["Fail"], 5269)
+check("frozen pass count", fc["Pass"], 8509)
 
 # ---------------- augmented ----------------
 source = {r["image_path"]: r for r in read(SPLITS / "labels_17.csv")}
@@ -108,8 +108,8 @@ check("augmented pass count", ac["Pass"], 2252)
 
 # delivery characteristics, recomputed
 check("copies with a label difference", label_diff, 1280)
-check("copies where inheritance would differ", inherit_diff, 125)
-check("inheritance flips are all variant C", dict(flip_variants), {"C": 125})
+check("copies where inheritance would differ", inherit_diff, 124)
+check("inheritance flips are all variant C", dict(flip_variants), {"C": 124})
 
 print(f"checks: {checks}, failures: {len(fails)}")
 for f in fails[:40]:
