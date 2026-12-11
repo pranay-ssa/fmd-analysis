@@ -77,9 +77,9 @@ Nothing running. The A100 is idle.
    three frozen folders on the VM carry the fix (same names; old builds archived as
    `*_superseded_20261210`; VM md5s match local). Pass/fail frozen is now 5,269 / 8,509
    (md5 `1b7416fff41a9f09b1bfd4b21b7582a1`), augmented 3,390 / 2,252. The FM&D study loses
-   the one Fiber picture (4,494 / 3,947 / 547 frozen); the workbook and CSVs stay as
-   delivered, and the comparison docx was rebuilt with the post-ruling numbers. Decision
-   file: `docs/decisions/2026-12-10-standalone-rule.md`.
+   the one Fiber picture (4,494 / 3,947 / 547 frozen); the workbook, the four CSVs and the
+   comparison docx all carry the post-ruling numbers, with pre-ruling copies archived as
+   `*_pre_standalone`. Decision file: `docs/decisions/2026-12-10-standalone-rule.md`.
 
 ## Parked on other people
 

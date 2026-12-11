@@ -39,6 +39,8 @@ LABELS = {"P3_FM": "Foreign Matter", "P3_FIB": "Fiber",
           "P3_EP": "Extraneous Polymer", "P3_HE": "HEMA"}
 GATES = {"P3_FM": "gate_foreign_matter", "P3_FIB": "gate_fiber",
          "P3_EP": "gate_extraneous_polymer", "P3_HE": "gate_hema"}
+# Standalone classes carry no other label, box or size gate (lead ruling, 10 December).
+STANDALONE = ["P1_MPP", "P1_PPM", "P1_COC", "P2_FOV"]
 
 failures = []
 checks = 0
@@ -62,13 +64,15 @@ def size_microns(row):
     return math.hypot(w, h) * MICRONS_PER_PIXEL
 
 
-def build(images, gate_rows, box_rows, key_field):
+def build(images, gate_rows, box_rows, key_field, standalone_keys):
     """images: key -> {"path", "split"}; returns per-key maxima, statuses, box counts."""
     maxima = defaultdict(dict)
     box_counts = {c: {"above": 0, "below": 0} for c in CLASSES}
     for row in box_rows:
         cls = row["code"]
         if cls not in CLASSES:
+            continue
+        if row[key_field] in standalone_keys:
             continue
         m = size_microns(row)
         side = "above" if m > LIMIT_MICRONS else "below"
@@ -140,10 +144,14 @@ for r in read(VM / "labels_17_aug.csv"):
     aug_images[r["image_path"]] = {"path": r["image_full_path"], "split": r["split"]}
     aug_order.append(r)
 
+frozen_standalone = {r["md5"] for r in read(SPLITS / "labels_17.csv")
+                     if any(float(r[t] or 0) >= 0.5 for t in STANDALONE)}
+aug_standalone = {r["image_path"] for r in read(VM / "labels_17_aug.csv")
+                  if any(float(r[t] or 0) >= 0.5 for t in STANDALONE)}
 fm, fs, fbc, fflags = build(frozen_images, {r["md5"]: r for r in read(SPLITS / "gates_4.csv")},
-                            list(read(BOXES_FROZEN)), "picture_key")
+                            list(read(BOXES_FROZEN)), "picture_key", frozen_standalone)
 am, as_, abc, aflags = build(aug_images, {r["image_path"]: r for r in read(VM / "gates_4_aug.csv")},
-                             list(read(VM / "boxes.csv")), "image_path")
+                             list(read(VM / "boxes.csv")), "image_path", aug_standalone)
 
 FP, FC, FX, FXC, FPt, FCt, FXt, FXCt = counts(frozen_images, fm, fflags, ["train", "val", "test"])
 AP, AC, AX, AXC, APt, ACt, AXt, AXCt = counts(aug_images, am, aflags, ["train"])
@@ -314,7 +322,7 @@ check("total equals frozen plus augmented",
        for c in CLASSES})
 check("frozen box totals match raw box counts",
       {c: fbc[c]["above"] + fbc[c]["below"] for c in CLASSES},
-      {"P3_FM": 4812, "P3_FIB": 2829, "P3_EP": 1083, "P3_HE": 348})
+      {"P3_FM": 4812, "P3_FIB": 2828, "P3_EP": 1083, "P3_HE": 348})
 check("augmented box totals match raw box counts",
       {c: abc[c]["above"] + abc[c]["below"] for c in CLASSES},
       {"P3_FM": 1354, "P3_FIB": 1334, "P3_EP": 621, "P3_HE": 969})

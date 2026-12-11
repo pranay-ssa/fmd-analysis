@@ -28,6 +28,8 @@ LABELS = {"P3_FM": "Foreign Matter", "P3_FIB": "Fiber",
           "P3_EP": "Extraneous Polymer", "P3_HE": "HEMA"}
 GATE = {"P3_FM": "gate_foreign_matter", "P3_FIB": "gate_fiber",
         "P3_EP": "gate_extraneous_polymer", "P3_HE": "gate_hema"}
+# Standalone classes carry no other label, box or size gate (lead ruling, 10 December).
+STANDALONE = ["P1_MPP", "P1_PPM", "P1_COC", "P2_FOV"]
 
 
 def read(path):
@@ -53,10 +55,14 @@ def load_frozen():
         imgs[r["md5"]] = {"path": r["image_full_path"], "split": r["split"],
                           "cls_max": {}}
     gates = {r["md5"]: r for r in read(FROZEN_SPLITS / "gates_4.csv")}
+    standalone = {r["md5"] for r in read(FROZEN_SPLITS / "labels_17.csv")
+                  if any(float(r[t] or 0) >= 0.5 for t in STANDALONE)}
     boxes = {c: Counter() for c in CLASSES}
     for r in read(BOXES_FROZEN):
         c = r["code"]
         if c not in CLASSES:
+            continue
+        if r["picture_key"] in standalone:
             continue
         d = diag(r)
         boxes[c]["above" if d > CUT_PX else "below"] += 1
@@ -72,10 +78,14 @@ def load_augmented():
         imgs[r["image_path"]] = {"path": r["image_full_path"], "split": r["split"],
                                  "cls_max": {}}
     gates = {r["image_path"]: r for r in read(VM / "gates_4_aug.csv")}
+    standalone = {r["image_path"] for r in read(VM / "labels_17_aug.csv")
+                  if any(float(r[t] or 0) >= 0.5 for t in STANDALONE)}
     boxes = {c: Counter() for c in CLASSES}
     for r in read(VM / "boxes.csv"):
         c = r["code"]
         if c not in CLASSES:
+            continue
+        if r["image_path"] in standalone:
             continue
         d = diag(r)
         boxes[c]["above" if d > CUT_PX else "below"] += 1

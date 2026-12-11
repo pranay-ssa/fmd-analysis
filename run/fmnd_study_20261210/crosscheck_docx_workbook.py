@@ -37,6 +37,8 @@ LABELS = {"P3_FM": "Foreign Matter", "P3_FIB": "Fiber",
 LABEL_TO_CODE = {v: k for k, v in LABELS.items()}
 LABEL_TO_CODE["FM&D"] = "FM&D"
 LABEL_TO_CODE["FM&D combined"] = "FM&D"
+# Standalone classes carry no other label, box or size gate (lead ruling, 10 December).
+STANDALONE = ["P1_MPP", "P1_PPM", "P1_COC", "P2_FOV"]
 GATES = {"P3_FM": "gate_foreign_matter", "P3_FIB": "gate_fiber",
          "P3_EP": "gate_extraneous_polymer", "P3_HE": "gate_hema"}
 
@@ -62,12 +64,14 @@ def microns(row):
     return math.hypot(w, h) * SCALE
 
 
-def build(images, gates, box_rows, key):
+def build(images, gates, box_rows, key, standalone_keys):
     """Per key: {class: max microns}; flags {key: {class: bool}}."""
     maxima = defaultdict(dict)
     for row in box_rows:
         cls = row["code"]
         if cls not in CLASSES:
+            continue
+        if row[key] in standalone_keys:
             continue
         m = microns(row)
         k = row[key]
@@ -110,10 +114,14 @@ def counts(images, maxima, flags):
 
 frozen_images = {r["md5"]: r for r in read(SPLITS / "split.csv")}
 aug_images = {r["image_path"]: r for r in read(VM / "labels_17_aug.csv")}
+frozen_standalone = {r["md5"] for r in read(SPLITS / "labels_17.csv")
+                     if any(float(r[t] or 0) >= 0.5 for t in STANDALONE)}
+aug_standalone = {r["image_path"] for r in read(VM / "labels_17_aug.csv")
+                  if any(float(r[t] or 0) >= 0.5 for t in STANDALONE)}
 fm, ff = build(frozen_images, {r["md5"]: r for r in read(SPLITS / "gates_4.csv")},
-               read(BOXES_FROZEN), "picture_key")
+               read(BOXES_FROZEN), "picture_key", frozen_standalone)
 am, af = build(aug_images, {r["image_path"]: r for r in read(VM / "gates_4_aug.csv")},
-               read(VM / "boxes.csv"), "image_path")
+               read(VM / "boxes.csv"), "image_path", aug_standalone)
 F, A = counts(frozen_images, fm, ff), counts(aug_images, am, af)
 T = {}
 for c in list(CLASSES) + ["FM&D"]:
@@ -153,8 +161,8 @@ for t in doc.tables:
 compact = text.replace(",", "")
 
 claims = {
-    "above before": ("5918", T["FM&D"]["tagged"]),
-    "above after": ("6170", T["FM&D"]["diag_above"]),
+    "above before": ("5917", T["FM&D"]["tagged"]),
+    "above after": ("6169", T["FM&D"]["diag_above"]),
     "change": ("252", T["FM&D"]["diag_above"] - T["FM&D"]["tagged"]),
     "below before": ("1068", T["FM&D"]["pictures"] - T["FM&D"]["tagged"]),
     "below after": ("816", T["FM&D"]["pictures"] - T["FM&D"]["diag_above"]),
