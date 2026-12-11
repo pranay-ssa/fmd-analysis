@@ -24,20 +24,20 @@ GREY = RGBColor(0x55, 0x55, 0x55)
 DARK = RGBColor(0x22, 0x22, 0x22)
 
 FROZEN = [("Foreign Matter", 1400, 1618, 218, 15.6, 966, 748),
-          ("Fiber", 1304, 1325, 21, 1.6, 91, 70),
+          ("Fiber", 1303, 1324, 21, 1.6, 91, 70),
           ("Extraneous Polymer", 1013, 1014, 1, 0.1, 4, 3),
           ("HEMA", 337, 337, 0, 0.0, 0, 0),
-          ("FM&D combined", 3739, 3948, 209, 5.6, 756, 547)]
+          ("FM&D combined", 3738, 3947, 209, 5.6, 756, 547)]
 AUGMENTED = [("Foreign Matter", 410, 449, 39, 9.5, 421, 382),
              ("Fiber", 540, 556, 16, 3.0, 64, 48),
              ("Extraneous Polymer", 572, 574, 2, 0.3, 6, 4),
              ("HEMA", 944, 944, 0, 0.0, 0, 0),
              ("FM&D combined", 2179, 2222, 43, 2.0, 312, 269)]
 TOTAL = [("Foreign Matter", 1810, 2067, 257, 14.2, 1387, 1130),
-         ("Fiber", 1844, 1881, 37, 2.0, 155, 118),
+         ("Fiber", 1843, 1880, 37, 2.0, 155, 118),
          ("Extraneous Polymer", 1585, 1588, 3, 0.2, 10, 7),
          ("HEMA", 1281, 1281, 0, 0.0, 0, 0),
-         ("FM&D combined", 5918, 6170, 252, 4.3, 1068, 816)]
+         ("FM&D combined", 5917, 6169, 252, 4.3, 1068, 816)]
 
 HEADERS = ["Tag", "Size flag above", "Diagonal above", "Change", "Change %",
            "Size flag below", "Diagonal below"]
@@ -182,16 +182,16 @@ r.font.color.rgb = GREY
 p = doc.add_paragraph()
 p.paragraph_format.space_before = Pt(2)
 p.paragraph_format.space_after = Pt(8)
-r = p.add_run("Measuring on the diagonal raises the above-threshold count from 5,918 to "
-              "6,170 pictures across the dataset (change of 252, 4.3 percent) and lowers "
+r = p.add_run("Measuring on the diagonal raises the above-threshold count from 5,917 to "
+              "6,169 pictures across the dataset (change of 252, 4.3 percent) and lowers "
               "the below-threshold group from 1,068 to 816.")
 r.font.size = Pt(11)
 r.font.bold = True
 r.font.color.rgb = DARK
 
-table_block(doc, "Frozen pictures: 4,495 carry at least one of the four tags", FROZEN, FROZEN[-1])
+table_block(doc, "Frozen pictures: 4,494 carry at least one of the four tags", FROZEN, FROZEN[-1])
 table_block(doc, "Augmented copies: 2,491 carry at least one of the four tags", AUGMENTED, AUGMENTED[-1])
-table_block(doc, "Total pictures: 6,986 carry at least one of the four tags", TOTAL, TOTAL[-1])
+table_block(doc, "Total pictures: 6,985 carry at least one of the four tags", TOTAL, TOTAL[-1])
 
 # chart (its own page, with its caption)
 doc.add_page_break()
@@ -251,7 +251,7 @@ shade(c, "EAF0F7")
 c.text = ""
 p = c.paragraphs[0]
 r = p.add_run("Measuring on the diagonal instead of the longest side takes the "
-              "above-threshold set from 5,918 to 6,170 pictures across the dataset "
+              "above-threshold set from 5,917 to 6,169 pictures across the dataset "
               "(change of 252, 4.3 percent) and the below-threshold set from 1,068 to "
               "816. Foreign Matter accounts for almost all of it (change of 257, "
               "14.2 percent); HEMA is unchanged.")
@@ -273,7 +273,9 @@ r = p.add_run("Populations: 13,778 labelled originals (train, validation, test) 
               "longest side of the box exceeds 300 microns (19.60 pixels at 15.337 microns "
               "per pixel). Diagonal: the corner-to-corner length of the same box against "
               "the same 300 microns. The combined row counts each picture once, however "
-              "many of the four tags it carries.")
+              "many of the four tags it carries. A picture carrying a standalone class "
+              "(P1_MPP, P1_PPM, P1_COC or P2_FOV) carries no other box, per the ruling of "
+              "10 December; one Fiber picture leaves the set as a result.")
 r.font.size = Pt(8.5)
 r.font.color.rgb = GREY
 

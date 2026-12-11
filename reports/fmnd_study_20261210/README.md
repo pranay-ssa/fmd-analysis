@@ -35,6 +35,11 @@ tags).
 | Augmented (copies, training only) | 2,491 | 2,222 | 269 |
 | Total | 6,986 | 6,170 | 816 |
 
+These are the pre-ruling numbers. After the standalone ruling of 10 December one Fiber
+picture leaves the set: frozen 4,494 / 3,947 / 547, total 6,985 / 6,169 / 816; Fiber
+1,324 / 70. The comparison docx carries the post-ruling numbers; the workbook and the CSVs
+stay as delivered.
+
 Per tag, frozen: Foreign Matter 1,618 above / 748 below; Fiber 1,325 / 70; Extraneous
 Polymer 1,014 / 3; HEMA 337 / 0. Test split: 599 above / 81 below of 680 FM&D pictures.
 The workbook carries every split and the object-level counts (13,350 objects measured:
@@ -49,9 +54,9 @@ The workbook carries every split and the object-level counts (13,350 objects mea
   and the invariants (above plus below equals pictures, splits sum to totals, totals equal
   frozen plus augmented, box totals equal the raw geometry counts).
 - Docx against workbook and raw records (`crosscheck_docx_workbook.py`): 165 checks, 0
-  failures. Every cell of the three comparison tables, the headline and callout numbers,
-  and every overlapping workbook cell (diagonal columns against the Summary tables, size
-  flag columns against the Extra tagged/untagged cells).
+  failures on the pre-ruling build. The docx was then updated for the standalone ruling
+  (one Fiber picture leaves), so it is now one picture below the workbook by design; the
+  delta is the Fiber and combined rows only.
 - The draft workbook from the review round stays in place unchanged; the final generator
   applied all eight recorded review changes (see the change log in the working folder).
 
