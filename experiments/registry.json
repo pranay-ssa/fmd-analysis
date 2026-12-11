@@ -1,6 +1,6 @@
 {
  "schema_version": 3,
- "updated": "2026-12-07T06:04:57Z",
+ "updated": "2026-12-11T04:23:55Z",
  "data_phase": {
   "cutoff": "2026-11-17",
   "frozen_dataset": "frozen_data_20261117, consolidated 2026-11-17; frozen splits frozen_70_15_15_20261124_*",
@@ -11,8 +11,8 @@
   },
   "frozen": {
    "applies_to": "rows trained or scored on frozen_data_20261117 or on a frozen_70_15_15_* split",
-   "rows_here": 0,
-   "note": "The frozen runs so far (three LP10 arms, the aug2 arm, the OOI7 detector baseline) are recorded in their own experiment folders, not yet as rows here."
+   "rows_here": 5,
+   "note": "Five frozen LP10 runs are rows here: baseline, the weighting control, the two 27 November augmented arms (discarded for comparison, kept as evidence) and the 4 December arm of record. The OOI7 detector baseline is recorded in its experiment folder; its row waits on the run record from the VM."
   },
   "run_gate": "A new experiment is run only when the lead asks for it."
  },
@@ -1952,6 +1952,176 @@
     "effect_of_rule_order": "18 pictures, all Bubble Cluster"
    },
    "note": "The 768 reproduces Experiment 1 exactly when the earlier reading is applied to the same two models. Rules: docs/decisions/2026-11-16-size-rule-order-and-gate-truth.md. Workbook reports/multilabel_production/size_gate_redo_20261116.xlsx."
+  },
+  {
+   "id": "frozen_lp10_baseline",
+   "phase": "frozen",
+   "file": "experiments/frozen_data_experiments/multilabel_lp10/runs/20261126_resnet50_224_seed42/run.json",
+   "summary": "LP10 multi-label, frozen split, ResNet50 224 seed 42, baseline with positive weighting",
+   "axis": "baseline",
+   "status": "ok",
+   "results": {
+    "primary": {
+     "name": "macro_auprc_lp10",
+     "value": 0.9617968001533361
+    },
+    "headline": {
+     "macro_auprc": 0.9617968001533361,
+     "macro_auroc": 0.9951194688214617,
+     "macro_f1_0.5": 0.9171088268723592,
+     "macro_f1_chosen": 0.9241368763230554,
+     "macro_precision_0.5": 0.8774776906831623,
+     "macro_recall_0.5": 0.9705369735355888,
+     "macro_precision_chosen": 0.9084196686280682,
+     "macro_recall_chosen": 0.9463001595539,
+     "exact_match_0.5": 0.8466076696165191,
+     "hamming_0.5": 0.01910029498525074
+    },
+    "timing": {
+     "seconds_total": 1103.9,
+     "inference_ms_per_image": 3.19
+    }
+   },
+   "results_source": "experiments/frozen_data_experiments/multilabel_lp10/runs/20261126_resnet50_224_seed42/run.json",
+   "model_family": "ResNet50",
+   "data_arena": "frozen_70_15_15_20261124",
+   "note": "Trainer exit 0; every number above is from this arm's metrics.json."
+  },
+  {
+   "id": "frozen_lp10_posweight_off",
+   "phase": "frozen",
+   "file": "experiments/frozen_data_experiments/multilabel_lp10/runs/20261126_resnet50_224_seed42_posweight_off/run.json",
+   "summary": "Same run with positive weighting off (weighting control)",
+   "axis": "control",
+   "status": "ok",
+   "results": {
+    "primary": {
+     "name": "macro_auprc_lp10",
+     "value": 0.941847940311294
+    },
+    "headline": {
+     "macro_auprc": 0.941847940311294,
+     "macro_auroc": 0.9923797988387122,
+     "macro_f1_0.5": 0.9030181371593862,
+     "macro_f1_chosen": 0.9098664811468973,
+     "macro_precision_0.5": 0.9280510537203087,
+     "macro_recall_0.5": 0.8831978212614733,
+     "macro_precision_chosen": 0.8991900687916663,
+     "macro_recall_chosen": 0.9250053610885836,
+     "exact_match_0.5": 0.8370206489675516,
+     "hamming_0.5": 0.02079646017699115
+    },
+    "timing": {
+     "seconds_total": 1103.1,
+     "inference_ms_per_image": 3.2
+    }
+   },
+   "results_source": "experiments/frozen_data_experiments/multilabel_lp10/runs/20261126_resnet50_224_seed42_posweight_off/run.json",
+   "model_family": "ResNet50",
+   "data_arena": "frozen_70_15_15_20261124",
+   "note": "Trainer exit 0; every number above is from this arm's metrics.json."
+  },
+  {
+   "id": "frozen_lp10_aug_20261127",
+   "phase": "frozen",
+   "file": "experiments/frozen_data_experiments/multilabel_lp10/runs/20261127_resnet50_224_seed42_lp10aug/run.json",
+   "summary": "First augmented arm (27 November); discarded for comparison, kept as evidence",
+   "axis": "augmented",
+   "status": "ok",
+   "results": {
+    "primary": {
+     "name": "macro_auprc_lp10",
+     "value": 0.9651368869069641
+    },
+    "headline": {
+     "macro_auprc": 0.9651368869069641,
+     "macro_auroc": 0.9955261230981887,
+     "macro_f1_0.5": 0.9245857895305702,
+     "macro_f1_chosen": 0.9328317694937885,
+     "macro_precision_0.5": 0.8894163926696003,
+     "macro_recall_0.5": 0.9727945349729982,
+     "macro_precision_chosen": 0.9141294303987542,
+     "macro_recall_chosen": 0.9574293038569358,
+     "exact_match_0.5": 0.8451327433628318,
+     "hamming_0.5": 0.019395280235988202
+    },
+    "timing": {
+     "seconds_total": 2001.5,
+     "inference_ms_per_image": 3.36
+    }
+   },
+   "results_source": "experiments/frozen_data_experiments/multilabel_lp10/runs/20261127_resnet50_224_seed42_lp10aug/run.json",
+   "model_family": "ResNet50",
+   "data_arena": "frozen_70_15_15_20261124",
+   "note": "Trainer exit 0; every number above is from this arm's metrics.json."
+  },
+  {
+   "id": "frozen_lp10_augbmp_20261127",
+   "phase": "frozen",
+   "file": "experiments/frozen_data_experiments/multilabel_lp10/runs/20261127_resnet50_224_seed42_lp10augbmp/run.json",
+   "summary": "BMP augmented arm (27 November); discarded for comparison, kept as evidence",
+   "axis": "augmented",
+   "status": "ok",
+   "results": {
+    "primary": {
+     "name": "macro_auprc_lp10",
+     "value": 0.9602657551933433
+    },
+    "headline": {
+     "macro_auprc": 0.9602657551933433,
+     "macro_auroc": 0.9952353471602731,
+     "macro_f1_0.5": 0.9259932185260924,
+     "macro_f1_chosen": 0.93254477326209,
+     "macro_precision_0.5": 0.8937265711130653,
+     "macro_recall_0.5": 0.9670376369223073,
+     "macro_precision_chosen": 0.9194396932008052,
+     "macro_recall_chosen": 0.9492773188426332,
+     "exact_match_0.5": 0.8525073746312685,
+     "hamming_0.5": 0.018952802359882007
+    },
+    "timing": {
+     "seconds_total": 1544.3,
+     "inference_ms_per_image": 3.19
+    }
+   },
+   "results_source": "experiments/frozen_data_experiments/multilabel_lp10/runs/20261127_resnet50_224_seed42_lp10augbmp/run.json",
+   "model_family": "ResNet50",
+   "data_arena": "frozen_70_15_15_20261124",
+   "note": "Trainer exit 0; every number above is from this arm's metrics.json."
+  },
+  {
+   "id": "frozen_lp10_aug2_20261204",
+   "phase": "frozen",
+   "file": "experiments/frozen_data_experiments/multilabel_lp10/runs/20261204_resnet50_224_seed42_lp10aug2/run.json",
+   "summary": "Augmented arm of record (4 December)",
+   "axis": "augmented",
+   "status": "ok",
+   "results": {
+    "primary": {
+     "name": "macro_auprc_lp10",
+     "value": 0.9659689385328175
+    },
+    "headline": {
+     "macro_auprc": 0.9659689385328175,
+     "macro_auroc": 0.9958147763653088,
+     "macro_f1_0.5": 0.9298954299791496,
+     "macro_f1_chosen": 0.934704830926902,
+     "macro_precision_0.5": 0.902046507569219,
+     "macro_recall_0.5": 0.9623733246642365,
+     "macro_precision_chosen": 0.9216400690771588,
+     "macro_recall_chosen": 0.9497816683599865,
+     "exact_match_0.5": 0.8613569321533924,
+     "hamming_0.5": 0.016887905604719766
+    },
+    "timing": {
+     "seconds_total": 1747.8,
+     "inference_ms_per_image": 3.21
+    }
+   },
+   "results_source": "experiments/frozen_data_experiments/multilabel_lp10/runs/20261204_resnet50_224_seed42_lp10aug2/run.json",
+   "model_family": "ResNet50",
+   "data_arena": "frozen_70_15_15_20261124",
+   "note": "Trainer exit 0; every number above is from this arm's metrics.json."
   }
  ],
  "dimensions": [
