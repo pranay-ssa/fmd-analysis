@@ -57,3 +57,7 @@ No gate table: every size-gated class belongs to the OOI head.
 
 This split is a subset of the 17-column assignment, not a fresh stratification. Do not edit it; a new
 assignment gets a new folder.
+
+## Standalone correction (10 December 2026)
+
+The 160 pictures that paired a standalone class (P1_MPP, P1_PPM, P1_COC, P2_FOV) with another label were corrected: the standalone tag stays, every other tag, box and size gate is removed. This folder replaces the 24 November build in place; the old build is archived beside it as *_superseded_20261210.

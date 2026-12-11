@@ -1,0 +1,36 @@
+PASS  split.csv holds 13,778 rows  [13778]
+PASS  labels_17.csv holds 13,778 rows  [13778]
+PASS  the table names the same pictures as split.csv
+PASS  no picture appears twice  [13778 rows, 13778 unique]
+PASS  picture set equals the recomputation from the view  [table 13778, view 13778]
+PASS  every split value is train, val or test  [['test', 'train', 'val']]
+PASS  split counts are 9,636 / 2,071 / 2,071  [{'train': 9636, 'val': 2071, 'test': 2071}]
+PASS  split counts match meta.json  [{'train': 9636, 'val': 2071, 'test': 2071}]
+PASS  train share within 1 point of 70%  [69.94%]
+PASS  val share within 1 point of 15%  [15.03%]
+PASS  test share within 1 point of 15%  [15.03%]
+PASS  assignment equals a rerun of seed 42 on the same matrix  [0 rows differ]
+PASS  every label cell matches the store  [0 mismatches]
+PASS  every row has at least one positive
+PASS  17 columns, all codes  [['P1_MPP', 'P1_ML', 'P2_LOC', 'P2_DC', 'P1_NL', 'P1_FL', 'P2_LD', 'P1_COC', 'P2_FOV', 'P1_PPM', 'P2_BB', 'P2_BC', 'P3_FM', 'P3_FIB', 'P2_WP', 'P3_HE', 'P3_EP']]
+PASS  image_full_path is images.root plus image_path, every row  [0 wrong]
+PASS  no excluded class is a column
+PASS  class totals match the view  [{}]
+PASS  class totals match meta.json
+PASS  the 47 unmarked pictures are absent  [[]]
+PASS  the four duplicate-dropped records are absent  [[]]
+PASS  the four duplicate keepers are present  [0 missing]
+PASS  all 147 add-backs are rows  [0 missing]
+PASS  Clear contributes no row
+PASS  gates_4.csv holds 13,778 rows  [13778]
+PASS  the gate table names the same pictures
+PASS  gate totals match the view  [{'gate_foreign_matter': 1400, 'gate_fiber': 1304, 'gate_extraneous_polymer': 1013, 'gate_hema': 337}]
+PASS  gate totals match meta.json
+PASS  a gate only sits on a picture of its class  [[]]
+PASS  split.csv md5 matches meta.json  [922129e1c10b4062b828fc4ddb79b714]
+PASS  labels_17.csv md5 matches meta.json  [13fdf02a7a23c5342c0274f54c4c6afa]
+PASS  gates_4.csv md5 matches meta.json  [dc9e391fe293f24f5f4ba892e18f8a0d]
+PASS  tamper probe: clearing one label cell is caught
+PASS  tamper probe: moving one row to another split is caught
+
+34 passed, 0 failed

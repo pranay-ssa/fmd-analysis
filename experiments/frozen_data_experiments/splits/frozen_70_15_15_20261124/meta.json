@@ -101,25 +101,25 @@
  "class_totals": {
   "P1_MPP": 1427,
   "P1_ML": 1514,
-  "P2_LOC": 1570,
-  "P2_DC": 1991,
+  "P2_LOC": 1569,
+  "P2_DC": 1841,
   "P1_NL": 721,
   "P1_FL": 586,
   "P2_LD": 2124,
   "P1_COC": 816,
   "P2_FOV": 222,
   "P1_PPM": 1055,
-  "P2_BB": 9869,
-  "P2_BC": 5010,
+  "P2_BB": 9857,
+  "P2_BC": 5007,
   "P3_FM": 2366,
-  "P3_FIB": 1395,
-  "P2_WP": 837,
+  "P3_FIB": 1394,
+  "P2_WP": 835,
   "P3_HE": 337,
   "P3_EP": 1017
  },
  "gate_totals": {
   "gate_foreign_matter": 1400,
-  "gate_fiber": 1304,
+  "gate_fiber": 1303,
   "gate_extraneous_polymer": 1013,
   "gate_hema": 337
  },
@@ -137,7 +137,17 @@
  },
  "files": {
   "split.csv": "922129e1c10b4062b828fc4ddb79b714",
-  "labels_17.csv": "13fdf02a7a23c5342c0274f54c4c6afa",
-  "gates_4.csv": "dc9e391fe293f24f5f4ba892e18f8a0d"
+  "labels_17.csv": "45d8682d4f1d2f816d9cb6d748a0979b",
+  "gates_4.csv": "96fd5b1913fe4b121bd366cdacfe7e74"
+ },
+ "standalone_fix": {
+  "date": "2026-12-10",
+  "rule": "A picture carrying P1_MPP, P1_PPM, P1_COC or P2_FOV carries no other tag and no box.",
+  "violations_fixed": 160,
+  "source": "run/frozen_store_20261124/audit/standalone_recheck.json",
+  "boxes_removed": 212,
+  "gate_cells_zeroed": 1,
+  "ooi7_rows_dropped": 12,
+  "supersedes": "frozen_70_15_15_20261124_superseded_20261210"
  }
 }

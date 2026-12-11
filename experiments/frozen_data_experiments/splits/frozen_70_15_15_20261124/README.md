@@ -59,3 +59,7 @@ when it carries its size flag; if you only train, ignore `gates_4.csv`.
 
 Do not edit these files. A new assignment gets a new folder.
 
+
+## Standalone correction (10 December 2026)
+
+The 160 pictures that paired a standalone class (P1_MPP, P1_PPM, P1_COC, P2_FOV) with another label were corrected: the standalone tag stays, every other tag, box and size gate is removed. This folder replaces the 24 November build in place; the old build is archived beside it as *_superseded_20261210.

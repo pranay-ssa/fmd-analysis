@@ -1,0 +1,73 @@
+{
+ "name": "frozen_70_15_15_20261124_lp10_trainaug2",
+ "date": "2026-12-04",
+ "head": "LP presentation tags",
+ "assignment": "baseline lp10 rows unchanged (assignment inherited from frozen_70_15_15_20261124); 3,906 LP-carrying copies of the December delivery appended, all train; val and test membership identical to the baseline folder",
+ "parent": {
+  "folder": "frozendata_split_lp10_70_15_15",
+  "labels_10.csv": "3a6b04eed104dc40ee16f6a8cfd20236"
+ },
+ "augmentation": {
+  "source": "/data/FMD_Data_26082026/augmented_bmp/8class_20261202",
+  "table": "/data/FMD_Data_26082026/augmented_bmp/8class_20261202/labels_lp10_aug.csv",
+  "table_md5": "72da30dbc6b22b554aaddccc112b5eb0",
+  "delivered_rows": 5642,
+  "rows_used": 3906,
+  "rows_without_lp_tag": 1736,
+  "lp_cotag_cells_dropped_delivery": 567,
+  "lp_cotag_cells_dropped_used": 0,
+  "rule": "a copy enters this head only if it carries at least one LP tag; its labels are the delivery's row, which is a subset of the source's labels",
+  "variants": "A, B, C, D and Dfull, as delivered; names carry a variant letter and a serial, not the transform list"
+ },
+ "images": {
+  "root": "/data/FMD_Data_26082026",
+  "note": "image_path is root-relative: baseline rows frozen_data_20261117/images/<name>.bmp, copies augmented_bmp/8class_20261202/<CLS>/<file>.bmp. One root resolves both trees.",
+  "identity": "the md5 column of copy rows carries the SOURCE image md5 (the 27 November decision); the per-file content md5 of every copy is in images_md5.csv"
+ },
+ "no_split_csv": "the trainer's md5-keyed split.csv cross-check cannot hold once rows share a source md5; the file is deliberately absent and the trainer skips it",
+ "columns": [
+  "P1_MPP",
+  "P1_ML",
+  "P2_LOC",
+  "P2_DC",
+  "P1_NL",
+  "P1_FL",
+  "P2_LD",
+  "P1_COC",
+  "P2_FOV",
+  "P1_PPM"
+ ],
+ "split_counts": {
+  "train": 10352,
+  "val": 1397,
+  "test": 1356
+ },
+ "class_totals": {
+  "P1_MPP": 1427,
+  "P1_ML": 2438,
+  "P2_LOC": 2757,
+  "P2_DC": 2530,
+  "P1_NL": 1439,
+  "P1_FL": 1501,
+  "P2_LD": 2260,
+  "P1_COC": 1444,
+  "P2_FOV": 1066,
+  "P1_PPM": 1055
+ },
+ "class_added": {
+  "P1_MPP": 0,
+  "P1_ML": 924,
+  "P2_LOC": 1187,
+  "P2_DC": 539,
+  "P1_NL": 718,
+  "P1_FL": 915,
+  "P2_LD": 136,
+  "P1_COC": 628,
+  "P2_FOV": 844,
+  "P1_PPM": 0
+ },
+ "files": {
+  "labels_10.csv": "e6bda931c711a511109e8ec3dda064d3",
+  "images_md5.csv": "03946c62704a26252290c4067c43079c"
+ }
+}

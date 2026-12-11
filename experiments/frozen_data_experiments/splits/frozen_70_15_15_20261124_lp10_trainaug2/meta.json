@@ -67,7 +67,16 @@
   "P1_PPM": 0
  },
  "files": {
-  "labels_10.csv": "e6bda931c711a511109e8ec3dda064d3",
-  "images_md5.csv": "03946c62704a26252290c4067c43079c"
+  "labels_10.csv": "cc333fe682d854199adb9e6584e90062"
+ },
+ "standalone_fix": {
+  "date": "2026-12-10",
+  "rule": "A picture carrying P1_MPP, P1_PPM, P1_COC or P2_FOV carries no other tag and no box.",
+  "violations_fixed": 160,
+  "source": "run/frozen_store_20261124/audit/standalone_recheck.json",
+  "boxes_removed": 212,
+  "gate_cells_zeroed": 1,
+  "ooi7_rows_dropped": 12,
+  "supersedes": "frozen_70_15_15_20261124_lp10_trainaug2_superseded_20261210"
  }
 }

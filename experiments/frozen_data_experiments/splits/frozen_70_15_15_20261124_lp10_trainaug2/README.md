@@ -53,3 +53,7 @@ copies at `augmented_bmp/8class_20261202/<CLS>/<file>.bmp`.
 
 `labels_10.csv` md5: `e6bda931c711a511109e8ec3dda064d3`
 `images_md5.csv` md5: `03946c62704a26252290c4067c43079c`
+
+## Standalone correction (10 December 2026)
+
+The 160 pictures that paired a standalone class (P1_MPP, P1_PPM, P1_COC, P2_FOV) with another label were corrected: the standalone tag stays, every other tag, box and size gate is removed. This folder replaces the 24 November build in place; the old build is archived beside it as *_superseded_20261210.

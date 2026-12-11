@@ -1,0 +1,143 @@
+{
+ "name": "frozen_70_15_15_20261124",
+ "date": "2026-11-24",
+ "source_view": "D:/fmd-analysis/run/frozen_store_20261124",
+ "builder": "build_frozen_split_v2.py",
+ "images": {
+  "root": "/data/FMD_Data_26082026/frozen_data_20261117/images",
+  "note": "image_full_path is root plus image_path, generated for the A100 box. The bare name is the key; if the full path stops opening, join image_path to this root."
+ },
+ "seed": 42,
+ "ratios": {
+  "train": 0.7,
+  "val": 0.15,
+  "test": 0.15
+ },
+ "strategy": "iterative multi-label stratification (iterstrat), 70/15/15",
+ "population": {
+  "records_in_view": 13829,
+  "kept_records": 13825,
+  "unmarked_excluded": 47,
+  "unmarked_clear_source": 42,
+  "rows_with_no_kept_positive": 0,
+  "rows": 13778,
+  "addbacks_included": 147
+ },
+ "columns": [
+  "P1_MPP",
+  "P1_ML",
+  "P2_LOC",
+  "P2_DC",
+  "P1_NL",
+  "P1_FL",
+  "P2_LD",
+  "P1_COC",
+  "P2_FOV",
+  "P1_PPM",
+  "P2_BB",
+  "P2_BC",
+  "P3_FM",
+  "P3_FIB",
+  "P2_WP",
+  "P3_HE",
+  "P3_EP"
+ ],
+ "column_sources": {
+  "P1_MPP": "P1_MPP",
+  "P1_ML": "P1_ML",
+  "P2_LOC": "P2_LOC",
+  "P2_DC": "P2_DC",
+  "P1_NL": "P1_NL",
+  "P1_FL": "P1_FL",
+  "P2_LD": "P2_LD",
+  "P1_COC": "P1_COC",
+  "P2_FOV": "F2_FOV",
+  "P1_PPM": "P1_PPM",
+  "P2_BB": "P2_BB",
+  "P2_BC": "P2_BC",
+  "P3_FM": "P3_FM",
+  "P3_FIB": "P3_FIB",
+  "P2_WP": "P2_WP",
+  "P3_HE": "P3_HE",
+  "P3_EP": "P3_EP"
+ },
+ "excluded_classes": {
+  "P1_EBC": {
+   "name": "Edge Bottle-Capped",
+   "kind": "LP",
+   "pictures": 24
+  },
+  "P1_LR": {
+   "name": "Lens Rupture",
+   "kind": "LP",
+   "pictures": 35
+  },
+  "P1_TL": {
+   "name": "Torn Lens",
+   "kind": "LP",
+   "pictures": 117
+  },
+  "P2_BSC": {
+   "name": "Bubble Scatter",
+   "kind": "LP",
+   "pictures": 12
+  },
+  "P2_DS": {
+   "name": "Dirty Strobe",
+   "kind": "LP",
+   "pictures": 33
+  },
+  "P1_SG": {
+   "name": "Surface Groove",
+   "kind": "OOI",
+   "pictures": 88
+  }
+ },
+ "split_counts": {
+  "train": 9636,
+  "val": 2071,
+  "test": 2071
+ },
+ "class_totals": {
+  "P1_MPP": 1427,
+  "P1_ML": 1514,
+  "P2_LOC": 1570,
+  "P2_DC": 1991,
+  "P1_NL": 721,
+  "P1_FL": 586,
+  "P2_LD": 2124,
+  "P1_COC": 816,
+  "P2_FOV": 222,
+  "P1_PPM": 1055,
+  "P2_BB": 9869,
+  "P2_BC": 5010,
+  "P3_FM": 2366,
+  "P3_FIB": 1395,
+  "P2_WP": 837,
+  "P3_HE": 337,
+  "P3_EP": 1017
+ },
+ "gate_totals": {
+  "gate_foreign_matter": 1400,
+  "gate_fiber": 1304,
+  "gate_extraneous_polymer": 1013,
+  "gate_hema": 337
+ },
+ "aux_columns": [
+  "gate_foreign_matter",
+  "gate_fiber",
+  "gate_extraneous_polymer",
+  "gate_hema"
+ ],
+ "gate_sources": {
+  "gate_foreign_matter": "P3_FM_MICRON_THRESHOLD",
+  "gate_fiber": "P3_FIB_MICRON_THRESHOLD",
+  "gate_extraneous_polymer": "P3_EP_MICRON_THRESHOLD",
+  "gate_hema": "P3_HE_MICRON_THRESHOLD"
+ },
+ "files": {
+  "split.csv": "922129e1c10b4062b828fc4ddb79b714",
+  "labels_17.csv": "13fdf02a7a23c5342c0274f54c4c6afa",
+  "gates_4.csv": "dc9e391fe293f24f5f4ba892e18f8a0d"
+ }
+}
