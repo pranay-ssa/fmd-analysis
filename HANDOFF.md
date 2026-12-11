@@ -1,6 +1,6 @@
 ---
 title: Handoff (state of the work)
-date: 2026-12-09
+date: 2026-12-10
 type: state
 status: active
 where: HANDOFF.md
@@ -9,162 +9,109 @@ where: HANDOFF.md
 # fmd-analysis - Handoff
 
 State only: where to pick up, what is in flight, what is next. History lives in
-`docs/sessions/` and the topic docs; the previous handoff is archived at
-`docs/archive/handoff_20261207.md` with `status: superseded`.
+`docs/sessions/` and the topic docs; the mid-session handoff of 10 December is archived
+at `docs/archive/session_handoff_20261210_fmd_study_superseded.md` with
+`status: superseded`.
 
 ## Next session starts here
 
-**Task 1 (deck sample images) is complete and delivered.** Six deck-ready images
-were built and shared with the lead on 9 December: two correctly predicted
-two-tagged LP test images (2 of 2 matched), two contradicting test images, and two
-clear pictures that the model fired on (Dirty Camera and Lens Off Center). Each
-image shows only Actual and Predicted with per-tag confidence, no FP/FN labels,
-per the lead's instruction. The samples sit in `decks/samples/deck_ready_final/`;
-the lead's modified zip with final file names is beside them for reference.
-Changes are only made if the lead asks.
+**Waiting on the lead, then one push.** The FM&Debris workbook and the two-page
+comparison went to the lead on 10 December. The three per-image CSVs are built and
+verified but stay local until she answers. On a yes: push the CSVs to the VM and record
+where they landed. On changes: rebuild through the generators, never hand-edit, and treat
+a sent file as never overwritten.
 
-**Task 2 (pass/fail CSV for the whole dataset) is next**, to start once the lead
-approves the Task 1 samples.
+**Read first:** `docs/wayfinder/fmnd_diagonal_study_map_20261210.md` (the study and its
+chain), `docs/sessions/2026-W50.md` (the 9 and 10 December records), and the deliverables
+README at `reports/fmnd_study_20261210/README.md`.
 
-**The clear-picture inference pass is recorded.** 238 pictures with no label (42
-Clear plus 196 new pristine) were scored by both the baseline and the augmented
-LP10 arm. Three tags fire on clear pictures at their own thresholds: Lens Off
-Center, Dirty Camera and Multiple Lens. Results, summaries, the draft workbook and
-its builder are in `experiments/frozen_data_experiments/multilabel_lp10/clear_inference/`;
-the inference script is `vm/ops/infer_clear_pristine.py`.
+## What is built and where
 
-**The working tree carries the 9 December work uncommitted until the housekeeping
-pass.** The 7 December docs pass and the work before it were sorted into seven
-commits by concern and pushed on 8 December, in the sequence recorded in
-`docs/sessions/2026-W50.md`.
+- **FM&Debris workbook:** `reports/fmnd_study_20261210/FMD_Above_Below_Workbook_20261210.xlsx`.
+  Diagonal measure, three summary tables (frozen, augmented, total), per-split tables,
+  boxes sheet, extra tag-comparison sheet. Gate 1,430 checks and a blind cross-check,
+  36 groups, both zero failures.
+- **FM&Debris CSVs (local, not pushed):** `frozen_dataset_fmnd_above_below.csv` (13,778),
+  `augmented_images_fmnd_above_below.csv` (5,642), `frozen_test_fmnd_above_below.csv`
+  (2,071). Columns `image_path`, `fmnd_status` (Above, Below, None).
+- **Method comparison:** `reports/fmnd_study_20261210/FMND_Size_Comparison_20261210.docx`
+  and its PDF.
+- **Task 2 pass/fail lists (done for now):** `reports/passfail_lists_20261209/frozen_dataset_pass_fail.csv`
+  (13,778 rows, 5,270 Fail / 8,508 Pass) and `augmented_images_pass_fail.csv` (5,642 rows,
+  3,390 Fail / 2,252 Pass, each copy's own delivered labels; md5
+  `27a780afb7a236b1ea535fca1d442e1f`). Blind check of both: 16 checks, zero failures.
+  The C variant is a defect transplant onto a clear base, so 125 C copies pass where their
+  donor failed; inheritance (3,515 / 2,127) is the rejected alternative. Ticket 053 is
+  closed; reopen only if the lead revises.
+- **Task 2 write-up:** `reports/passfail_writeup_202612/`; the user holds an edited copy
+  and is sending it. Do not touch their copy.
 
-## The rules that now govern this work
+## The numbers to quote
 
-`docs/decisions/2026-12-07-exploration-vs-frozen.md`.
-
-- Everything run or ideated before the frozen dataset arrived on **2026-11-17 is
-  exploration**. Its methods, arenas and pitfalls carry over; its numbers do not. A
-  delta from an exploration row is never quoted against a frozen-data run.
-- Only work scored on `frozen_data_20261117` or a `frozen_70_15_15_*` split is
-  quotable as a project result.
-- **A new experiment runs only when the lead asks for it.** Nothing launches on our
-  own initiative, including registry rows still marked active.
-- Answers settled on 2026-12-07 stand until the user says otherwise.
+- FM&Debris pictures carrying at least one of the four tags: frozen 4,495 (3,948 above,
+  547 below), augmented 2,491 (2,222, 269), total 6,986 (6,170, 816).
+- Test split: 680 FM&Debris pictures, 599 above, 81 below; 1,391 test pictures carry none.
+- Method shift (longest side to diagonal): above 5,918 to 6,170 (+252, +4.3 percent),
+  below 1,068 to 816. Foreign Matter +257 (+14.2 percent); HEMA unchanged.
+- Pass/fail (frozen, tag-based): 5,270 Fail / 8,508 Pass of 13,778. Full population with
+  inherited copy verdicts: 8,785 Fail / 10,635 Pass of 19,420.
 
 ## In flight
 
-Nothing running. The A100 is idle; the clear inference pass ran on CPU and
-finished.
+Nothing running. The A100 is idle.
 
 ## Next, in order
 
-1. **Task 2: pass/fail CSV for the whole dataset.** Starts when the lead approves
-   the Task 1 samples. The lens-only pass/fail rule stands: among the ten LP tags
-   only No Lens and Multiple Lens fail a picture.
-2. **Verify the teammate's new splits against the 158 standalone-conflict pictures**
-   (P1_PPM 95, P1_MPP 51, P1_COC 11, P2_FOV 1; 101 train, 31 validation, 26 test). He
-   reports his splits already handled it; that is unverified here.
-3. **Registry rows for the frozen runs.** The three LP10 arms, the aug2 arm and the
-   OOI7 detector baseline have no rows in `experiments/registry.json`. Deferred by
-   the user on 2026-12-07; the LP10 README currently carries the record.
-4. **Raise the two streamlit apps with the teammate.** About 7 GB of GPU memory, idle
-   and orphaned, confirmed not docker. His to close.
-
-The microns-per-pixel scale and the URS update are **closed on our side** and are not
-on this list; see State worth carrying.
+1. **Lead input on the FM&Debris workbook and comparison.** Then deliver the four CSVs
+   (two pass/fail, two FM&Debris) to the location she decides, and record the destination
+   and md5s. Tickets 055 to 059 stay open until that green light; 053 (pass/fail) is closed
+   as done for now.
+2. **Task 2 list 2 basis is settled.** Built from each copy's own delivered labels
+   (3,390 / 2,252); C is a defect transplant onto a clear base, which explains the 125
+   copies that pass where their donor failed. No open question remains here.
+3. **Task 2 write-up: send and record (ticket 054).** The user's edited copy goes out; the
+   decision file and the map closure follow once it is sent.
+4. **Registry: frozen LP10 rows added 10 December** (five runs, `phase: frozen`). The OOI7
+   detector baseline row waits until its run record is pulled from the VM.
+5. **Carry-forward checks:** the teammate's new splits against the 158
+   standalone-conflict pictures (to discuss with the user first).
 
 ## Parked on other people
 
-- **An FMD training set in ADC, blocked at acceptance.** Seven FMD tasks, 41,749
-  images, none accepted: `PRODUCTION_20260925` (10,438 images) and
-  `PRODUCTION_20261031` (3,247) wait at acceptance, the other five are mid-pipeline,
-  and a draft cannot freeze an unaccepted task. Our `ml_engineer` account cannot open
-  the acceptance review, so this needs the acceptance role. Those two batches are the
-  population our frozen set came from (10,435 + 3,247 kept, plus 147 add-backs); the
-  add-backs are in no task and the console builds its own split from fractions and a
-  seed, which may not match our 70/15/15 at seed 42.
-- **Part 2's augmented arm.** No owner, no staging, not launched. It runs when the
-  lead asks for part 2. The baseline it mirrors is measured.
-- **The 200-picture unlabelled batch.** Staged and parked on the client at
-  `/data/FMD_Data_26082026/frozen_data_20261117/PRISTINE_CONFIRMED/` (200 files,
-  1.0 GB, MD5-verified, 4 content repeats of pictures we already hold). Three
-  questions wait on the client; the name's Pass/Fail stays a triage signal only and
-  the folder is never promoted into `images/`. Record:
-  `docs/pristine_batch_20261201.md`.
-- **Excel timesheets.** Parked behind the new ESS portal. No sheet is due unless the
-  requester asks for the Excel flow.
+- **An FMD training set in ADC - on hold until a KT with the other team.** Seven tasks,
+  41,749 images, none accepted; `PRODUCTION_20260925` and `PRODUCTION_20261031` wait at
+  acceptance and our `ml_engineer` account cannot review them. The 147 add-backs sit in no
+  task, and the console's split may not match our 70/15/15 at seed 42.
+- **The 200-picture pristine batch.** Staged, parked on the client, three questions open.
+- **Excel timesheets.** Parked behind the ESS portal.
+
+## Dropped or closed (10 December)
+
+- **Part 2's augmented arm is dropped.** Srikanth owns the YOLO work; nothing runs here.
+- **The streamlit GPU-memory issue is closed.** It was shared with the teammate and is fine
+  to close.
+- **ADC waits on a knowledge transfer** with the other team; no action from us until then.
 
 ## State worth carrying
 
-- **The ADC MLflow push works, and the lineage shape is now correct (8 December).**
-  Experiment `FMD_Model_Development` (id 80) holds two smoke runs. `e931b31d...` is the
-  corrected one: FINISHED, `model/` artifact with `MLmodel`, `model_name` parameter, no
-  client-side registration, loadable through `runs:/e931b31d.../model`. `6d728589...`
-  was logged before their steps were known and registered a version client side. The
-  console matches a program by an **experiment-level** `program` tag, so nothing showed
-  until `program=FMD` was set on experiment 80; both runs now appear under Experiments
-  with Decide actions. The console is release-centric: a training set is a frozen
-  release of accepted CVAT tasks with a split and a 64-character digest, runs are
-  linked to one, and the Lineage view compares the run's `adc.release.*` tags against
-  it. Walkthrough for their side and the question list:
-  `docs/reference/adc_lineage_walkthrough_20261208.md`; technical record:
-  `tools/adc_mlflow/README.md`.
-
-- **Experiment 2 part 2 baseline is measured.** Stock `yolo26n` on the frozen OOI7
-  split, 100 epochs, test 1,526 pictures and 18,277 instances: mAP50-95 0.2529,
-  mAP50 0.4958, precision 0.5640, recall 0.5129. Per-image wall clock 27.14 ms at
-  batch 1 and 20.86 ms at batch 8, no warmup trimmed. The augmented arm is next and
-  uses the same split.
-- **Part 1's arms are delivered.** Baseline macro AUPRC 0.9618, unweighted 0.9418
-  (weighting stays, it is worth 0.0200). The augmented arm of record is the 4 December
-  run at 0.9660; the 27 November run's 0.9603 is discarded for comparison.
-- **The aug2 run is read for the first time.** Finished 4 December, status ok, macro
-  AUPRC 0.9660, a wash against 0.9603 by the pre-registered 0.01 rule. **Not
-  confirmed**, because Folded Lens reached 0.8015 against a sealed ceiling of 0.785;
-  **not refuted**, because none of the four triggers fired; no leakage signal at
-  0.9660 against the 0.972 flag. Exact match 87.61 beat its range. Full result and
-  the per-class table are in `docs/lp10_aug2_prereg_20261204.md`, now `status: done`.
-- **The microns-per-pixel scale and the URS update are closed on our side.** Both were
-  raised in the meeting. The answers will reach the clients, but from the director's
-  side rather than the lead's, so it is not ours to carry. We use the figures we are
-  given and answer what is asked of us, and the item is not raised again.
-- **The LP10 workbook now compares baseline against the newer augmented run only.** The
-  27 November augmented arm is discarded for comparison and kept as evidence. The book
-  was rebuilt from the 4 December run, both checkers pass (verifier 1,036, hygiene
-  1,862), and the prose that still quoted 9,238 rows and 2,792 copies was corrected to
-  10,352 and 3,906, with those counts threaded from the split so they cannot drift again.
-- **Lens-only pass/fail rule stands:** among the ten LP tags only No Lens and
-  Multiple Lens fail a picture. Baseline 990/31/335/0, newer augmented 1009/12/334/1
-  (TA/FR/TR/FA) over the 1,356 test pictures. The discarded 27 November arm read
-  999/22/329/6.
-- **Registry at `schema_version` 3.** All 58 rows and 4 pending reruns carry
-  `phase: exploration`. The backlog resolved to 7 active, 5 parked, 19 dropped with
-  a reason, 27 done untouched.
-- **Nine wayfinder tickets closed** (037 to 045, the exp3-1 chain, whose run artifacts
-  are on disk). Five left open because their work has not run: 004, 005 and 006 (the
-  bubble-merge 2x2 is still `ideated`), 013b blocked on the client, and 022 with
-  three named checks open.
-- **Presentation block approved** into `AGENTS.md` with the six open points folded
-  in: counts are primary, a share column appears only when the population is too
-  small for a count to stand alone, the population is named in every header, extra
-  findings are not sent until asked for, workbooks only, and the earlier
-  share-leading workbooks are superseded as a class.
-
-## Carried forward, unchanged
-
-- Crop stays on hold; oriented boxes everywhere; Clear stays out of the label space;
-  classes under 200 pictures stay out as columns only.
-- Counts first, not percentages. A published folder is never edited; a new state is a
-  new folder.
-- The size-tag split rule was declined by the lead on 3 December and stays dormant as
-  an idea, not a todo. Its measured impact is in
-  `docs/size_tag_split_impact_20261202.md`; the prepared builder
-  `vm/ops/build_gated_ooi7_split.py` has never been run and is unproven if it returns.
-- `docs/INDEX.md` is generated by `tools/index_docs.py`, never edited by hand.
+- **Requirement of record:** fail only on Missing Lens, Multiple Lenses, or a size-flagged
+  object of Foreign Matter, Fiber, Extraneous Polymer or HEMA; everything else passes.
+  Pass is not limited to any class list. The measured-size proposal stays dropped.
+- **Two measures, never mixed:** the client size flag was set on the longest side; the
+  study measures the diagonal. The size flag appears only as a comparison.
+- **Scale:** 15.337 microns per pixel; 300 microns = 19.5605 px. The diagonal is
+  corner-to-corner, rotation-invariant.
+- **Populations:** 13,778 labelled originals (9,636 / 2,071 / 2,071) and 5,642 augmented
+  copies, every copy train-side, every source train-side.
+- **Publication rules:** a sent artifact is never overwritten; a rebuild is a new file;
+  `docs/INDEX.md` is generated, never hand-edited.
+- **Environment:** `env -u PYTHONPATH .venv/Scripts/python.exe`; Windows files piped to the
+  VM need `tr -d '\r'`; MSYS ssh cannot authenticate, use
+  `/c/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes amd-a100-vm`.
 
 ## Where the history lives
 
-`docs/sessions/2026-W49.md` covers 1 to 4 December; `docs/sessions/2026-W50.md`
-covers 7 December, the open-item review, the exploration ruling and the docs pass.
-Decisions are one file each under `docs/decisions/`. Split and run records are under
-`experiments/frozen_data_experiments/`.
+`docs/sessions/2026-W50.md` covers 7 to 10 December. `docs/sessions/2026-W49.md` covers
+1 to 4 December. Decisions are one file each under `docs/decisions/`. The FM&Debris map
+is `docs/wayfinder/fmnd_diagonal_study_map_20261210.md`; the Task 2 map is
+`docs/wayfinder/task2_pass_fail_csv_map_20261209.md`.
