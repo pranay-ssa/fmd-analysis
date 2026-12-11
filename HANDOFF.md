@@ -73,13 +73,13 @@ Nothing running. The A100 is idle.
    decision file and the map closure follow once it is sent.
 4. **Registry: frozen LP10 rows added 10 December** (five runs, `phase: frozen`). The OOI7
    detector baseline row waits until its run record is pulled from the VM.
-5. **Standalone rule applied (lead, 10 December).** All six split folders carry the fix:
-   standalone pictures lose every other tag, box and size gate, with no re-stratification;
-   old builds archived as `*_superseded_20261210`. Pass/fail frozen is now 5,269 / 8,509
+5. **Standalone rule applied (lead, 10 December).** All six local split folders and the
+   three frozen folders on the VM carry the fix (same names; old builds archived as
+   `*_superseded_20261210`; VM md5s match local). Pass/fail frozen is now 5,269 / 8,509
    (md5 `1b7416fff41a9f09b1bfd4b21b7582a1`), augmented 3,390 / 2,252. The FM&D study loses
-   the one Fiber picture (4,494 / 3,947 / 547 frozen); the workbook and comparison with the
-   lead show the pre-ruling numbers and need a v2. Decision file:
-   `docs/decisions/2026-12-10-standalone-rule.md`.
+   the one Fiber picture (4,494 / 3,947 / 547 frozen); the workbook and CSVs stay as
+   delivered, and the comparison docx was rebuilt with the post-ruling numbers. Decision
+   file: `docs/decisions/2026-12-10-standalone-rule.md`.
 
 ## Parked on other people
 
