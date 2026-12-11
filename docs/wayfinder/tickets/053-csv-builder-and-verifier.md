@@ -16,20 +16,19 @@ Build TWO two-column CSVs and prove every row, under the requirement of record (
 email, 9 December): fail only on Missing Lens, Multiple Lenses, or a size-flagged object of
 Foreign Matter, Fiber, Extraneous Polymer or HEMA.
 
-- **List 1 - labelled originals (13,778 rows, built and verified 9 December):** verdict from
-  the LP columns and the `gates_4` size columns; no measured-size branch. Built split:
-  5,270 fail / 8,508 pass; independent verifier passed all 17 checks (every row recomputed,
-  per-cause totals, unions, header, order, paths); 16 of 16 sampled paths resolve on the
-  image store. Delivered artifact (named per the user, 9 December):
-  `reports/passfail_lists_20261209/frozen_dataset_pass_fail.csv`
-  (md5 `49362f59449053a73eaed2c45279c522`). List 2 will be
+- **List 1 - labelled originals (13,778 rows, rebuilt 10 December under the standalone
+  ruling):** verdict from the LP columns and the `gates_4` size columns; no measured-size
+  branch. Built split: 5,269 fail / 8,509 pass; independent verifier passed all 17 checks
+  (every row recomputed, per-cause totals, unions, header, order, paths). Delivered
+  artifact: `reports/passfail_lists_20261209/frozen_dataset_pass_fail.csv`
+  (md5 `1b7416fff41a9f09b1bfd4b21b7582a1`). List 2 will be
   `augmented_images_pass_fail.csv`.
 - **List 2 - augmented images (5,642 rows, built 10 December from each copy's own delivered
   labels):** 3,390 Fail / 2,252 Pass (`augmented_images_pass_fail.csv`, md5
   `27a780afb7a236b1ea535fca1d442e1f`). Blind check covers both pass/fail files: 16 checks,
   zero failures. The C variant is a defect transplant onto a clear base, so its row carries
-  only the transplanted class; 125 C copies pass where the donor failed. Source-verdict
-  inheritance (3,515 / 2,127) is recorded as the rejected alternative because it would
+  only the transplanted class; 124 C copies pass where the donor failed. Source-verdict
+  inheritance (3,514 / 2,128) is recorded as the rejected alternative because it would
   carry donor tags onto the composite.
 - Output: exactly two columns, `image_path` full path (24 November convention) and
   `pass/fail`, each list in its own new published folder.

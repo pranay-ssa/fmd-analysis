@@ -93,11 +93,16 @@ proposal, the diagonal proxy question, and the scale as a gating question).
 
 ## Status 10 December
 
-Both pass/fail lists are built: frozen 13,778 rows (5,270 Fail / 8,508 Pass) and augmented
-5,642 rows (3,390 Fail / 2,252 Pass, each copy's own delivered labels). A blind check of
-both files passes (16 checks). The delivery's label differences are explained by the
-augmentation design: C is a defect transplant onto a clear base, so 125 C copies pass where
-their donor failed; B and D drop Bubble tags only, with no verdict effect.
+Both pass/fail lists are built: frozen 13,778 rows (5,269 Fail / 8,509 Pass, md5
+`1b7416fff41a9f09b1bfd4b21b7582a1`) and augmented 5,642 rows (3,390 Fail / 2,252 Pass,
+each copy's own delivered labels). A blind check of both files passes (16 checks).
+
+The lead's standalone ruling (10 December) is applied to all six split folders: a picture
+carrying P1_MPP, P1_PPM, P1_COC or P2_FOV loses every other tag, box and size gate, with
+no re-stratification. One frozen verdict changed (the Fiber picture, 876.8 microns, now a
+Pass); the augmented list is unchanged. The FM&D study loses that picture (4,494 / 3,947 /
+547 frozen; 6,985 / 6,169 / 816 total), so the workbook and comparison with the lead need
+a v2.
 
 **Pass/fail is done for now** (user, 10 December): ticket 053 is closed, the files stand
 as delivered, and they are reopened only if the lead revises. The FM&Debris chain
