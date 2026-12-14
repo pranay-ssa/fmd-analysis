@@ -66,3 +66,9 @@ own `verify_fmnd.py`); the consolidated core and the deliverable builders live i
 
 **Kept open** until the lead's green light (user instruction, 10 December): the frozen
 measurement and its verification stand, but the ticket closes only with her confirmation.
+
+## Status (14 December)
+
+Work state unchanged: the measurement core is frozen, verified and carries the standalone
+ruling. The delivery is now gated on the client meeting of 14 December rather than a lead green
+light; the above/below files have not been shared.

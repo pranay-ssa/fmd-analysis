@@ -171,3 +171,8 @@ The draft is built and verified; the user's review is the remaining step before 
 The user has a draft they are willing to send unchanged; every number in it recomputed from the
 impact preview artifacts; both audit tiers pass; the three questions are unambiguous. Sending
 it is the user's move; the answers come back through ticket 052.
+
+## Status (14 December)
+
+The write-up is built and the user holds an edited copy. Whether it went out with the pass/fail
+CSVs is not recorded, so the ticket stays open on that one line.

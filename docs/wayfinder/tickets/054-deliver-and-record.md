@@ -28,3 +28,11 @@ state and not archaeology?
 The lead has the CSV in hand, the decision file exists with the supersession stated, the
 handoff names the delivered folder, and the map's Decisions-so-far carries one line per closed
 ticket.
+
+## Status (14 December)
+
+The pass/fail CSVs were shared with the team, and both files were re-derived from disk that day
+(frozen 13,778 rows, 5,269 Fail / 8,509 Pass; augmented 5,642 rows, 3,390 Fail / 2,252 Pass).
+Still missing before this ticket closes: a decision file carrying the supersession rows for the
+dropped three-class proposal and the scale and proxy as confirmed, the board staging rows, and
+the map's Decisions-so-far line. The write-up's own send is not recorded.

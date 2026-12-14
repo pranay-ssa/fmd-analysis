@@ -25,3 +25,11 @@ and the three-class proposal is dropped. Nothing blocks list 1.
 ## Done when
 
 The write-up is with the lead and list 2's analysis is scoped into a ticket of its own.
+
+## Status (14 December)
+
+The three former lead questions stay closed: the client's written email confirmed the
+requirement of record and the ticket was reshaped on 9 December. The pass/fail CSVs were shared
+with the team on 14 December; whether the write-up travelled with them is not recorded. List 2's
+verdict method is settled - each augmented copy takes its own delivered labels - so that half
+needs no further scoping. This ticket closes when the write-up's send is recorded.

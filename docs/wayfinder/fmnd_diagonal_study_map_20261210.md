@@ -81,15 +81,28 @@ box left after editing.
 4. Augmented measurement: settled - the delivery ships per-copy box geometry (`boxes.csv`),
    so copies are measured on their own boxes; the earlier three options are moot.
 
-## The chain (state, 10 December)
+## Status 14 December
+
+**The above/below files have not been shared.** They go to the client in the meeting of
+14 December, together with the workbook and the comparison; the input from that meeting decides
+whether the work is delivered as built. The pass/fail lists are a separate delivery and went to
+the team on 14 December.
+
+Two questions are with the client and both touch this study: whether the diagonal reading is
+accepted as the measure of record, and whether pictures that carry no label enter training under
+a Clear tag. The second is what the no-label inference reading speaks to: of 238 pictures with
+no label, 196 clear the baseline's tags and 199 the augmented arm's, almost all on Dirty Camera,
+Lens Off Center or Multiple Lens, and the frozen label space has no Clear class to answer with.
+
+## The chain (state, 14 December)
 
 | # | Ticket | Type | State |
 |---|---|---|---|
-| 055 | Diagonal measurement core, frozen | task | work done and verified; kept open pending the lead's green light |
-| 056 | Augmented population and measurement method | task | work done and verified; kept open pending the green light |
-| 057 | Per-image CSVs (frozen, augmented, test extract) | task | built and verified; kept open pending the green light |
-| 058 | Lead workbook | task | built and verified; kept open pending the green light |
-| 059 | Verify, deliver and record | task | verification done; CSVs await the green light, then the VM push |
+| 055 | Diagonal measurement core, frozen | task | work done and verified; open pending the client meeting of 14 December |
+| 056 | Augmented population and measurement method | task | work done and verified; open pending the meeting |
+| 057 | Per-image CSVs (frozen, augmented, test extract) | task | built and verified; not shared; open pending the meeting |
+| 058 | Lead workbook | task | built and verified; not shared; open pending the meeting |
+| 059 | Verify, deliver and record | task | verification done; delivery and the VM push follow the meeting |
 
 **Closure rule (user, 10 December): nothing in this chain closes until the lead confirms
 the CSV, the workbook and the above/below analysis.** The work and its verification are

@@ -133,10 +133,23 @@ as delivered, and they are reopened only if the lead revises. The FM&Debris chai
 | 048 | Defect size data on the frozen set | research | - | done 2026-12-09 |
 | 049 | Clarified-rule execution status | research | - | done 2026-12-09 |
 | 050 | Verdict impact preview, both proxies | task | 047, 048 | done 2026-12-09 |
-| 051 | The lead write-up (DOCX) | task | 050 | draft built - user review pending |
-| 052 | Lead input gate: scale, proxy, three classes | grilling | 051 | blocked |
-| 053 | CSV builder and row-by-row verifier | task | 052 | blocked |
-| 054 | Deliver and record | task | 053 | blocked |
+| 051 | The lead write-up (DOCX) | task | 050 | built; user holds the edited copy |
+| 052 | Write-up visibility and list 2 method | grilling | 051 | open: the write-up's own send is not recorded |
+| 053 | CSV builder and row-by-row verifier | task | 052 | done 2026-12-11, done for now |
+| 054 | Deliver and record | task | 053 | open: the CSVs are shared, the record is partial |
+
+## Status 14 December
+
+**The pass/fail lists went to the team on 14 December.** The frozen file is 13,778 rows
+(5,269 Fail / 8,509 Pass, md5 `1b7416fff41a9f09b1bfd4b21b7582a1`) and the augmented file is
+5,642 rows (3,390 Fail / 2,252 Pass, md5 `27a780afb7a236b1ea535fca1d442e1f`); both were
+re-derived from the files that day.
+
+Two things are unrecorded and keep 051, 052 and 054 open: whether the write-up travelled with
+the CSVs, and the board rows for the delivery. The verdict method for list 2 is settled (each
+augmented copy takes its own delivered labels) and needs no further scoping, so that half of
+052 is closed.
+
 
 Research tickets 046 to 049 were fired to subagents and resolved on 9 December, the day the map
 was charted; their findings live in the ticket files and the index above.

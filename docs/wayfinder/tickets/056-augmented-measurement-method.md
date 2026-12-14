@@ -55,3 +55,8 @@ boxes over 3,858 copies** (Foreign Matter 1,354, Fiber 1,334, Extraneous Polymer
 
 **Kept open** until the lead's green light (user instruction, 10 December): the augmented
 measurement stands, but the ticket closes only with her confirmation.
+
+## Status (14 December)
+
+Work state unchanged: copies are measured on their own delivered box geometry. The delivery is
+now gated on the client meeting of 14 December; the above/below files have not been shared.

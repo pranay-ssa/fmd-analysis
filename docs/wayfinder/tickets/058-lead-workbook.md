@@ -55,3 +55,9 @@ augmented).
 
 **Kept open** until the lead's green light (user instruction, 10 December): the workbook is
 built and passes both checks, but the ticket closes only when she confirms it.
+
+## Status (14 December)
+
+The workbook and the comparison are built and verified (1,430 gate checks, 36 blind-check
+groups, 165 docx checks, all zero failures) and have not been shared. They go to the client
+meeting of 14 December with the findings.

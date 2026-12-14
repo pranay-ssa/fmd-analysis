@@ -1,6 +1,6 @@
 ---
 title: Handoff (state of the work)
-date: 2026-12-10
+date: 2026-12-14
 type: state
 status: active
 where: HANDOFF.md
@@ -9,114 +9,113 @@ where: HANDOFF.md
 # fmd-analysis - Handoff
 
 State only: where to pick up, what is in flight, what is next. History lives in
-`docs/sessions/` and the topic docs; the mid-session handoff of 10 December is archived
-at `docs/archive/session_handoff_20261210_fmd_study_superseded.md` with
-`status: superseded`.
+`docs/sessions/`. The 10 December handoff is archived at `docs/archive/handoff_20261210.md`
+with `status: superseded`.
 
 ## Next session starts here
 
-**Waiting on the lead, then one push.** The FM&Debris workbook and the two-page
-comparison went to the lead on 10 December. The three per-image CSVs are built and
-verified but stay local until she answers. On a yes: push the CSVs to the VM and record
-where they landed. On changes: rebuild through the generators, never hand-edit, and treat
-a sent file as never overwritten.
+**One file waits to be sent, and one set of answers waits to be written down.** The Clear-tag
+report is built and checked; it goes to the lead when the user says so. The client's answers from
+the 14 December meeting are not yet in the repo: once they are known, they go into the session doc
+and, where they set a rule, into `docs/decisions/`, before anything is rebuilt.
 
-**Read first:** `docs/wayfinder/fmnd_diagonal_study_map_20261210.md` (the study and its
-chain), `docs/sessions/2026-W50.md` (the 9 and 10 December records), and the deliverables
-README at `reports/fmnd_study_20261210/README.md`.
+**Read first:** `reports/clear_tag_20261214/README.md` (the report and its numbers),
+`docs/sessions/2026-W51.md` (14 December), `docs/sessions/2026-W50.md` (7 to 10 December), and
+`docs/wayfinder/fmnd_diagonal_study_map_20261210.md`.
 
 ## What is built and where
 
-- **FM&Debris workbook:** `reports/fmnd_study_20261210/FMD_Above_Below_Workbook_20261210.xlsx`.
-  Diagonal measure, three summary tables (frozen, augmented, total), per-split tables,
-  boxes sheet, extra tag-comparison sheet. Gate 1,430 checks and a blind cross-check,
-  36 groups, both zero failures.
-- **FM&Debris CSVs (local, not pushed):** `frozen_dataset_fmnd_above_below.csv` (13,778),
-  `augmented_images_fmnd_above_below.csv` (5,642), `frozen_test_fmnd_above_below.csv`
-  (2,071). Columns `image_path`, `fmnd_status` (Above, Below, None).
-- **Method comparison:** `reports/fmnd_study_20261210/FMND_Size_Comparison_20261210.docx`
-  and its PDF.
-- **Task 2 pass/fail lists (done for now):** `reports/passfail_lists_20261209/frozen_dataset_pass_fail.csv`
-  (13,778 rows, 5,270 Fail / 8,508 Pass) and `augmented_images_pass_fail.csv` (5,642 rows,
-  3,390 Fail / 2,252 Pass, each copy's own delivered labels; md5
-  `27a780afb7a236b1ea535fca1d442e1f`). Blind check of both: 16 checks, zero failures.
-  The C variant is a defect transplant onto a clear base, so 125 C copies pass where their
-  donor failed; inheritance (3,515 / 2,127) is the rejected alternative. Ticket 053 is
-  closed; reopen only if the lead revises.
-- **Task 2 write-up:** `reports/passfail_writeup_202612/`; the user holds an edited copy
-  and is sending it. Do not touch their copy.
+- **Clear-tag report, not sent.** `reports/clear_tag_20261214/` holds the docx and PDF (three
+  pages, two figures), the build spec, the chart script, the styling script and a README. Every
+  page was rendered and inspected; no split table, no orphan heading, no path or role word.
+- **Pass/fail lists, shared with the team 14 December.**
+  `reports/passfail_lists_20261209/frozen_dataset_pass_fail.csv` (13,778 rows, 5,269 Fail /
+  8,509 Pass, md5 `1b7416fff41a9f09b1bfd4b21b7582a1`) and
+  `augmented_images_pass_fail.csv` (5,642 rows, 3,390 Fail / 2,252 Pass, md5
+  `27a780afb7a236b1ea535fca1d442e1f`). 124 C copies pass where their donor failed.
+- **Above/below CSVs, built and verified, not shared.**
+  `frozen_dataset_fmnd_above_below.csv` (13,778 rows; md5 `d6a21bb6cd694411cb7a382aefe9fe73`),
+  `augmented_images_fmnd_above_below.csv` (5,642; md5 `ee95755158d4b5d795c32baba9e4c473`),
+  `frozen_test_fmnd_above_below.csv` (2,071; md5 `df6b3372be9c11a526496b30cebfceac`).
+- **FM&Debris workbook:** `reports/fmnd_study_20261210/FMD_Above_Below_Workbook_20261210.xlsx`;
+  1,430 checks and a blind cross-check of 36 groups, both zero failures.
+- **Method comparison:** `reports/fmnd_study_20261210/FMND_Size_Comparison_20261210.docx` and its
+  PDF; 165 checks, zero failures.
+- **Task 2 write-up:** `reports/passfail_writeup_202612/`. The user holds an edited copy; whether
+  it went out with the CSVs is unrecorded, so that line stays open.
 
 ## The numbers to quote
 
-- FM&Debris pictures carrying at least one of the four tags: frozen 4,495 (3,948 above,
-  547 below), augmented 2,491 (2,222, 269), total 6,986 (6,170, 816).
+- FM&Debris pictures carrying at least one of the four tags: frozen 4,494 (3,947 above, 547
+  below), augmented 2,491 (2,222, 269), total 6,985 (6,169, 816).
 - Test split: 680 FM&Debris pictures, 599 above, 81 below; 1,391 test pictures carry none.
-- Method shift (longest side to diagonal): above 5,918 to 6,170 (+252, +4.3 percent),
-  below 1,068 to 816. Foreign Matter +257 (+14.2 percent); HEMA unchanged.
-- Pass/fail (frozen, tag-based): 5,270 Fail / 8,508 Pass of 13,778. Full population with
-  inherited copy verdicts: 8,785 Fail / 10,635 Pass of 19,420.
+- Method shift, longest side to diagonal: above 5,917 to 6,169 (+252, +4.3 percent), below
+  1,068 to 816. Foreign Matter 1,810 to 2,067 (+257, +14.2 percent); HEMA unchanged at 1,281.
+- Pass/fail, frozen, tag-based: 5,269 Fail / 8,509 Pass of 13,778. Augmented: 3,390 / 2,252.
+- **Clear as an eleventh output, original pictures only:** ten tags 0.952 on the 1,356 tagged
+  test pictures, against 0.961 for the same training set without the output. Clear 0.902 average
+  precision over 1,391 test pictures; 35 of 35 held-out clean pictures called Clear; 0 of 35
+  fired a defect tag; 2 of 1,356 defective pictures called Clear. One run.
+- The other two arms of 14 December: negatives 0.9654 against 0.9660, Clear on augmented 0.9625
+  against 0.9660 (both on the augmented table).
+- Inference: 5.96 ms per picture over 1,391 pictures, on the A100; training 37.8 s per epoch.
 
 ## In flight
 
-Nothing running. The A100 is idle.
+Nothing running. The A100 is Srikanth's for his YOLO run; our GPU jobs touched it only long enough
+to finish, under a 10 GiB cap.
 
 ## Next, in order
 
-1. **Lead input on the FM&Debris workbook and comparison.** Then deliver the four CSVs
-   (two pass/fail, two FM&Debris) to the location she decides, and record the destination
-   and md5s. Tickets 055 to 059 stay open until that green light; 053 (pass/fail) is closed
-   as done for now.
-2. **Task 2 list 2 basis is settled.** Built from each copy's own delivered labels
-   (3,390 / 2,252); C is a defect transplant onto a clear base, which explains the 125
-   copies that pass where their donor failed. No open question remains here.
-3. **Task 2 write-up: send and record (ticket 054).** The user's edited copy goes out; the
-   decision file and the map closure follow once it is sent.
-4. **Registry: frozen LP10 rows added 10 December** (five runs, `phase: frozen`). The OOI7
-   detector baseline row waits until its run record is pulled from the VM.
-5. **Standalone rule applied (lead, 10 December).** All six local split folders and the
-   three frozen folders on the VM carry the fix (same names; old builds archived as
-   `*_superseded_20261210`; VM md5s match local). Pass/fail frozen is now 5,269 / 8,509
-   (md5 `1b7416fff41a9f09b1bfd4b21b7582a1`), augmented 3,390 / 2,252. The FM&D study loses
-   the one Fiber picture (4,494 / 3,947 / 547 frozen); the workbook, the four CSVs and the
-   comparison docx all carry the post-ruling numbers, with pre-ruling copies archived as
-   `*_pre_standalone`. Decision file: `docs/decisions/2026-12-10-standalone-rule.md`.
+1. **Send the Clear-tag report** when the user says so, and record where it went. A sent artifact
+   is never overwritten; a revision is a new file.
+2. **Write down the client's answers** from the 14 December meeting. Two questions were put: the
+   diagonal reading as the measure of record, and Clear as a training tag. The Clear tag has since
+   been run on the original pictures; the diagonal answer still gates tickets 055 to 059.
+3. **Deliver the above/below files** once the destination is confirmed; record the md5s here.
+4. **Second seed on the two Clear arms** if the 0.008 is to be quoted. One run each is all we have.
+5. **The lead's feature-layer idea, not started:** P2, P3, P4 and P2, P3, P4, P5, "to give higher
+   dimension feature maps more weightage as the defects are tiny". It is an architecture change on
+   the CNN and needs its own arm and ticket, framed against the Folded Lens weakness.
+6. **ADC: no action until the lead decides.** The knowledge-transfer request was conveyed on
+   14 December; the admin team and the people working in Armor hold the access. Seven tasks,
+   41,749 images, none accepted.
+7. **OOI is on hold by instruction:** `docs/decisions/2026-12-14-ooi-on-hold.md`.
 
 ## Parked on other people
 
-- **An FMD training set in ADC - on hold until a KT with the other team.** Seven tasks,
-  41,749 images, none accepted; `PRODUCTION_20260925` and `PRODUCTION_20261031` wait at
-  acceptance and our `ml_engineer` account cannot review them. The 147 add-backs sit in no
-  task, and the console's split may not match our 70/15/15 at seed 42.
-- **The 200-picture pristine batch.** Staged, parked on the client, three questions open.
-- **Excel timesheets.** Parked behind the ESS portal.
-
-## Dropped or closed (10 December)
-
-- **Part 2's augmented arm is dropped.** Srikanth owns the YOLO work; nothing runs here.
-- **The streamlit GPU-memory issue is closed.** It was shared with the teammate and is fine
-  to close.
-- **ADC waits on a knowledge transfer** with the other team; no action from us until then.
+- **The client:** the diagonal reading; the three questions behind the 200-picture pristine batch.
+- **The lead:** whether the admin team can support the ADC training set, and whether the Clear
+  output becomes a permanent part of the label space.
+- **Nobody here:** the Excel timesheets, replaced by the ESS portal (parked 7 December).
 
 ## State worth carrying
 
-- **Requirement of record:** fail only on Missing Lens, Multiple Lenses, or a size-flagged
-  object of Foreign Matter, Fiber, Extraneous Polymer or HEMA; everything else passes.
-  Pass is not limited to any class list. The measured-size proposal stays dropped.
-- **Two measures, never mixed:** the client size flag was set on the longest side; the
-  study measures the diagonal. The size flag appears only as a comparison.
-- **Scale:** 15.337 microns per pixel; 300 microns = 19.5605 px. The diagonal is
-  corner-to-corner, rotation-invariant.
-- **Populations:** 13,778 labelled originals (9,636 / 2,071 / 2,071) and 5,642 augmented
-  copies, every copy train-side, every source train-side.
+- **Requirement of record:** fail only on Missing Lens, Multiple Lenses, or a size-flagged object
+  of Foreign Matter, Fiber, Extraneous Polymer or HEMA; everything else passes.
+- **Two measures, never mixed:** the client size flag was set on the longest side; the study
+  measures the diagonal.
+- **Scale:** 15.337 microns per pixel; 300 microns = 19.5605 px.
+- **Populations:** 13,778 labelled originals (9,636 / 2,071 / 2,071) and 5,642 augmented copies,
+  every copy train-side, every source train-side. 238 pictures carry no label: 42 in the store,
+  196 from the pristine delivery.
+- **Clear is not a class in the frozen label space**; a Clear column exists only in the two arms
+  built for it, and it is not yet a rule.
+- **The published frozen split has two defects.** Its `meta.json` keeps pre-ruling class totals
+  (P2_DC 1,991 against 1,841 on disk), and its `image_path` column holds bare filenames. Any new
+  table built on it must normalise the paths; the Clear-on-frozen table does, and says so in its
+  README. The folder itself is read-only.
+- **OOI is out of scope by instruction.**
+- **Published split folders are read-only** (`docs/decisions/2026-12-14-split-isolation.md`).
 - **Publication rules:** a sent artifact is never overwritten; a rebuild is a new file;
   `docs/INDEX.md` is generated, never hand-edited.
-- **Environment:** `env -u PYTHONPATH .venv/Scripts/python.exe`; Windows files piped to the
-  VM need `tr -d '\r'`; MSYS ssh cannot authenticate, use
-  `/c/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes amd-a100-vm`.
+- **Environment:** `env -u PYTHONPATH .venv/Scripts/python.exe`; MSYS ssh cannot authenticate, use
+  `/c/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes amd-a100-vm`; `nvidia-smi` is dead on this
+  box (NVML driver mismatch) while CUDA works, so read memory through `torch.cuda.mem_get_info()`.
 
 ## Where the history lives
 
-`docs/sessions/2026-W50.md` covers 7 to 10 December. `docs/sessions/2026-W49.md` covers
-1 to 4 December. Decisions are one file each under `docs/decisions/`. The FM&Debris map
-is `docs/wayfinder/fmnd_diagonal_study_map_20261210.md`; the Task 2 map is
+`docs/sessions/2026-W51.md` covers 14 December; `2026-W50.md` covers 7 to 10 December; `2026-W49.md`
+covers 1 to 4 December. Decisions are one file each under `docs/decisions/`. The FM&Debris map is
+`docs/wayfinder/fmnd_diagonal_study_map_20261210.md`; the Task 2 map is
 `docs/wayfinder/task2_pass_fail_csv_map_20261209.md`.

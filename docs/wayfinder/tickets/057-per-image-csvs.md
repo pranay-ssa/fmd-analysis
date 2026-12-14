@@ -56,3 +56,10 @@ the raw records, path order and status: zero failures.
 **Kept open** until the lead's green light (user instruction, 10 December): the files exist
 and pass their checks, but the ticket closes only when she confirms and the CSVs are pushed
 to the VM.
+
+## Status (14 December)
+
+The three CSVs are built and verified and stay local: frozen 13,778 rows (md5
+`d6a21bb6cd694411cb7a382aefe9fe73`), augmented 5,642 (`ee95755158d4b5d795c32baba9e4c473`),
+test extract 2,071 (`df6b3372be9c11a526496b30cebfceac`). They go out after the client meeting
+of 14 December, not before.

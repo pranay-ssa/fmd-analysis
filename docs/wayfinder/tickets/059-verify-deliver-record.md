@@ -40,3 +40,9 @@ map and handoff name the delivered folder and the open comparison items.
   updated, index regenerated.
 
 Remaining: her answer, then the VM push.
+
+## Status (14 December)
+
+The pass/fail lists went to the team; the above/below set goes to the client in the meeting of
+14 December. On delivery: push the three CSVs to the VM, record the destination and the md5s
+here and in the handoff, then close 055 to 059.
