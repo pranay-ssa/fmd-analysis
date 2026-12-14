@@ -262,6 +262,15 @@ LP10_EXPECTED_TOTAL = {
     "P2_FOV": 222, "P1_PPM": 1055,
 }
 
+# --------------------------- the Clear arm, --columns lp10clear
+# Eleven outputs: the ten lens columns plus Clear, so a picture with nothing on
+# it has an answer of its own instead of having to borrow a lens tag. The
+# column is appended last and named CLEAR, because the guide has no code for it
+# and Clear is not one of the ten presentation tags.
+CLEAR_COLUMN = "CLEAR"
+LP10C_COLUMNS = LP10_COLUMNS + [CLEAR_COLUMN]
+LP_MODES = ("lp10", "lp10clear")
+
 # AP floor for a constant score is prevalence, frozen in the OOI point 4 map.
 # Each value is asserted against the table total at read time.
 PREVALENCE_FLOORS = {
@@ -331,8 +340,9 @@ def read_table(columns_mode="ooi", table=None, expect_counts=True):
         return read_cond15_table(Path(table) if table else COND15_TABLE, expect_counts)
     if columns_mode == "frozen17":
         return read_frozen17_table(Path(table) if table else FROZEN17_TABLE, expect_counts)
-    if columns_mode == "lp10":
-        return read_lp10_table(Path(table) if table else LP10_TABLE, expect_counts)
+    if columns_mode in LP_MODES:
+        columns = LP10C_COLUMNS if columns_mode == "lp10clear" else LP10_COLUMNS
+        return read_lp10_table(Path(table) if table else LP10_TABLE, expect_counts, columns)
 
     table = Path(table) if table else TABLE
     table_md5 = md5_of(table)
@@ -622,7 +632,7 @@ def lp10_expected(table):
             "source": "built-in 24 November counts"}
 
 
-def read_lp10_table(table, expect_counts=True):
+def read_lp10_table(table, expect_counts=True, columns=None):
     """Read the LP-head table: md5, image_path, split, then the ten columns.
 
     No gate table and no object column: this head has nothing to size and no
@@ -636,7 +646,8 @@ def read_lp10_table(table, expect_counts=True):
         raw = list(csv.DictReader(fh))
     if not raw:
         raise SystemExit(f"empty lp10 table: {table}")
-    required = ["md5", "image_path", "split"] + LP10_COLUMNS
+    columns = list(columns) if columns else list(LP10_COLUMNS)
+    required = ["md5", "image_path", "split"] + columns
     missing = [c for c in required if c not in raw[0]]
     if missing:
         raise SystemExit(f"lp10 table missing columns: {missing}")
@@ -645,7 +656,7 @@ def read_lp10_table(table, expect_counts=True):
     for record in raw:
         row = {"picture_md5": record["md5"], "split": record["split"],
                "image_path": record["image_path"], "gate": []}
-        for column in LP10_COLUMNS:
+        for column in columns:
             row[column] = int(record[column])
         rows.append(row)
 
@@ -670,7 +681,7 @@ def read_lp10_table(table, expect_counts=True):
             _expect("rows disagreeing with split.csv", len(disagreed), 0)
         print("lp10 train positives: "
               + ", ".join(f"{c}={sum(r[c] for r in rows if r['split'] == 'train')}"
-                          for c in LP10_COLUMNS))
+                          for c in columns))
     return rows
 
 
@@ -688,6 +699,8 @@ def output_columns(columns_mode):
         return list(FROZEN17_COLUMNS)
     if columns_mode == "lp10":
         return list(LP10_COLUMNS)
+    if columns_mode == "lp10clear":
+        return list(LP10C_COLUMNS)
     raise SystemExit(f"unknown columns mode {columns_mode}")
 
 
@@ -728,13 +741,15 @@ def build_rows(raw, columns_mode, gated_target, with_paths=True):
             if missing:
                 raise SystemExit(f"{len(missing)} rows have no image path, first {missing[0]}")
         return rows, columns
-    if columns_mode == "lp10":
+    if columns_mode in LP_MODES:
         # Ten lens columns, nothing to swap and no gate vector: truth and
         # target are the same row. The gate slot is empty on purpose so a reader
-        # cannot mistake this arm for a size arm.
+        # cannot mistake this arm for a size arm. lp10clear adds the Clear
+        # column last, which is a trained output and nothing else.
+        lp_cols = LP10C_COLUMNS if columns_mode == "lp10clear" else LP10_COLUMNS
         rows = []
         for record in raw:
-            values = [record[c] for c in LP10_COLUMNS]
+            values = [record[c] for c in lp_cols]
             row = {"md5": record["picture_md5"], "split": record["split"],
                    "truth": list(values), "target": list(values), "gate": []}
             if with_paths:
@@ -822,18 +837,19 @@ def labels_report(raw, args):
             print(f"  {gate:24s} {total:6d} {tr:6d} {va:5d} {te:5d}")
         print(f"model outputs ({len(FROZEN17_COLUMNS)}): {', '.join(FROZEN17_COLUMNS)}")
         return
-    if args.columns == "lp10":
+    if args.columns in LP_MODES:
+        lp_cols = LP10C_COLUMNS if args.columns == "lp10clear" else LP10_COLUMNS
         counts = Counter(r["split"] for r in raw)
         print(f"lp10 rows: {len(raw)}: {counts['train']} train / "
               f"{counts['val']} val / {counts['test']} test")
         print("  column                      total  train   val  test")
-        for column in LP10_COLUMNS:
+        for column in lp_cols:
             total = sum(int(r[column]) for r in raw)
             tr = sum(int(r[column]) for r in raw if r["split"] == "train")
             va = sum(int(r[column]) for r in raw if r["split"] == "val")
             te = sum(int(r[column]) for r in raw if r["split"] == "test")
             print(f"  {column:24s} {total:6d} {tr:6d} {va:5d} {te:5d}")
-        print(f"model outputs ({len(LP10_COLUMNS)}): {', '.join(LP10_COLUMNS)}")
+        print(f"model outputs ({len(lp_cols)}): {', '.join(lp_cols)}")
         print("no object column, no gate, no pass/fail verdict in this arm")
         return
     if args.columns == "gate4":
@@ -1559,11 +1575,16 @@ def run_training(rows, columns, args):
     random.seed(args.seed)
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if args.mem_fraction:
+        if device.type != "cuda":
+            raise SystemExit("--mem-fraction needs a CUDA device")
+        torch.cuda.set_per_process_memory_fraction(float(args.mem_fraction), 0)
+        print(f"gpu memory capped at fraction {args.mem_fraction} of the device")
     n_cols = len(columns)
     gate4 = args.columns == "gate4"
     cond15 = args.columns == "cond15"
     frozen17 = args.columns == "frozen17"
-    lp10 = args.columns == "lp10"
+    lp10 = args.columns in LP_MODES
     table_path = table_of(args)
     table_md5 = md5_of(table_path)
 
@@ -1852,7 +1873,7 @@ def dump_predictions(rows, columns, args):
         test_true=arrays["test"][0],
         test_score=arrays["test"][1], test_gate=arrays["test"][4],
         columns=np.array(columns),
-        gated_columns=np.array([] if args.columns == "lp10"
+        gated_columns=np.array([] if args.columns in LP_MODES
                                else (columns if args.columns == "gate4" else GATE_ORDER)),
     )
     print(f"predictions written: {out_dir / 'predictions.npz'}")
@@ -1888,7 +1909,7 @@ def run_smoke(rows, columns, args):
     # real train rows this run would have trained on. gate4 has no switch: its
     # four outputs are the gate columns themselves. lp10 has no gated class at
     # all, so the switch has nothing to move.
-    if args.columns != "lp10":
+    if args.columns not in LP_MODES:
         gated_columns = list(GATE4_COLUMNS) if args.columns == "gate4" else list(GATED_COLUMNS)
         gated_positives = {}
         for class_column in gated_columns:
@@ -1919,7 +1940,7 @@ def table_of(args):
         return COND15_TABLE
     if args.columns == "frozen17":
         return FROZEN17_TABLE
-    if args.columns == "lp10":
+    if args.columns in LP_MODES:
         return LP10_TABLE
     return TABLE
 
@@ -1927,7 +1948,7 @@ def table_of(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--columns", choices=["ooi", "combined", "gate4", "cond15",
-                                              "frozen17", "lp10"],
+                                              "frozen17", "lp10", "lp10clear"],
                         default="ooi",
                         help="ooi = 7 object columns, combined = 12 lens + 7 object, "
                              "gate4 = the four Experiment 3.1 gate columns, "
@@ -1961,13 +1982,16 @@ def main():
     parser.add_argument("--batch", type=int, default=8)
     parser.add_argument("--lr", type=float, default=1e-4)
     parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--mem-fraction", type=float, default=None,
+                        help="cap this process at a fraction of GPU memory, 0 to 1")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--min-val-positives", type=int, default=MIN_VAL_POSITIVES,
                         help="a class below this many val positives keeps 0.5")
     args = parser.parse_args()
 
     if args.pos_weight is None:
-        args.pos_weight = "on" if args.columns in ("gate4", "cond15", "frozen17", "lp10") else "off"
+        args.pos_weight = "on" if args.columns in ("gate4", "cond15", "frozen17", "lp10",
+                                                  "lp10clear") else "off"
 
     raw = read_table(args.columns, table_of(args), expect_counts=args.expect_counts == "on")
 
@@ -1998,7 +2022,7 @@ def main():
     if not args.out:
         if args.columns == "frozen17":
             raise SystemExit("pass --out for frozen17: the run folder in the experiment tree")
-        if args.columns == "lp10":
+        if args.columns in LP_MODES:
             raise SystemExit("pass --out for lp10: the run folder in the experiment tree")
         if args.columns == "gate4":
             arm = "gate4"
