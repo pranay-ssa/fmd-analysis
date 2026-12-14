@@ -60,11 +60,13 @@ augmented image contains. Every copy resolves to a source and every source is tr
 
 The delivery has five augmentation variants. A copies are transforms of the same image
 and their rows match the source exactly. C copies are defect transplants: a defect is
-pasted and blended onto a clear base picture, so the copy's row carries only the
-transplanted class, and the donor's other tags (including Multiple Lens) do not apply to
-the copy. Dfull rows behave the same way. B and D differ from the source only by dropping
-Bubble tags, which never changes a verdict. Using the copy's own row is therefore the
-correct reading of what the augmented image contains.
+pasted and blended onto a clear base picture, and the base is one of the pristine pictures
+held outside the corpus (four sampled C copies each matched a pristine picture at 0.9999 on
+a coarse correlation, against 0.9955 at best for a store sample). The copy's row carries
+only the transplanted class, and the donor's other tags (including Multiple Lens) do not
+apply to the copy. Dfull rows behave the same way. B and D differ from the source only by
+dropping Bubble tags, which never changes a verdict. Using the copy's own row is therefore
+the correct reading of what the augmented image contains.
 
 Measured effect: 1,280 copies carry label rows that differ from their source (A 0,
 B 14, C 811, D 81, Dfull 374). The verdict differs for 124 copies, all C: the donor's

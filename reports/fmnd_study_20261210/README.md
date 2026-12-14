@@ -59,6 +59,19 @@ The workbook carries every split and the object-level counts (13,349 objects mea
 - The draft workbook from the review round stays in place unchanged; the final generator
   applied all eight recorded review changes (see the change log in the working folder).
 
+## Delivery status
+
+| File | Where it stands |
+|---|---|
+| `frozen_dataset_pass_fail.csv`, `augmented_images_pass_fail.csv` | shared with the team, 14 December |
+| `frozen_dataset_fmnd_above_below.csv`, `augmented_images_fmnd_above_below.csv`, `frozen_test_fmnd_above_below.csv` | built and verified, not shared |
+| `FMD_Above_Below_Workbook_20261210.xlsx`, `FMND_Size_Comparison_20261210.docx` | built and verified, not shared |
+
+The above/below set goes to the client in the meeting of 14 December with the findings; the
+destination and the md5s are recorded here once it is sent. The three CSV md5s are
+`d6a21bb6cd694411cb7a382aefe9fe73` (frozen), `ee95755158d4b5d795c32baba9e4c473` (augmented)
+and `df6b3372be9c11a526496b30cebfceac` (test extract).
+
 ## Rebuild
 
 ```bash

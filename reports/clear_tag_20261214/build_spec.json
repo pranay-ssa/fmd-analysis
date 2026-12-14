@@ -1,0 +1,77 @@
+{
+  "page": {"width_mm": 210, "height_mm": 297,
+           "margins_mm": {"top": 20, "bottom": 18, "left": 20, "right": 20}},
+  "footer": "Clear as an eleventh output, original pictures only    |    ",
+  "footer_page_numbers": true,
+  "styles": [
+    {"name": "Verdict", "base": "Normal", "font": "Calibri", "size_pt": 12, "bold": true, "color": "1F3864"},
+    {"name": "Subline", "base": "Normal", "font": "Calibri", "size_pt": 9.5, "italic": true, "color": "595959"},
+    {"name": "Callout", "base": "Normal", "font": "Calibri", "size_pt": 10.5, "bold": true, "color": "1F3864"},
+    {"name": "FigureNote", "base": "Normal", "font": "Calibri", "size_pt": 8.5, "italic": true, "color": "595959"}
+  ],
+  "blocks": [
+    {"type": "heading", "text": "Clear as an eleventh output: original pictures only", "level": 1},
+    {"type": "paragraph", "style": "Subline", "text": "Measured 14 December 2026. Test set: 1,391 pictures."},
+    {"type": "paragraph", "style": "Verdict", "text": "The model now answers eleven questions per picture: the ten defect tags plus Clear. It called all 35 clean pictures Clear, and it raised no defect tag on any of them. The ten defect tags score 0.952 average precision, against 0.961 without the Clear output. The gap is 0.008 in one run."},
+    {"type": "paragraph", "style": "Callout", "text": "35 of 35 clean pictures called Clear. 0 raised a defect tag. 2 of 1,356 defective pictures called Clear."},
+
+    {"type": "heading", "text": "At a glance", "level": 2},
+    {"type": "table", "style": "Table Grid", "header_bold": true,
+     "header": ["Measure", "With Clear", "Without Clear"],
+     "rows": [
+       ["Ten defect tags, average precision (1,356 pictures)", "0.952", "0.961"],
+       ["Clean pictures called Clear (35 held out)", "35 of 35", "Not measured"],
+       ["Clean pictures with a defect tag (35 held out)", "0", "Not measured"],
+       ["Defective pictures called Clear (1,356)", "2", "Not applicable"],
+       ["Average precision for Clear (1,391 pictures)", "0.902", "Not applicable"]
+     ]},
+
+    {"type": "heading", "text": "Training", "level": 2},
+    {"type": "paragraph", "text": "The 238 pictures with no label joined the original training pictures: 167 in training, 36 in validation and 35 in test. Training used 6,613 pictures, all original. No augmented picture was used. Loss fell from 1.13 at the first epoch to 0.05 at the last. One epoch took 38 seconds. Scoring took 8.3 seconds for 1,391 pictures, 5.96 milliseconds per picture."},
+    {"type": "image", "path": "reports/clear_tag_20261214/fig_loss.png", "width_mm": 168},
+    {"type": "paragraph", "style": "FigureNote", "text": "Figure 1. Training loss by epoch. One run, one fixed seed."},
+
+    {"type": "page_break"},
+    {"type": "heading", "text": "The Clear output", "level": 2},
+    {"type": "paragraph", "text": "Clear scores 0.902 average precision across the 1,391 test pictures. Its cut-off, set on the validation pictures, is 0.95. All 35 held-out clean pictures score above it. None of the 35 raises a defect tag. Two defective pictures are called Clear: that is the cost of the new answer."},
+
+    {"type": "heading", "text": "The ten defect tags", "level": 2},
+    {"type": "paragraph", "text": "On the same 1,356 defective pictures, the ten tags score 0.952 against 0.961. Folded Lens and View Obstructed lose the most: 0.717 against 0.767, and 0.950 against 0.977. Dirty Camera gains: 0.985 against 0.970. These are single runs, so the gap points a direction rather than proving one."},
+    {"type": "image", "path": "reports/clear_tag_20261214/fig_auprc.png", "width_mm": 168},
+    {"type": "paragraph", "style": "FigureNote", "text": "Figure 2. Average precision by tag, with and without Clear. The axis starts at 0.65 so the differences are visible."},
+
+    {"type": "heading", "text": "What this does not claim", "level": 2},
+    {"type": "bullet_list", "items": [
+      "Each model ran once. The 0.008 gap has not been repeated with a second seed.",
+      "The clean test group is 35 pictures. A count of 0 out of 35 describes 35 pictures, not a rate for a larger set.",
+      "The augmented pictures were left out by instruction. Nothing here says how Clear behaves with them."
+    ]},
+
+    {"type": "page_break"},
+    {"type": "heading", "text": "Per-class detail", "level": 2},
+    {"type": "table", "style": "Table Grid", "header_bold": true,
+     "header": ["Tag", "Code", "With Clear", "Without Clear", "Difference"],
+     "rows": [
+       ["Folded Lens", "P1_FL", "0.717", "0.767", "-0.050"],
+       ["View Obstructed", "P2_FOV", "0.950", "0.977", "-0.027"],
+       ["Multiple Lens", "P1_ML", "0.972", "0.989", "-0.017"],
+       ["Lens Off Center", "P2_LOC", "0.914", "0.922", "-0.008"],
+       ["Cavity Off Center", "P1_COC", "0.999", "0.999", "0.000"],
+       ["Missing Primary Package", "P1_MPP", "1.000", "1.000", "0.000"],
+       ["No Lens", "P1_NL", "0.999", "0.999", "+0.001"],
+       ["Low Dose", "P2_LD", "0.991", "0.989", "+0.002"],
+       ["Package Misalignment", "P1_PPM", "0.998", "0.996", "+0.002"],
+       ["Dirty Camera", "P2_DC", "0.985", "0.970", "+0.015"],
+       ["Macro average", "ten tags", "0.952", "0.961", "-0.008"]
+     ]},
+    {"type": "paragraph", "style": "FigureNote", "text": "The codes come from the annotation guide. Both columns use the same pictures and the same labels."},
+
+    {"type": "heading", "text": "Method and definitions", "level": 2},
+    {"type": "bullet_list", "items": [
+      "Pictures: 6,446 original training pictures plus 167 clean; 1,397 validation plus 36; 1,356 defective test pictures plus 35 clean.",
+      "Model: ResNet50 at 224 pixels, batch 8, 50 epochs, one fixed seed, class-weighted loss. Each tag has its own cut-off, chosen on the validation pictures.",
+      "The comparison model is the same original pictures without the Clear output. Its scores were re-read against the same labels, because a later labelling rule changed 25 test labels in Dirty Camera, from 299 to 274.",
+      "AUPRC is the area under the precision-recall curve; the macro figure averages the ten tags. A cut-off is the score above which a tag is called. Held out means not used in training or in choosing cut-offs."
+    ]}
+  ]
+}
