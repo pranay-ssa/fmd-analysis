@@ -1,6 +1,6 @@
 {
  "schema_version": 3,
- "updated": "2026-12-11T04:23:55Z",
+ "updated": "2026-12-14T07:39:47Z",
  "data_phase": {
   "cutoff": "2026-11-17",
   "frozen_dataset": "frozen_data_20261117, consolidated 2026-11-17; frozen splits frozen_70_15_15_20261124_*",
@@ -11,8 +11,8 @@
   },
   "frozen": {
    "applies_to": "rows trained or scored on frozen_data_20261117 or on a frozen_70_15_15_* split",
-   "rows_here": 5,
-   "note": "Five frozen LP10 runs are rows here: baseline, the weighting control, the two 27 November augmented arms (discarded for comparison, kept as evidence) and the 4 December arm of record. The OOI7 detector baseline is recorded in its experiment folder; its row waits on the run record from the VM."
+   "rows_here": 8,
+   "note": "Eight frozen LP10 rows: baseline, the weighting control, the two 27 November augmented arms (discarded for comparison, kept as evidence), the 4 December arm of record, the two 14 December augmented arms (negatives and Clear class), and the 14 December Clear-on-frozen arm the lead asked for. The OOI7 detector baseline is recorded in its experiment folder; its row waits on the run record from the VM."
   },
   "run_gate": "A new experiment is run only when the lead asks for it."
  },
@@ -2122,6 +2122,139 @@
    "model_family": "ResNet50",
    "data_arena": "frozen_70_15_15_20261124",
    "note": "Trainer exit 0; every number above is from this arm's metrics.json."
+  },
+  {
+   "id": "frozen_lp10_negs_20261214",
+   "phase": "frozen",
+   "file": "experiments/frozen_data_experiments/multilabel_lp10/runs/20261214_resnet50_224_seed42_lp10aug2_negs/run.json",
+   "summary": "Negatives arm: 238 unlabelled pictures appended to train as all-negative rows",
+   "axis": "negatives",
+   "status": "ok",
+   "results": {
+    "primary": {
+     "name": "macro_auprc_lp10",
+     "value": 0.9653948815906116
+    },
+    "headline": {
+     "macro_auprc": 0.9653948815906116,
+     "macro_auroc": 0.9952350792656743,
+     "macro_f1_0.5": 0.9274453054943459,
+     "macro_f1_chosen": 0.9281362679693022,
+     "macro_precision_chosen": 0.9168482575735334,
+     "macro_recall_chosen": 0.9425181430635808,
+     "exact_match_0.5": 0.8591445427728613,
+     "exact_match_chosen": 0.8672566371681416,
+     "hamming_chosen": 0.016371681415929203
+    },
+    "timing": {
+     "seconds_total": 3070.2,
+     "seconds_training": 3054.4,
+     "seconds_per_epoch": 61.1,
+     "seconds_validation": 8.1,
+     "seconds_inference": 7.8,
+     "inference_images": 1356,
+     "inference_ms_per_image": 5.74
+    }
+   },
+   "results_source": "experiments/frozen_data_experiments/multilabel_lp10/runs/20261214_resnet50_224_seed42_lp10aug2_negs/run.json",
+   "model_family": "ResNet50",
+   "data_arena": "frozen_70_15_15_20261124 + 238 unlabelled pictures",
+   "note": "Trainer exit 0; every number above is from this arm's metrics.json. Test population is the published 1,356 pictures, so it is directly comparable to the 4 December arm. The 238 pictures were trained, not held out, so this arm cannot demonstrate a held-out effect on clean pictures. One seed."
+  },
+  {
+   "id": "frozen_lp10_clear11_20261214",
+   "phase": "frozen",
+   "file": "experiments/frozen_data_experiments/multilabel_lp10/runs/20261214_resnet50_224_seed42_lp10aug2_clear11/run.json",
+   "summary": "Clear arm: eleven outputs, Clear as a trained class, 35 clean pictures held out",
+   "axis": "clear-class",
+   "status": "ok",
+   "results": {
+    "primary": {
+     "name": "macro_auprc_lp10",
+     "value": 0.9578818128000596
+    },
+    "headline": {
+     "macro_auprc": 0.9578818128000596,
+     "macro_auroc": 0.995452771585851,
+     "macro_f1_0.5": 0.9254051836079238,
+     "macro_f1_chosen": 0.9351087121291414,
+     "macro_precision_chosen": 0.9340276064107218,
+     "macro_recall_chosen": 0.93715003412203,
+     "exact_match_0.5": 0.8562185478073329,
+     "exact_match_chosen": 0.8777857656362329,
+     "hamming_chosen": 0.013920658780471865
+    },
+    "timing": {
+     "seconds_total": 3054.9,
+     "seconds_training": 3038.0,
+     "seconds_per_epoch": 60.8,
+     "seconds_validation": 8.6,
+     "seconds_inference": 8.3,
+     "inference_images": 1391,
+     "inference_ms_per_image": 5.98
+    },
+    "comparable": {
+     "ten_tags_on_tagged_1356": 0.9625,
+     "clear_auprc_on_1391": 0.906,
+     "clear_threshold": 0.95,
+     "clean_test_pictures": 35,
+     "clean_test_fired_any_tag": 0,
+     "clear_caught_at_cut": "35 of 35",
+     "tagged_pictures_called_clear": 3
+    },
+    "warning": "eleven-class macro on 1,391 pictures; use results.comparable for the ten-tag comparison"
+   },
+   "results_source": "experiments/frozen_data_experiments/multilabel_lp10/runs/20261214_resnet50_224_seed42_lp10aug2_clear11/run.json",
+   "model_family": "ResNet50",
+   "data_arena": "frozen_70_15_15_20261124 + 238 unlabelled pictures (167/36/35)",
+   "note": "Trainer exit 0; every number above is from this arm's metrics.json. The primary is an eleven-class macro on a 1,391-picture test set, so it is NOT comparable to a ten-tag arm; results_comparable carries the ten tags restricted to the same 1,356 tagged pictures. CLEAR is a new output with no guide code. One seed."
+  },
+  {
+   "id": "frozen_lp10_clear_frozen_20261214",
+   "phase": "frozen",
+   "file": "experiments/frozen_data_experiments/multilabel_lp10/runs/20261214_resnet50_224_seed42_lp10clear_frozen_gpu/run.json",
+   "summary": "Clear on the frozen training set only, no augmentation, 35 clean pictures held out",
+   "axis": "clear-class, original train set",
+   "status": "ok",
+   "results": {
+    "primary": {
+     "name": "macro_auprc_lp10",
+     "value": 0.9465493502080901
+    },
+    "headline": {
+     "macro_auprc": 0.9465493502080901,
+     "macro_auroc": 0.995615887317478,
+     "macro_f1_0.5": 0.9201952403045041,
+     "macro_f1_chosen": 0.9320647862051218,
+     "macro_precision_chosen": 0.9128215633778008,
+     "macro_recall_chosen": 0.9568539316001754,
+     "exact_match_0.5": 0.8554996405463695,
+     "exact_match_chosen": 0.8698777857656362,
+     "hamming_chosen": 0.015358473302398536
+    },
+    "timing": {
+     "seconds_total": 1908.0,
+     "seconds_training": 1891.2,
+     "seconds_per_epoch": 37.8,
+     "seconds_validation": 8.6,
+     "seconds_inference": 8.3,
+     "inference_images": 1391,
+     "inference_ms_per_image": 5.96
+    },
+    "warning": "eleven-class macro on 1,391 pictures; use results.comparable for the ten-tag comparison",
+    "comparable": {
+     "ten_tags_on_tagged_1356": 0.9524,
+     "baseline_26nov_postruling": 0.9608,
+     "clean_test_pictures": 35,
+     "clean_test_fired_any_tag": 0,
+     "clear_caught_at_cut": "35 of 35",
+     "tagged_pictures_called_clear": 2
+    }
+   },
+   "results_source": "experiments/frozen_data_experiments/multilabel_lp10/runs/20261214_resnet50_224_seed42_lp10clear_frozen_gpu/run.json",
+   "model_family": "ResNet50",
+   "data_arena": "frozen_70_15_15_20261124 + 238 unlabelled pictures (no augmented copy)",
+   "note": "Trainer exit 0; numbers from metrics.json. Ten tags on the same 1,356 tagged pictures: 0.9524 against 0.9608 for the 26 November baseline re-scored on the post-ruling labels, so the Clear output cost 0.008 at one seed. CLEAR AP 0.9017, 35 of 35 held-out clean pictures above its 0.95 cut, none of them firing a tag, 2 tagged pictures called Clear. Lead instruction of 14 December: original train set only."
   }
  ],
  "dimensions": [

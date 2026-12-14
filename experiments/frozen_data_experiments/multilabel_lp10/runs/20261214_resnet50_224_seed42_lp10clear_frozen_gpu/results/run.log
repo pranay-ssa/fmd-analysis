@@ -1,0 +1,80 @@
+/home/pranayp/.local/lib/python3.12/site-packages/torch/cuda/__init__.py:734: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+/home/pranayp/fmd-analysis/experiments/multilabel_ooi/train_multilabel.py:1620: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=(device.type == "cuda"))
+lp10 table: /home/pranayp/frozen_data_experiments/splits/frozen_lp10_70_15_15_clear_frozen_20261214/labels_11.csv md5 a42ce682045b577e263da04a3a6eca0d
+rows: 9437: 6613 train / 1433 val / 1391 test
+lp10 expected counts from: /home/pranayp/frozen_data_experiments/splits/frozen_lp10_70_15_15_clear_frozen_20261214/meta.json
+lp10 train positives: P1_MPP=999, P1_ML=1060, P2_LOC=1098, P2_DC=1298, P1_NL=505, P1_FL=410, P2_LD=1486, P1_COC=572, P2_FOV=156, P1_PPM=739, CLEAR=167
+image root ok: 40 sampled pictures found under /data/FMD_Data_26082026
+gpu memory capped at fraction 0.1172 of the device
+/home/pranayp/fmd-analysis/experiments/multilabel_ooi/train_multilabel.py:1631: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=(device.type == "cuda")):
+epoch 01/50  train loss 1.1345
+epoch 02/50  train loss 0.8982
+epoch 03/50  train loss 0.6694
+epoch 04/50  train loss 0.5214
+epoch 05/50  train loss 0.4332
+epoch 06/50  train loss 0.3712
+epoch 07/50  train loss 0.3260
+epoch 08/50  train loss 0.2965
+epoch 09/50  train loss 0.2665
+epoch 10/50  train loss 0.2507
+epoch 11/50  train loss 0.2271
+epoch 12/50  train loss 0.2168
+epoch 13/50  train loss 0.2049
+epoch 14/50  train loss 0.1881
+epoch 15/50  train loss 0.1800
+epoch 16/50  train loss 0.1760
+epoch 17/50  train loss 0.1639
+epoch 18/50  train loss 0.1581
+epoch 19/50  train loss 0.1462
+epoch 20/50  train loss 0.1407
+epoch 21/50  train loss 0.1389
+epoch 22/50  train loss 0.1298
+epoch 23/50  train loss 0.1277
+epoch 24/50  train loss 0.1209
+epoch 25/50  train loss 0.1129
+epoch 26/50  train loss 0.1103
+epoch 27/50  train loss 0.1077
+epoch 28/50  train loss 0.1033
+epoch 29/50  train loss 0.1056
+epoch 30/50  train loss 0.1003
+epoch 31/50  train loss 0.0923
+epoch 32/50  train loss 0.0895
+epoch 33/50  train loss 0.0908
+epoch 34/50  train loss 0.0893
+epoch 35/50  train loss 0.0832
+epoch 36/50  train loss 0.0805
+epoch 37/50  train loss 0.0765
+epoch 38/50  train loss 0.0738
+epoch 39/50  train loss 0.0722
+epoch 40/50  train loss 0.0721
+epoch 41/50  train loss 0.0710
+epoch 42/50  train loss 0.0680
+epoch 43/50  train loss 0.0649
+epoch 44/50  train loss 0.0623
+epoch 45/50  train loss 0.0618
+epoch 46/50  train loss 0.0610
+epoch 47/50  train loss 0.0593
+epoch 48/50  train loss 0.0573
+epoch 49/50  train loss 0.0585
+epoch 50/50  train loss 0.0534
+/home/pranayp/fmd-analysis/experiments/multilabel_ooi/train_multilabel.py:1560: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=(device.type == "cuda")):
+thresholds chosen on 1433 val pictures: 11 tuned, 0 default
+  P1_MPP                   0.15  (val, val F1 0.998 vs 0.995 at 0.5)
+  P1_ML                    0.65  (val, val F1 0.948 vs 0.944 at 0.5)
+  P2_LOC                   0.60  (val, val F1 0.823 vs 0.822 at 0.5)
+  P2_DC                    0.85  (val, val F1 0.932 vs 0.904 at 0.5)
+  P1_NL                    0.20  (val, val F1 0.972 vs 0.967 at 0.5)
+  P1_FL                    0.50  (val, val F1 0.702 vs 0.702 at 0.5)
+  P2_LD                    0.70  (val, val F1 0.961 vs 0.954 at 0.5)
+  P1_COC                   0.60  (val, val F1 0.984 vs 0.976 at 0.5)
+  P2_FOV                   0.95  (val, val F1 0.930 vs 0.904 at 0.5)
+  P1_PPM                   0.85  (val, val F1 0.987 vs 0.978 at 0.5)
+  CLEAR                    0.95  (val, val F1 0.960 vs 0.935 at 0.5)
+metrics written: /home/pranayp/frozen_data_experiments/multilabel_lp10/runs/20261214_resnet50_224_seed42_lp10clear_frozen_gpu/metrics.json
+thresholds written: /home/pranayp/frozen_data_experiments/multilabel_lp10/runs/20261214_resnet50_224_seed42_lp10clear_frozen_gpu/thresholds.json
+timing: train 1891.2s (37.8s/epoch), val 8.6s, test 8.3s = 5.96 ms/image on 1391 test pictures
+primary: macro_auprc_lp10 = 0.9465

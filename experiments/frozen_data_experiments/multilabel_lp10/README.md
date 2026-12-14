@@ -252,8 +252,8 @@ Multiple Lens recall 97.8 against 100.0 with precision 91.7 against 88.7.
 
 **Lens-only fail rule (the lead's ruling of 27 November):** only No Lens and Multiple Lens fail a
 picture; the other eight tags read as other. At each run's own validation-chosen cuts: baseline TA
-990, FR 31, TR 335, FA 0 (TAR 97.0, FRR 3.0); augmented TA 999, FR 22, TR 329, FA 6 (TAR 98.2, FRR
-1.8). The augmented run wrongly fails fewer clean pictures and misses six carried failures the
+990, FR 31, TR 335, FA 0 (TAR 97.0, FRR 3.0); augmented TA 999, FR 22, TR 329, FA 6 (TAR 97.8, FRR
+2.2). The augmented run wrongly fails fewer clean pictures and misses six carried failures the
 baseline caught. The full production verdict still needs the object head.
 
 **Verdict, against the rule written before the run:** a wash at the metric of record. The Folded
