@@ -65,10 +65,17 @@ production model both said Multiple Lens, and only 6 of 1,423 such pictures were
 Lens only in November. It is a borderline annotation where the single-connected-lens exception of
 4.7 was applied.
 
-Ask the client which version stands. If September stands, the frozen set has one wrong label and
-the model was right. If November stands, the annotation is right and the overlap will keep
-producing this false positive. Either way, list the 15 Folded-Lens-only pictures (6 of them from
-the September Multiple Lenses folder) for the client to review as a group.
+**Ruling, 15 December:** the frozen annotation is the label of record. The sample was printed with
+the right tags; Multiple Lens is the model's false positive on this picture. The September vintage,
+the 6 flips and the 15 Folded-Lens-only pictures stay here as internal evidence. They are not put
+to the client and are not reported. See
+`docs/decisions/2026-12-15-frozen-labels-are-of-record.md`.
+
+## Why it stays here
+
+The exploration is useful for the next annotation question we get asked, so it is kept with the
+crops and the join. It is not a deliverable: the client accepted the deck, and the frozen set is
+what every model is trained and scored on.
 
 ## Files
 
