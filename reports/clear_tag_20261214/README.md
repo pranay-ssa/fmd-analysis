@@ -60,6 +60,26 @@ Then Word COM renders the PDF. No substitute renderer is used.
 - Text scan: no em dash, no local path, no script or run name, no role attribution.
 - Every number on both figures matches the per-class table and the run record.
 
+
+## The two pictures called Clear
+
+`false_clear/` holds the two defective test pictures the model called Clear, as PNG, with
+`false_clear_sheet.png` placing them side by side with their labels and scores.
+
+| File | True tag | Model |
+|---|---|---|
+| `false_clear_lens_off_center.png` | Lens Off Center | Clear 1.000, Lens Off Center 0.016 |
+| `false_clear_dirty_camera.png` | Dirty Camera | Clear 1.000, Dirty Camera 0.039 |
+
+Both labels were checked against the pixels before these were used as evidence. The lens in the
+first sits 102 px right and 121 px low of the frame centre (bottom margin 304 px against 599 px at
+the top), so the off-centre condition is real. The second carries visible dust on the lens and its
+top housing. Neither is a label error.
+
+The originals are the store BMPs: `frozen_data_20261117/images/20260907_023651_..._Fail7_Score(1).bmp`
+and `..._20260909_132457_..._Fail7_Score(0.9859522).bmp`. The PNGs here are lossless conversions;
+the BMPs are not kept in the repo.
+
 ## Status
 
 Not sent. A sent artifact is never overwritten; a revision is a new file.
