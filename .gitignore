@@ -96,6 +96,11 @@ docs/archive/
 run/**/*.pt
 run/**/*.pth
 
+# Client model package weights and the built zip: the folder holds the scripts and config,
+# build_zip.py and final.pt (kept on the VM) rebuild the distributable package.
+handover/FMD_Clear_Model_Package_*/final.pt
+handover/FMD_Clear_Model_Package_*.zip
+
 # === MLflow demo runtime store (regenerable: demo/start.py rebuilds it) ===
 tools/adc_mlflow/demo/mlflow.db
 tools/adc_mlflow/demo/mlartifacts/
