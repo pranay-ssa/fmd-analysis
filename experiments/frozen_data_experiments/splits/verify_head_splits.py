@@ -27,6 +27,7 @@ LP = ["P1_MPP", "P1_ML", "P2_LOC", "P2_DC", "P1_NL", "P1_FL", "P2_LD", "P1_COC",
       "P2_FOV", "P1_PPM"]
 OOI = ["P2_BB", "P2_BC", "P3_FM", "P3_FIB", "P2_WP", "P3_HE", "P3_EP"]
 CODE = {c: ("F2_FOV" if c == "P2_FOV" else c) for c in LP + OOI}
+STANDALONE = {"P1_MPP", "P1_PPM", "P1_COC", "P2_FOV", "F2_FOV"}
 SPLITS = [("frozen_70_15_15_20261124_lp10", LP, "lp", False),
           ("frozen_70_15_15_20261124_ooi7", OOI, "box", True)]
 
@@ -48,10 +49,17 @@ def main() -> None:
     boxes = read(VIEW / "labels/boxes_v2.csv")
 
     have = defaultdict(lambda: {"lp": set(), "box": set()})
+    standalone = {t["basename"] for t in tags
+                  if t["kind"] == "tag" and t["code"] in STANDALONE}
     for t in tags:
-        if t["kind"] == "tag":
-            have[t["basename"]]["lp"].add(t["code"])
+        if t["kind"] != "tag":
+            continue
+        if t["basename"] in standalone and t["code"] not in STANDALONE:
+            continue
+        have[t["basename"]]["lp"].add(t["code"])
     for b in boxes:
+        if b["basename"] in standalone:
+            continue
         have[b["basename"]]["box"].add(b["code"])
 
     failed_any = False

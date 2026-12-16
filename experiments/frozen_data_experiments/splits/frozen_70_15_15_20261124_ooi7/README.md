@@ -16,13 +16,13 @@ identical.
 
 | Split | Pictures |
 |---|---:|
-| Train | 7,117 |
-| Validation | 1,529 |
-| Test | 1,526 |
-| **Rows** | **10,172** |
+| Train | 7,108 |
+| Validation | 1,528 |
+| Test | 1,524 |
+| **Rows** | **10,160** |
 
-10,172 of the 13,778 pictures carry at least one object class. The other 3,606 carry only lens tags
-and belong to the LP split.
+10,160 of the 13,778 pictures carry at least one object class. The other 3,618 have no object-class
+label and sit outside this head.
 
 ## Columns
 
@@ -61,12 +61,15 @@ it carries its size flag; if you only train, ignore `gates_4.csv`.
 This table records presence only. The coordinates stay in the dataset store beside the split:
 
 ```
-/data/FMD_Data_26082026/frozen_data_20261117/labels/boxes.csv
+/data/FMD_Data_26082026/frozen_data_20261117/v2_20261124/labels/boxes.csv
 picture_key, basename, code, xtl, ytl, xbr, ybr, rotation
 ```
 
-Join on `md5` = `picture_key`, or on `image_path` = `basename`. That file holds 120,243 boxes over
-the 7 codes here; `P1_SG` is absent and `P2_BI` is already folded into `P2_BB`.
+Join on `md5` = `picture_key`, or on `image_path` = `basename`. That file holds 120,111 boxes over
+the 7 codes here; 132 further rows are `P1_SG`, which is outside the 7-class label space, and
+`P2_BI` is already folded into `P2_BB`. Use this 24 November table. The older
+`frozen_data_20261117/labels/boxes.csv` (17 November) is superseded: it is missing the boxes added
+in the v2 update, so using it reports false label/box mismatches on 144 pictures of this split.
 
 Every picture in the store is **2,448 x 2,048** (all 13,829 checked), so normalising is a constant
 division. `rotation` is degrees, clockwise in row space (y grows downward), about the centre of the
@@ -84,7 +87,7 @@ W, H = 2448, 2048
 COLS = ["P2_BB", "P2_BC", "P3_FM", "P3_FIB", "P2_WP", "P3_HE", "P3_EP"]
 keep = {r["md5"] for r in csv.DictReader(open("split.csv", newline=""))}
 boxes = {}
-for b in csv.DictReader(open("/data/FMD_Data_26082026/frozen_data_20261117/labels/boxes.csv", newline="")):
+for b in csv.DictReader(open("/data/FMD_Data_26082026/frozen_data_20261117/v2_20261124/labels/boxes.csv", newline="")):
     if b["picture_key"] in keep and b["code"] in COLS:
         boxes.setdefault(b["picture_key"], []).append(b)
 for key, rows in boxes.items():
@@ -110,4 +113,4 @@ assignment gets a new folder.
 
 ## Standalone correction (10 December 2026)
 
-The 160 pictures that paired a standalone class (P1_MPP, P1_PPM, P1_COC, P2_FOV) with another label were corrected: the standalone tag stays, every other tag, box and size gate is removed. This folder replaces the 24 November build in place; the old build is archived beside it as *_superseded_20261210.
+The 160 pictures that paired a standalone class (P1_MPP, P1_PPM, P1_COC, P2_FOV) with another label were corrected: the standalone tag stays, every other tag, box and size gate is removed. This folder replaces the 24 November build in place; the old build is archived beside it as *_superseded_20261210. The OOI head drops 12 pictures whose only remaining labels were co-labels with a standalone tag, so its table is 10,160 rows (7,108 / 1,528 / 1,524). Their old box rows remain in the v2 box table; filter boxes on the split md5, as the snippet above does, rather than reading the box table alone.

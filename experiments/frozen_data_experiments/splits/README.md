@@ -27,9 +27,10 @@ Built 24 November 2026 from the 24 November dataset view, 13,825 kept pictures.
 - Columns are codes throughout: `P1_MPP, P1_ML, P2_LOC, P2_DC, P1_NL, P1_FL, P2_LD,
   P1_COC, P2_FOV, P1_PPM, P2_BB, P2_BC, P3_FM, P3_FIB, P2_WP, P3_HE, P3_EP`.
 - Files: `split.csv` md5 `922129e1c10b4062b828fc4ddb79b714`, `labels_17.csv` md5
-  `13fdf02a7a23c5342c0274f54c4c6afa`, `gates_4.csv` md5
-  `dc9e391fe293f24f5f4ba892e18f8a0d`, plus `meta.json`, `README.md`,
-  `verify_split.py` and `verification.txt`.
+  `45d8682d4f1d2f816d9cb6d748a0979b`, `gates_4.csv` md5
+  `96fd5b1913fe4b121bd366cdacfe7e74`, plus `meta.json`, `README.md`,
+  `verify_split.py` and `verification.txt`. These are the 10 December standalone-corrected
+  files; the split assignment is byte-identical to the 24 November build.
 - Every table has `image_path` (bare name, the join key) and `image_full_path` (root plus that
   name, for the shared box). All paths verified present on the box; dropping the column reproduces
   the earlier bytes exactly.
@@ -52,10 +53,12 @@ then scored on the same test pictures.
 | Split | Rows | Columns | Train / Val / Test | Files |
 |---|---:|---:|---|---|
 | LP only | 9,199 | 10 | 6,446 / 1,397 / 1,356 | `labels_10.csv` |
-| OOI only | 10,172 | 7 | 7,117 / 1,529 / 1,526 | `labels_7.csv`, `gates_4.csv` |
+| OOI only | 10,160 | 7 | 7,108 / 1,528 / 1,524 | `labels_7.csv`, `gates_4.csv` |
 
-9,199 of the 13,778 rows carry at least one LP tag, 10,172 carry at least one object class, and
-5,593 carry both. Class totals inside each head equal the 17-column totals for the same columns.
+9,199 of the 13,778 rows carry at least one LP tag, 10,160 carry at least one object class, and
+5,581 carry both. Class totals inside each head equal the 17-column totals for the same columns.
+The 10 December standalone correction dropped 12 OOI7 rows whose only remaining labels were
+co-labels of a standalone class; LP10 keeps 9,199 rows and the 17-column split keeps all 13,778.
 Builder: `build_head_splits.py`; verifier: `verify_head_splits.py` (20 and 22 checks, both pass).
 
 ## The previous split: `frozen_70_15_15_20261119/`

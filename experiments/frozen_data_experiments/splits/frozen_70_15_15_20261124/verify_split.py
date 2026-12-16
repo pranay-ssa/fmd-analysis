@@ -39,6 +39,7 @@ GATES = {
     "gate_extraneous_polymer": "P3_EP_MICRON_THRESHOLD",
     "gate_hema": "P3_HE_MICRON_THRESHOLD",
 }
+STANDALONE = {"P1_MPP", "P1_PPM", "P1_COC", "P2_FOV", "F2_FOV"}
 GATE_CLASS = {"gate_foreign_matter": "P3_FM", "gate_fiber": "P3_FIB",
               "gate_extraneous_polymer": "P3_EP", "gate_hema": "P3_HE"}
 SEED = 42
@@ -89,10 +90,26 @@ def main() -> None:
     dropped = {m["basename"] for m in man if m["record_status"] == "duplicate_dropped"}
     addbacks = {m["basename"] for m in kept if m["record_source"] == "addback_20261124"}
 
-    pic = defaultdict(lambda: {"lp": set(), "box": set(), "gate": set()})
+    raw_lp = defaultdict(set)
+    raw_box = defaultdict(set)
     for t in tags:
+        if t["kind"] == "tag":
+            raw_lp[t["basename"]].add(t["code"])
+    for b in boxes:
+        raw_box[b["basename"]].add(b["code"])
+
+    pic = defaultdict(lambda: {"lp": set(), "box": set(), "gate": set()})
+    standalone = {t["basename"] for t in tags
+                  if t["kind"] == "tag" and t["code"] in STANDALONE}
+    for t in tags:
+        if t["basename"] in standalone:
+            if t["kind"] == "tag" and t["code"] in STANDALONE:
+                pic[t["basename"]]["lp"].add(t["code"])
+            continue
         pic[t["basename"]]["gate" if t["kind"] == "gate" else "lp"].add(t["code"])
     for b in boxes:
+        if b["basename"] in standalone:
+            continue
         pic[b["basename"]]["box"].add(b["code"])
 
     # independent eligible set and label matrix
@@ -107,7 +124,13 @@ def main() -> None:
             eligible[m["picture_key"]] = (m["basename"], row)
     order = sorted(eligible.items(), key=lambda kv: (kv[0], kv[1][0]))
     X = np.array([v[1] for _, v in order], dtype=np.int8)
-    want = assign(X)
+    # The split was assigned on the 24 November matrix and never re-stratified after the
+    # standalone correction, so the seed-42 rerun is checked against the uncorrected view matrix.
+    X_raw = np.array([[1 if (CODE_IN_DATA[c] in raw_lp[basename]
+                            or CODE_IN_DATA[c] in raw_box[basename]) else 0
+                       for c in COLUMNS]
+                      for _, (basename, _) in order], dtype=np.int8)
+    want = assign(X_raw)
     want_split = {(order[i][0], order[i][1][0]): want[i] for i in range(len(order))}
 
     # ---- population ---------------------------------------------------------
@@ -137,7 +160,7 @@ def main() -> None:
               f"{share:.2f}%")
     differing = [r["image_path"] for r in split_rows
                  if want_split.get((r["md5"], r["image_path"])) != r["split"]]
-    check("assignment equals a rerun of seed 42 on the same matrix", not differing,
+    check("assignment equals a rerun of seed 42 on the 24 November matrix", not differing,
           f"{len(differing)} rows differ")
 
     # ---- labels -------------------------------------------------------------

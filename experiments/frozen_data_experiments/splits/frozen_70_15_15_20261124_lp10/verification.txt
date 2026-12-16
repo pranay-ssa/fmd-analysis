@@ -15,7 +15,7 @@ PASS  class totals equal the parent's totals for the same columns  [{}]
 PASS  class totals match meta.json
 PASS  no gate table in a split with no gated class
 PASS  split.csv md5 matches meta.json  [1fdfe53924f75401992d62149928b025]
-PASS  labels_10.csv md5 matches meta.json  [3a6b04eed104dc40ee16f6a8cfd20236]
+PASS  labels_10.csv md5 matches meta.json  [bb63394a1b52982ea369ce131da749a8]
 PASS  tamper probe: clearing one cell is caught
 PASS  tamper probe: moving one row is caught
 
