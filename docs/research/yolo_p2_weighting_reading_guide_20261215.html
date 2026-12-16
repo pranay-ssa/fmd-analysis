@@ -1,0 +1,1648 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YOLO for tiny defects - reading guide</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0; background: #f6f7f9; color: #1c1f23;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+  font-size: 17px; line-height: 1.58; }
+.page { max-width: 900px; margin: 0 auto; background: #ffffff; padding: 28px 22px 60px; }
+h1 { font-size: 1.75rem; line-height: 1.25; margin: .2em 0 .6em; }
+h2 { font-size: 1.32rem; margin-top: 2.0em; padding-top: .35em; border-top: 1px solid #e3e6ea; }
+h3 { font-size: 1.08rem; margin-top: 1.6em; }
+p, li { margin: .45em 0; }
+code { background: #eef1f4; padding: .08em .32em; border-radius: 4px; font-size: .92em; }
+pre { background: #eef1f4; padding: 12px 14px; border-radius: 6px; overflow-x: auto; font-size: .9em; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; width: 100%; margin: 14px 0 18px; font-size: .93rem; display: block; overflow-x: auto; }
+th, td { border: 1px solid #d7dbe0; padding: 6px 8px; vertical-align: top; }
+th { background: #f0f2f5; text-align: left; }
+tr:nth-child(even) td { background: #fafbfc; }
+blockquote { margin: 14px 0; padding: 8px 14px; border-left: 4px solid #9aa4b2; background: #f4f6f8; }
+a { color: #0b5cad; text-decoration: none; word-break: break-word; }
+a:hover { text-decoration: underline; }
+hr { border: none; border-top: 1px solid #d7dbe0; margin: 28px 0; }
+ul, ol { padding-left: 1.4em; }
+strong { font-weight: 650; }
+@media (prefers-color-scheme: dark) {
+  body { background: #121417; color: #e6e8eb; }
+  .page { background: #191c21; }
+  th { background: #23272e; }
+  th, td { border-color: #343a43; }
+  tr:nth-child(even) td { background: #1e2228; }
+  code, pre { background: #23272e; }
+  blockquote { background: #1e2228; border-left-color: #56606e; }
+  a { color: #7fb7ff; }
+  h2 { border-top-color: #343a43; }
+  hr { border-top-color: #343a43; }
+}
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .page { padding: 18px 13px 48px; }
+  table { font-size: .84rem; }
+}
+@media print { body { background: #fff; } .page { max-width: none; } }
+</style></head>
+<body><div class="page"><h1 id="yolo-for-tiny-defects-a-complete-reading-guide">YOLO for tiny defects: a complete reading guide</h1>
+<p>This is a standalone document. You do not need any other file to follow it. It explains the question,
+the vocabulary, what the teammate has already run, what the group-chat sketches mean, what the
+published research says (with simple examples), the one experiment I recommend, the proofs to run
+before any GPU time, and a full glossary and source list.</p>
+<p>All factual numbers come from the teammate's JSON/CSV artifacts on the VM (read only, inspected on
+15 December 2026) or from the cited papers, opened on 15 December 2026. Where a figure is my own
+arithmetic or inference, the text says so.</p>
+<h2 id="the-short-answer">The short answer</h2>
+<ul>
+<li>A defect in this dataset is tiny: median about 8 px, 64% under 10 px, up to 93 per image. At the
+  current 1920 px training input an 8 px defect is only 6.3 px wide, which is less than one grid cell
+  at the P3 level (8 px per cell) and about 1.6 cells at the P2 level (4 px per cell).</li>
+<li>The teammate's best frozen-split model is <strong>E1: YOLO11m with an extra P2 detection level</strong>. Test
+  mAP50 0.483, mAP50-95 0.272, matched box IoU 0.825, 74.2% of true boxes found, 44 ms per picture.</li>
+<li>He tried Inception blocks several ways; every one scored <strong>worse</strong> than its baseline (E3 on P2/P3:
+  0.483 to 0.345; older 7-class set: 0.356 down to 0.310-0.326). No YOLO attention arm exists on
+  record. There is no YOLO26n run of any kind.</li>
+<li>The lead's message ("Focus on P2, P3, P4 and P2, P3, P4, P5. The idea is to give higher dimension
+  feature map more weightage as the defects are tiny") is implemented most directly by <strong>learning how
+  much each existing feature map contributes at the neck fusion points</strong>, not by adding more blocks.</li>
+<li>I recommend one run: <strong>E4</strong>, the E1 architecture with six fused inputs given learnable weights
+  (two numbers per join, 12 in total), started 2:1 in favour of the higher-resolution input. Shapes,
+  parameter count (plus 12), speed and all pre-trained weights stay the same. It answers the lead's
+  sentence directly and reports the learned weights.</li>
+<li>The <strong>largest</strong> published lever for tiny objects is not this: it is native-scale tiled training and
+  inference (SAHI/tiling), with gains of +6 to +14 AP on small-object benchmarks. That is a different
+  hypothesis and I recommend it as the following run.</li>
+<li>Everything here is a plan. No training was started and no VM file was changed.</li>
+</ul>
+<hr />
+<h2 id="1-the-problem-in-plain-words">1. The problem in plain words</h2>
+<h3 id="11-what-the-model-is-looking-for">1.1 What the model is looking for</h3>
+<p>FMD is contact-lens inspection. Each picture is 2448 x 2048 pixels, grayscale. Annotators draw boxes
+around defects in 8 object classes (bubble, bubble cluster, foreign matter, wet package, fiber,
+extraneous polymer, HEMA, surface groove). A picture can carry many boxes.</p>
+<p>On the frozen 8-class detection dataset used for the December runs (the "frozen split"):</p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Training pictures (before augmentation copies)</td>
+<td style="text-align: right;">9,636</td>
+</tr>
+<tr>
+<td>Validation pictures</td>
+<td style="text-align: right;">2,071</td>
+</tr>
+<tr>
+<td>Test pictures</td>
+<td style="text-align: right;">2,071</td>
+</tr>
+<tr>
+<td>Ground-truth boxes on the test pictures</td>
+<td style="text-align: right;">18,300</td>
+</tr>
+<tr>
+<td>Median defect box</td>
+<td style="text-align: right;">about 8 px</td>
+</tr>
+<tr>
+<td>Share of boxes smaller than 10 px</td>
+<td style="text-align: right;">64%</td>
+</tr>
+<tr>
+<td>Most boxes per picture</td>
+<td style="text-align: right;">up to 93</td>
+</tr>
+</tbody>
+</table>
+<p>"Frozen split" means a train/validation/test assignment that has been fixed and published; nobody
+re-splits it, so every model is scored on the same test pictures. "Arena" is simply the dataset and
+rules of a comparison. There are two arenas in the teammate's work:</p>
+<ul>
+<li><strong>Arena A (older, November)</strong>: 7 classes, an 80/20 train/test split, 1,389 test pictures, 7,545
+  boxes, 65 training epochs. Numbers from here cannot be compared with Arena B.</li>
+<li><strong>Arena B (frozen, December)</strong>: 8 classes, 70/15/15 split, 2,071 test pictures, 18,300 boxes, 50
+  epochs. This is the current arena and the one my plan uses.</li>
+</ul>
+<h3 id="12-how-yolo-works-in-one-paragraph">1.2 How YOLO works, in one paragraph</h3>
+<p>YOLO reads the picture once with a stack of convolution layers ("the network") and outputs boxes
+with class labels and confidence scores. The stack is usually described in three parts:</p>
+<ul>
+<li><strong>Backbone</strong>: pulls out features at five resolutions. Each step halves the picture size and doubles
+  the kind of pattern it can see.</li>
+<li><strong>Neck</strong>: mixes the resolutions. It upsamples deep, coarse features and combines them with shallow,
+  fine features (this is a feature pyramid, FPN, plus a bottom-up path, PAN).</li>
+<li><strong>Head</strong>: turns the mixed features into box predictions at each chosen resolution.</li>
+</ul>
+<h3 id="13-what-p2-p3-p4-p5-means">1.3 What "P2, P3, P4, P5" means</h3>
+<p>A feature map is the grid of numbers the network computes at a given scale. "Stride" is how many
+input pixels one grid cell covers. YOLO names the levels by stride:</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th style="text-align: right;">Stride</th>
+<th style="text-align: right;">Grid at 1920 x 1920 input (approximately)</th>
+<th>What it is good at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">960 x 960</td>
+<td>edges, first filters</td>
+</tr>
+<tr>
+<td><strong>P2</strong></td>
+<td style="text-align: right;"><strong>4</strong></td>
+<td style="text-align: right;"><strong>480 x 480</strong></td>
+<td><strong>tiny defects: 8 px is 2 cells</strong></td>
+</tr>
+<tr>
+<td>P3</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">240 x 240</td>
+<td>small objects: 8 px is 1 cell</td>
+</tr>
+<tr>
+<td>P4</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">120 x 120</td>
+<td>medium objects: 8 px is half a cell</td>
+</tr>
+<tr>
+<td>P5</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">60 x 60</td>
+<td>large objects and context: 8 px is a quarter of a cell</td>
+</tr>
+</tbody>
+</table>
+<p>Two different things are called "dimension" in the lead's sentence. The channel count grows with
+depth (P2 has a few dozen channels; P5 has hundreds). The spatial size does the opposite: P2 is the
+biggest map. "Higher dimension feature map" in this context means the <strong>spatially larger, earlier
+maps (P2/P3)</strong>, because tiny defects survive there. Example: the median 8 px defect at native 2448
+becomes 6.3 px at the 1920 input (scale 0.784). That is 1.6 cells at stride 4 (P2) and 0.78 cells at
+stride 8 (P3). A defect smaller than one cell is smeared into one cell: the level has no shape left
+to learn. That is the physical reason a P2 level helps.</p>
+<h3 id="14-the-scores-used-in-every-table-with-a-worked-example">1.4 The scores used in every table, with a worked example</h3>
+<table>
+<thead>
+<tr>
+<th>Score</th>
+<th>Plain meaning</th>
+<th>How it is computed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Precision</strong></td>
+<td>Of the boxes the model says are there, how many are right.</td>
+<td>right predicted boxes / all predicted boxes</td>
+</tr>
+<tr>
+<td><strong>Recall</strong></td>
+<td>Of the real defects, how many did the model find.</td>
+<td>right predicted boxes / all real boxes</td>
+</tr>
+<tr>
+<td><strong>IoU</strong> (Intersection over Union)</td>
+<td>How much a predicted box overlaps the real box. 1 is exact, 0 is no overlap.</td>
+<td>overlap area / (area A + area B - overlap)</td>
+</tr>
+<tr>
+<td><strong>mAP50</strong></td>
+<td>Average detection quality when a hit needs IoU at least 0.50.</td>
+<td>For each class: area under the precision-recall curve as confidence is swept; then average over classes.</td>
+</tr>
+<tr>
+<td><strong>mAP50-95</strong></td>
+<td>Same thing averaged over 10 IoU thresholds: 0.50, 0.55, ..., 0.95. Harder.</td>
+<td>mean of the 10 mAP values.</td>
+</tr>
+<tr>
+<td><strong>Matched IoU</strong> (team's number)</td>
+<td>Average IoU of the boxes the model actually found.</td>
+<td>only matched boxes counted: same class, IoU at least 0.5, confidence at least 0.25</td>
+</tr>
+<tr>
+<td><strong>Boxes found</strong> (team's number)</td>
+<td>Share of real boxes that get a same-class prediction at IoU 0.5 or more, confidence 0.25 or more.</td>
+<td>matched real boxes / all real boxes</td>
+</tr>
+<tr>
+<td><strong>Latency</strong></td>
+<td>Milliseconds per picture on the GPU.</td>
+<td>measured per picture, batch 1</td>
+</tr>
+</tbody>
+</table>
+<p>The team's "boxes found" and "matched IoU" are <strong>not</strong> the same as the recall that Ultralytics prints
+in <code>val()</code>. For E1 the printed recall is 0.515 and "boxes found" is 0.742, both in the same JSON:
+one is the recall at the model's best-F1 confidence, the other is a fixed-confidence (0.25) box
+coverage count. Keep the two apart.</p>
+<p><strong>IoU worked example (why tiny boxes are hard).</strong> Two boxes are 8 x 8 px.</p>
+<table>
+<thead>
+<tr>
+<th>Shift between the two boxes</th>
+<th style="text-align: right;">Overlap</th>
+<th style="text-align: right;">Union</th>
+<th style="text-align: right;">IoU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 px</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">1.00</td>
+</tr>
+<tr>
+<td>1 px sideways</td>
+<td style="text-align: right;">7 x 8 = 56</td>
+<td style="text-align: right;">128 - 56 = 72</td>
+<td style="text-align: right;">0.78</td>
+</tr>
+<tr>
+<td>2 px sideways</td>
+<td style="text-align: right;">6 x 8 = 48</td>
+<td style="text-align: right;">128 - 48 = 80</td>
+<td style="text-align: right;">0.60</td>
+</tr>
+<tr>
+<td>3 px sideways</td>
+<td style="text-align: right;">5 x 8 = 40</td>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;">0.45</td>
+</tr>
+<tr>
+<td>4 px sideways</td>
+<td style="text-align: right;">4 x 8 = 32</td>
+<td style="text-align: right;">96</td>
+<td style="text-align: right;">0.33</td>
+</tr>
+<tr>
+<td>1 px diagonally (both directions)</td>
+<td style="text-align: right;">7 x 7 = 49</td>
+<td style="text-align: right;">79</td>
+<td style="text-align: right;">0.62</td>
+</tr>
+</tbody>
+</table>
+<p>A one-pixel annotation disagreement moves IoU from 1.00 to 0.78. A two-pixel disagreement takes it to
+0.60. At this size, an annotator's 4-5 px uncertainty makes IoU values above 0.85 almost impossible
+to reach no matter how good the model is. That is why "mAP50" is the trustworthy headline here and the
+0.85-0.95 part of mAP50-95 mostly measures label agreement. Also, "matched IoU" only averages over
+boxes that crossed the 0.5 match: it hides the hard cases on purpose.</p>
+<h3 id="15-what-give-higher-dimension-feature-map-more-weightage-could-mean">1.5 What "give higher dimension feature map more weightage" could mean</h3>
+<p>Three concrete mechanisms fit the sentence:</p>
+<ol>
+<li><strong>Fusion weighting</strong>: when the neck combines two feature maps, let the network learn how much each
+   contributes. Example: output = 0.7 x fine map + 0.3 x coarse map instead of an equal mix.</li>
+<li><strong>Attention</strong>: multiply each feature map, channel by channel or place by place, by a learned 0 to
+   1 factor, so useful parts are kept and background is suppressed.</li>
+<li><strong>Loss weighting</strong>: weight the error from the P2 level more than the error from P5 during
+   training. (There is no ready knob for this in YOLO11; it needs a loss edit.)</li>
+</ol>
+<p>The recommended run is mechanism 1, because it is the cheapest direct test and the evidence for it is
+the cleanest (section 4).</p>
+<hr />
+<h2 id="2-what-the-teammate-has-already-run">2. What the teammate has already run</h2>
+<p>Everything here comes from his <code>test_metrics_*.json</code>, <code>results.csv</code>, <code>args.yaml</code> and <code>per_class_iou</code>
+files, read on 15 December 2026. Nothing was typed by hand from a chat.</p>
+<h3 id="21-arena-b-frozen-split-8-classes-1920-px-input">2.1 Arena B: frozen split, 8 classes, 1920 px input</h3>
+<p>Training recipe for these runs: 50 epochs, batch 4, seed 42, <code>hsv_h=0</code> and <code>hsv_s=0</code> (no colour
+shifts), mosaic 0.5 during training and off for the last 15 epochs, cosine learning rate, automatic
+optimizer. Train set = original training pictures plus augmented copies; validation and test =
+original pictures only.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>What changed</th>
+<th style="text-align: right;">mAP50</th>
+<th style="text-align: right;">mAP50-95</th>
+<th style="text-align: right;">Matched IoU</th>
+<th style="text-align: right;">Boxes found</th>
+<th style="text-align: right;">ms/pic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>orig</code> YOLO11n</td>
+<td>train on original pictures only</td>
+<td style="text-align: right;">0.426</td>
+<td style="text-align: right;">0.211</td>
+<td style="text-align: right;">0.783</td>
+<td style="text-align: right;">68.9%</td>
+<td style="text-align: right;">34.2</td>
+</tr>
+<tr>
+<td><code>aug</code> YOLO11n</td>
+<td>train on original + augmented</td>
+<td style="text-align: right;">0.442</td>
+<td style="text-align: right;">0.226</td>
+<td style="text-align: right;">0.787</td>
+<td style="text-align: right;">67.3%</td>
+<td style="text-align: right;">20.5</td>
+</tr>
+<tr>
+<td><strong>E1</strong> YOLO11m-P2</td>
+<td>YOLO11m + extra P2 detection level (P2-P5)</td>
+<td style="text-align: right;"><strong>0.483</strong></td>
+<td style="text-align: right;"><strong>0.272</strong></td>
+<td style="text-align: right;"><strong>0.825</strong></td>
+<td style="text-align: right;"><strong>74.2%</strong></td>
+<td style="text-align: right;">43.8</td>
+</tr>
+<tr>
+<td>E2 ConvNeXt-T-P2</td>
+<td>ConvNeXt-Tiny backbone + same P2 neck/head</td>
+<td style="text-align: right;">0.498</td>
+<td style="text-align: right;">0.277</td>
+<td style="text-align: right;">0.821</td>
+<td style="text-align: right;">77.4%</td>
+<td style="text-align: right;">142.9</td>
+</tr>
+<tr>
+<td>E3 YOLO11m-P2-IR</td>
+<td>E1 + 4 Inception-ResNet blocks on P2/P3</td>
+<td style="text-align: right;">0.345</td>
+<td style="text-align: right;">0.184</td>
+<td style="text-align: right;">0.818</td>
+<td style="text-align: right;">67.7%</td>
+<td style="text-align: right;">94.0</td>
+</tr>
+<tr>
+<td>E1 fine-tune</td>
+<td>E1 resumed at 2464 px, 15 epochs</td>
+<td style="text-align: right;">0.482</td>
+<td style="text-align: right;">0.262</td>
+<td style="text-align: right;">0.829</td>
+<td style="text-align: right;">73.1%</td>
+<td style="text-align: right;">99.8</td>
+</tr>
+<tr>
+<td>E1 inference-tuned</td>
+<td>best val setting (1920, NMS 0.6, per-class cuts)</td>
+<td style="text-align: right;">0.492</td>
+<td style="text-align: right;">0.273</td>
+<td style="text-align: right;">0.825</td>
+<td style="text-align: right;">71.7%</td>
+<td style="text-align: right;">37.6</td>
+</tr>
+<tr>
+<td>E1 + OBB head</td>
+<td>same backbone/neck, oriented boxes, rotated labels</td>
+<td style="text-align: right;">0.651</td>
+<td style="text-align: right;">0.451</td>
+<td style="text-align: right;">0.784</td>
+<td style="text-align: right;">79.1%</td>
+<td style="text-align: right;">38.8</td>
+</tr>
+</tbody>
+</table>
+<p>How to read the OBB row: those mAP numbers are scored against rotated boxes, so they are not the
+same task as the E1 row. The teammate's own NMS evaluation against the rotated labels gives 0.602 /
+0.307; Ultralytics' test evaluation gives the 0.651 / 0.451 shown above. Scored against ordinary
+upright boxes, the OBB model's boxes have mean IoU 0.733, below E1's 0.824. It is a different label
+geometry, not a straight improvement.</p>
+<p>What each "change" actually was:</p>
+<ul>
+<li><strong>E1</strong>: one extra detection slot at stride 4. The neck upsamples one more step to P2, joins the
+  backbone's P2 feature, and the detection head now reads four levels <code>[P2, P3, P4, P5]</code> instead of
+  three. Best validation epoch 45.</li>
+<li><strong>E2</strong>: the whole YOLO11m backbone is replaced by ConvNeXt-Tiny (a modern image classifier backbone)
+  and the same P2 head is attached. The recorded args show the run was <strong>resumed from its own
+  <code>last.pt</code></strong> with the MuSGD optimizer, so it is not a from-scratch 50-epoch arm, and its latency is
+  3.3 times E1's. The mAP gain is +0.015 for +99 ms.</li>
+<li><strong>E3</strong>: E1 plus four Inception-ResNet blocks, placed after the C3k2 blocks at backbone rows 2 and
+  4 and neck rows 19 and 22. Each block has four branches (1x1; 1x1-&gt;3x3; 1x1-&gt;3x3-&gt;3x3;
+  1x1-&gt;1x7-&gt;7x1), a projection back to the original channels and a scaled residual add (scale 0.2).
+  The run had a 35-epoch cap and patience 10, and <strong>stopped at epoch 18 with best = last</strong>. So it is
+  both a new block and a shorter schedule.</li>
+<li><strong>E1 fine-tune 2464</strong>: restarts from E1's best checkpoint, 15 epochs at 2464 px, SGD with learning
+  rate 0.002, batch 3, no mosaic. The result is flat mAP50 and slightly lower mAP50-95; matched IoU
+  rises 0.004. A short fine-tune at one larger size, not a native-scale training regime.</li>
+<li><strong>Inference tuning</strong>: a validation grid over input size (1920, 2240, 2464), test-time augmentation
+  on/off and NMS IoU (0.5, 0.6, 0.7). The best validation setting was 1920, no augmentation, NMS 0.6.
+  Bigger inputs and TTA were both worse on validation.</li>
+<li><strong>OBB</strong>: E1's architecture with an oriented-box head, trained on 50 epochs on the rotated-label
+  version of the same split.</li>
+</ul>
+<h3 id="22-arena-b-per-class-where-e1-is-weak">2.2 Arena B per-class: where E1 is weak</h3>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th style="text-align: right;">Boxes in test</th>
+<th style="text-align: right;">Found by E1</th>
+<th style="text-align: right;">Mean IoU of found</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P2_BB (bubble)</td>
+<td style="text-align: right;">13,941</td>
+<td style="text-align: right;">81.0%</td>
+<td style="text-align: right;">0.836</td>
+</tr>
+<tr>
+<td>P2_BC (bubble cluster)</td>
+<td style="text-align: right;">2,305</td>
+<td style="text-align: right;">55.3%</td>
+<td style="text-align: right;">0.772</td>
+</tr>
+<tr>
+<td>P3_FM (foreign matter)</td>
+<td style="text-align: right;">857</td>
+<td style="text-align: right;">52.6%</td>
+<td style="text-align: right;">0.767</td>
+</tr>
+<tr>
+<td>P2_WP (wet package)</td>
+<td style="text-align: right;">544</td>
+<td style="text-align: right;">54.2%</td>
+<td style="text-align: right;">0.799</td>
+</tr>
+<tr>
+<td>P3_FIB (fiber)</td>
+<td style="text-align: right;">420</td>
+<td style="text-align: right;">38.1%</td>
+<td style="text-align: right;">0.716</td>
+</tr>
+<tr>
+<td>P3_EP (extraneous polymer)</td>
+<td style="text-align: right;">158</td>
+<td style="text-align: right;">43.7%</td>
+<td style="text-align: right;">0.737</td>
+</tr>
+<tr>
+<td>P3_HE (HEMA)</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">82.7%</td>
+<td style="text-align: right;">0.825</td>
+</tr>
+<tr>
+<td>P1_SG (surface groove)</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>The model finds bubbles well and the rare classes badly. Surface Groove is effectively not learned
+(0 of 23 found). Any change that lifts rare-class recall matters to the pass/fail rule, which fails a
+picture on foreign matter, fiber, extraneous polymer, HEMA and size-flagged objects.</p>
+<h3 id="23-arena-a-older-7-class-8020-set-november">2.3 Arena A: older 7-class 80/20 set (November)</h3>
+<p>Test population: 1,389 pictures, 7,545 boxes. Every model was trained 65 epochs at 1920 px.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">mAP50</th>
+<th style="text-align: right;">mAP50-95</th>
+<th style="text-align: right;">IoU (found)</th>
+<th style="text-align: right;">Boxes found</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>YOLO26-s plain</strong></td>
+<td style="text-align: right;"><strong>0.356</strong></td>
+<td style="text-align: right;"><strong>0.191</strong></td>
+<td style="text-align: right;">0.800</td>
+<td style="text-align: right;">74.4%</td>
+</tr>
+<tr>
+<td>YOLO26-s + residual Inception A-B-C at P5</td>
+<td style="text-align: right;">0.326</td>
+<td style="text-align: right;">0.174</td>
+<td style="text-align: right;">0.795</td>
+<td style="text-align: right;">70.2%</td>
+</tr>
+<tr>
+<td>YOLO26-s + 1 plain Inception at P5</td>
+<td style="text-align: right;">0.315</td>
+<td style="text-align: right;">0.174</td>
+<td style="text-align: right;">0.801</td>
+<td style="text-align: right;">66.0%</td>
+</tr>
+<tr>
+<td>YOLO26-s + plain Inception at P3, P4, P5</td>
+<td style="text-align: right;">0.310</td>
+<td style="text-align: right;">0.162</td>
+<td style="text-align: right;">0.795</td>
+<td style="text-align: right;">64.6%</td>
+</tr>
+<tr>
+<td>YOLO11-n</td>
+<td style="text-align: right;">0.317</td>
+<td style="text-align: right;">0.175</td>
+<td style="text-align: right;">0.798</td>
+<td style="text-align: right;">74.8%</td>
+</tr>
+<tr>
+<td>ResNet50 + 1 Inception at P5</td>
+<td style="text-align: right;">0.281</td>
+<td style="text-align: right;">0.135</td>
+<td style="text-align: right;">0.790</td>
+<td style="text-align: right;">56.9%</td>
+</tr>
+<tr>
+<td>ResNet50 + 3 Inception at P5</td>
+<td style="text-align: right;">0.253</td>
+<td style="text-align: right;">0.128</td>
+<td style="text-align: right;">0.789</td>
+<td style="text-align: right;">57.9%</td>
+</tr>
+<tr>
+<td>ResNet50, no Inception</td>
+<td style="text-align: right;">0.253</td>
+<td style="text-align: right;">0.124</td>
+<td style="text-align: right;">0.790</td>
+<td style="text-align: right;">54.7%</td>
+</tr>
+</tbody>
+</table>
+<p>Plain YOLO26-s is the best model on this arena. Every Inception variant that was tried scored below
+its own baseline, and the loss is visible in coverage as well: fewer boxes found (64.6% to 70.2%
+against 74.4%). The one ResNet50 + A-B-C row (0.326) needed a BatchNorm repair after the run
+overflowed and is marked as repaired in the source.</p>
+<h3 id="24-what-has-not-been-done-so-the-plan-is-not-a-repeat">2.4 What has NOT been done (so the plan is not a repeat)</h3>
+<table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>Status on the VM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>YOLO26n, any task</td>
+<td>not run; no config exists</td>
+</tr>
+<tr>
+<td>YOLO26n-OBB baseline (needed to judge the "YOLO26n Inception OBB" note)</td>
+<td>not run</td>
+</tr>
+<tr>
+<td>Inception at all four levels with the sketched width-preserving block</td>
+<td>not run</td>
+</tr>
+<tr>
+<td>Inception at P2-P4 or P2-P5</td>
+<td>not run (only P2/P3 via E3, and P5 / P3-P5 on the older arena)</td>
+</tr>
+<tr>
+<td>Attention in any YOLO model</td>
+<td>not run; no code on disk</td>
+</tr>
+<tr>
+<td>Learned weights on the neck fusions</td>
+<td>not run</td>
+</tr>
+<tr>
+<td>Weighted fusion (BiFPN, ASFF)</td>
+<td>not run; our old BiFPN row was dropped before it was built</td>
+</tr>
+<tr>
+<td>YOLO11m + P2 head against the same YOLO11m <strong>without</strong> P2</td>
+<td>no such control exists; E1's gain is compared with YOLO11n, so model size and the P2 head are mixed together</td>
+</tr>
+<tr>
+<td>Second seed / measured run-to-run noise</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-decoding-the-sketches-and-the-group-chat-note">3. Decoding the sketches and the group-chat note</h2>
+<h3 id="31-what-an-inception-block-is">3.1 What an Inception block is</h3>
+<p>The classic Inception block runs several filter sizes side by side on the same input and joins the
+results. Each branch sees a different amount of context:</p>
+<ul>
+<li>a 1x1 branch looks at one pixel (channel mixing only),</li>
+<li>a 3x3 branch looks at a 3-pixel neighbourhood,</li>
+<li>a 5x5 branch looks at a 5-pixel neighbourhood,</li>
+<li>a max-pool branch keeps the strongest response in a 3x3 patch.</li>
+</ul>
+<p>The branch outputs are concatenated along channels: for example 16 + 24 + 43 + 43 = 126 channels.
+Modern versions put a 1x1 convolution before each 3x3 or 5x5 branch to make it cheaper (the "bottleneck").
+The idea is old (GoogLeNet won ImageNet in 2014 with it) and it appeals for tiny defects because a
+5x5 branch sees more context than a 3x3 branch without a separate downsampling step.</p>
+<h3 id="32-reading-the-handwritten-diagrams">3.2 Reading the handwritten diagrams</h3>
+<p>Both sketches describe the same four-branch block, with all convolutions at stride 1, so the spatial
+size never changes. The only difference between levels is the channel widths. The drawings end at
+"DC" (depth concatenation), and the branch outputs add up to the input width:</p>
+<p>| Level | Input shape (H x W x C) | 1x1 | 1x1 -&gt; 3x3 | 1x1 -&gt; 5x5 | 3x3 max-pool -&gt; 1x1 | Total |
+|---|---|---|---:|---:|---:|---:|---:|
+| P2 (small) | 160 x 160 x 32 | 4 | 6 -&gt; 7 | 2 -&gt; 10 | 11 | 4 + 7 + 10 + 11 = 32 |
+| P2 (large) | 160 x 160 x 64 | 8 | 12 -&gt; 14 | 4 -&gt; 21 | 21 | 8 + 14 + 21 + 21 = 64 |
+| P3 | 80 x 80 x 128 | 16 | 24 -&gt; 24 | 8 -&gt; 43 | 43 | 126 (drawn as 128) |
+| P4 | 40 x 40 x 256 | 32 | 48 -&gt; 52 | 16 -&gt; 86 | 82 | 252 (drawn as 256) |
+| P5 | 20 x 20 x 512 | 64 | 96 -&gt; 104 | 32 -&gt; 172 | 172 | 512 |</p>
+<p>Every row keeps the block shape-preserving: in = out width. That makes it possible to bolt the block
+between two layers without changing the rest of the network. This is a different block from the one
+used in the November runs, which had fixed 64/104/172/172 branches (total 512) no matter the level,
+and then a fusion convolution to get back to the level's channel count.</p>
+<h3 id="33-reading-the-text-note-yolo26n-inception-obb-architecture">3.3 Reading the text note "YOLO26n Inception OBB Architecture"</h3>
+<p>This text is a written proposal. It is not on the VM: there is no YAML file, no run folder and no
+result for it anywhere under <code>/home/srikantht</code>. Treat it as a design idea, not a result.</p>
+<p>Its content:</p>
+<ul>
+<li>An oriented-box (OBB) model at nano scale with a P2 level and plain Inception blocks at P2, P3, P4
+  and P5. Each block preserves its input shape.</li>
+<li>Shapes at a 2464 x 2048 input (2448 padded to a multiple of 32):
+  P2 512 x 616 x 32, P3 256 x 308 x 64, P4 128 x 154 x 128, P5 64 x 77 x 256.</li>
+<li>Branch widths: P2 and P3 16 / 24-&gt;26 / 8-&gt;43 / 43 (internal concat 128), P4 32 / 48-&gt;52 / 16-&gt;86 /
+  86 (256), P5 64 / 96-&gt;104 / 32-&gt;172 / 172 (512), then a 1x1 + BatchNorm + SiLU fusion from the concat
+  back to C channels. "Fusion" here means a small 1x1 convolution that squeezes the 128/256/512
+  concat back down to the level's channel count.</li>
+<li>Four scale outputs feed four separate branches of one OBB head; features from different scales are
+  not concatenated at the head.</li>
+<li>Training note: existing frozen split; start from the trained frozen nano weights; the P2 and
+  Inception layers start new; 50 further epochs; AdamW; learning rate 0.0001; batch 1 with effective
+  batch 8; validate every epoch; choose the best validation mAP50; test never selects the model.</li>
+</ul>
+<p>Two contradictions need settling before anyone builds this:</p>
+<ol>
+<li><strong>The sketch and the text disagree about the P2/P3 block.</strong> The sketch has channel totals of 32
+   (for a 32-channel input) and 64 (for a 64-channel input), with no fusion convolution. The text
+   says P2 and P3 both use the same 128-wide internal concat and then a fusion to C. Those are two
+   different blocks with different costs.</li>
+<li><strong>The text does not say whether a block replaces an existing C3k2 block or sits beside it.</strong> That
+   decides the layer numbering, the parameter count and where pre-trained weights go.</li>
+</ol>
+<h3 id="34-what-the-proposed-block-costs-in-arithmetic-you-can-check">3.4 What the proposed block costs, in arithmetic you can check</h3>
+<p>Cost of a convolution = kernel height x kernel width x input channels x output channels, counted per
+output position. Multiply by the number of positions to get multiply-adds (MACs). 1 GMAC = 2 GFLOPs.</p>
+<p>Example: the P2 5x5 branch in the text is 8 input channels -&gt; 43 output channels. Its weight count is
+5 x 5 x 8 x 43 = 8,600. On a P2 map of 512 x 616 = 315,392 positions, that branch alone does
+8,600 x 315,392 = 2.71 billion MACs = 5.4 GFLOPs.</p>
+<p>Adding every branch plus the fusion for the four text blocks:</p>
+<table>
+<thead>
+<tr>
+<th>Block (spec widths)</th>
+<th style="text-align: right;">Parameters</th>
+<th style="text-align: right;">GFLOPs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P2 (512 x 616 x 32, concat 128, fusion to 32)</td>
+<td style="text-align: right;">21,608</td>
+<td style="text-align: right;">13.4</td>
+</tr>
+<tr>
+<td>P3 (256 x 308 x 64, concat 128, fusion to 64)</td>
+<td style="text-align: right;">28,680</td>
+<td style="text-align: right;">4.5</td>
+</tr>
+<tr>
+<td>P4 (128 x 154 x 128, concat 256, fusion to 128)</td>
+<td style="text-align: right;">113,824</td>
+<td style="text-align: right;">4.5</td>
+</tr>
+<tr>
+<td>P5 (64 x 77 x 256, concat 512, fusion to 256)</td>
+<td style="text-align: right;">453,504</td>
+<td style="text-align: right;">4.5</td>
+</tr>
+<tr>
+<td><strong>All four</strong></td>
+<td style="text-align: right;"><strong>617,616</strong></td>
+<td style="text-align: right;"><strong>26.8</strong></td>
+</tr>
+<tr>
+<td>Width-preserving sketch variants (P2 32, P3 128, P4 256, P5 512)</td>
+<td style="text-align: right;">1,694 + 25,748 + 103,064 + 415,104</td>
+<td style="text-align: right;">1.0 + 4.0 + 4.0 + 4.1</td>
+</tr>
+</tbody>
+</table>
+<p>Why P2 dominates: its map has 4 times the area of P3 and 16 times the area of P4, while the
+channels are only 2 times fewer per level. For scale, Ultralytics' official <code>yolo26n</code> with a P2
+level is 9.6 GFLOPs at 640 px. The 2464 x 2048 input area is about 12.3 times the 640 x 640 area
+(2464 x 2048 / 640 / 640), so a rough estimate of the baseline is about 118 GFLOPs. The four spec
+blocks add about 27 GFLOPs, roughly 23%, half of it at P2. These are my arithmetic from the
+published widths, not a measured runtime.</p>
+<h3 id="35-the-attention-question">3.5 The attention question</h3>
+<p>No attention module appears in any YOLO script or YAML under the teammate's <code>full_image</code> folder. A
+search for CBAM, SE, ECA, coordinate attention, SimAM and similar finds only the September CNN files
+(<code>resnet50_attention.py</code>, <code>resnet50_inception_se.py</code>), not the detector. If the group chat proposed
+attention variants, they were not built or run on this VM. The stock YOLO11 backbone does contain
+one <code>C2PSA</code> attention block at its deepest stage, which is part of the baseline.</p>
+<hr />
+<h2 id="4-what-the-research-says-with-examples">4. What the research says, with examples</h2>
+<p>Four reviews were run in parallel on 15 December 2026 (model: <code>mimo-v2.6-flash</code>). Each opened its
+sources on that date. The raw reports are in the session scratch folder
+(<code>yolo_research/task1..4/report.md</code>). The sections below summarise them; section 8 lists every
+source.</p>
+<h3 id="41-weighted-fusion-and-feature-pyramids-the-recommendation">4.1 Weighted fusion and feature pyramids (the recommendation)</h3>
+<p><strong>The idea in one example.</strong> The neck has two maps of the same scene: a fine P2 map (480 x 480) and a
+coarser P4 map (120 x 120) that has been upsampled to match. A plain YOLO neck either concatenates
+them or adds them with equal weight. A weighted fusion learns a number for each input, for example
+"0.7 of the fine map plus 0.3 of the coarse map", and lets training change those numbers.</p>
+<p><strong>Results from primary sources:</strong></p>
+<ul>
+<li><strong>EfficientDet (CVPR 2020), the cleanest isolated test.</strong> Same BiFPN topology with and without
+  learnable input weights: 43.94 AP -&gt; 44.39 AP, a gain of <strong>+0.45 AP</strong>. The whole BiFPN package
+  (which also changes topology, depthwise convolutions and repeats) is +4.1 AP (40.3 -&gt; 44.4), but
+  that is a bundle; the weighting alone is the +0.45. The fast-normalised formula
+  <code>O = sum_i (w_i / (eps + sum_j w_j)) * I_i</code>, with <code>w_i = ReLU(w_i)</code>, matches softmax in accuracy
+  and runs 1.26 to 1.31 times faster. Source: arXiv 1911.09070, Tables 4, 5, 6.</li>
+<li><strong>ASFF (arXiv 2019), weighting levels per pixel.</strong> For every output position it computes softmax
+  weights across the levels and mixes them. Example: at a pixel in the middle of a tiny defect the
+  weights might be 0.15 for P5, 0.25 for P4 and 0.60 for P3; at an empty pixel they could be close to
+  equal. With a YOLOv3 baseline at 608 px it gives 40.6 AP against 39.5 AP for concat and 39.3 for a
+  plain sum. The small-object slice rises 27.5 vs 25.6 (concat), and large objects do not regress
+  (51.0 vs 50.3). It adds about 2 ms at 608 px. Source: arXiv 1911.09516.</li>
+<li><strong>CARAFE (ICCV 2019)</strong> is a content-aware upsampling operator: instead of repeating the nearest
+  value when enlarging a feature map, it predicts a small kernel for each location. Faster R-CNN
+  ResNet-50 goes 36.9 -&gt; 38.1 AP (small objects 21.5 -&gt; 22.8) at negligible overhead.</li>
+</ul>
+<p><strong>Caveats.</strong> These are COCO-scale results. COCO "small" means under 32 px at the network input, not
+under 10 px. COCO is much larger and visually different from grayscale lens frames. ASFF's 2 ms is at
+608 px; a P2 map at 1920 is 480 x 480 (40 times the area of a 76 x 76 map), so its projections are
+much heavier here.</p>
+<p><strong>Why my plan uses a weighted concat instead of plain BiFPN or ASFF.</strong> YOLO's fusion nodes are
+concats of inputs that do not have the same channel count: in E1, row 21 joins a 128-channel map and
+a 256-channel map into 384 channels; row 24 joins 256 and 512 into 768. A weighted <em>sum</em> needs a
+projection convolution on every input to make the channel counts equal, and that changes every
+downstream shape and parameter count. That is what BiFPN and ASFF do. A weighted <em>concat</em> simply
+multiplies each input group by one learned number and keeps the existing concat: <code>[1.33*A, 0.67*B]</code>
+instead of <code>[A, B]</code>. Same 384 channels, same layers, 12 new scalars, all existing pretrained weights
+still load. It is a smaller, less expressive version of the same idea, and it is the cheapest way to
+see whether the model wants the fine map to dominate.</p>
+<h3 id="42-attention-mechanisms">4.2 Attention mechanisms</h3>
+<p><strong>What they do, with one example.</strong> SE (Squeeze-and-Excitation) takes a feature map, averages each
+channel over all positions, runs two small dense layers, applies a sigmoid, and multiplies each
+channel by its 0 to 1 number. If the "fiber texture" channel is helpful it may get 0.9; an
+"unrelated background" channel gets 0.1. ECA does the same with a tiny 1D convolution over channels
+(about 80 parameters on ResNet-50). CBAM adds a second, spatial mask: pool the whole map into two
+single-channel maps, run a 7x7 convolution and output a per-location 0 to 1 weight. Coordinate
+Attention pools rows and columns separately so the mask keeps some position information.</p>
+<p><strong>What the evidence says:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Number</th>
+<th style="text-align: right;">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Controlled module swap in YOLOv5s on COCO</td>
+<td>baseline 56.0/37.2; +CBAM 57.1/37.7; +CA 57.5/38.1; +ECA 57.1/37.6; +EMA 57.8/38.4 (mAP50/mAP50-95)</td>
+<td style="text-align: right;">arXiv 2305.13563, Table 2</td>
+</tr>
+<tr>
+<td>Same modules on VisDrone, dense tiny objects</td>
+<td>baseline 49.29/30.0; +CBAM 49.40/30.1; +CA 49.30/30.1; +EMA 49.70/30.4</td>
+<td style="text-align: right;">same table</td>
+</tr>
+<tr>
+<td>Single-variable CBAM study</td>
+<td>YOLOv8 mAP50 +1.82 but mAP50-95 -2.08; YOLOv9 mAP50 -19.0</td>
+<td style="text-align: right;">Discover Computing 2026, DOI 10.1007/s10791-026-10376-7</td>
+</tr>
+<tr>
+<td>SE-family attention in a steel-defect head</td>
+<td>NEU-DET YOLOv8n 80.2 -&gt; 82.4 mAP50; 50.5 -&gt; 51.3 mAP50-95</td>
+<td style="text-align: right;">Sensors 2025, mdpi 25/15/4817</td>
+</tr>
+<tr>
+<td>ECA says specifically "more gains for small objects"</td>
+<td>Faster R-CNN AP 36.4 -&gt; 38.0, small-object AP 21.8 -&gt; 23.4</td>
+<td style="text-align: right;">arXiv 1910.03151, Table 5</td>
+</tr>
+<tr>
+<td>Scale attention fusion (SAF) on VisDrone, from scratch</td>
+<td>YOLOv8n 33.5 -&gt; 35.9 mAP50, 19.5 -&gt; 21.3 mAP50-95</td>
+<td style="text-align: right;">Sensors 2025, mdpi 25/7/2193</td>
+</tr>
+<tr>
+<td>P2 head alone vs plus backbone attention (PCB)</td>
+<td>P2 alone mAP50-95 +4.9; attention adds a "slight" further change</td>
+<td style="text-align: right;">Scientific Reports 2023, s41598-023-36854-2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why it is not the first choice here.</strong> Pooling a 480 x 480 P2 map to one number per channel lets
+the background dominate: an 8 px defect covers about 4 of the 230,000 positions. Channel-only gates
+will learn "lens texture" channels, not "defect" channels. The tests above also show gains shrinking
+on dense tiny-object sets and one architecture where mAP50 went up while mAP50-95 went down. No
+study isolates attention at P2/P3 against P4/P5, so the lead's exact placement question is open.</p>
+<p><strong>Our own prior (exploration, not frozen).</strong> In the old crop arena, replacing the C3k2 blocks at
+backbone rows 6 and 8 with C2PSA attention lifted mAP50 from 0.2745 to 0.3339 (+0.059) and mAP50-95
+from 0.1555 to 0.1692, at 2.66M -&gt; 3.17M parameters. That is a September crop dataset, so it is
+history, not a current result. It is a reason to keep attention as a second experiment, not a
+promise for the frozen split.</p>
+<h3 id="43-inception-multi-branch-and-large-kernel-blocks">4.3 Inception, multi-branch and large-kernel blocks</h3>
+<p><strong>The appeal for tiny defects.</strong> A 5x5 branch sees a 5-pixel context and a 3x3 branch a 3-pixel
+context on the same high-resolution map, with no pooling step. That sounds exactly right for 8 px
+defects.</p>
+<p><strong>What the evidence says:</strong></p>
+<ul>
+<li>GoogLeNet (CVPR 2015) placed Inception blocks mainly in the higher layers, not at the earliest
+  high-resolution layers. The authors gave a memory-efficiency reason and admitted it is not a hard
+  rule. Inception-v3 (2016) and Inception-v4/ResNet (2017) added factorised convolutions and
+  residual connections. Inception-ResNet found that residual scaling of 0.1 to 0.3 prevents very wide
+  residual networks from "dying" during training. arXiv 1409.4842, 1512.00567, 1602.07261.</li>
+<li>Large kernels need an identity shortcut: RepLKNet's 13x13 depthwise convolution reaches 72.53%
+  top-1 with a shortcut and 53.98% without. It gains more on dense tasks than classification (COCO
+  FCOS 47.0 vs 42.6 AP). arXiv 2203.06717.</li>
+<li>InceptionNeXt (CVPR 2024) rebuilds Inception from channel-split depthwise convolutions: split
+  channels, apply 3x3, 1x11 and 11x1 on small groups, keep the rest as identity, add a residual. It
+  matches ConvNeXt's accuracy (82.3 vs 82.1 top-1) at 1.6x throughput. arXiv 2303.16900.</li>
+<li>Placement: a clean DCNv2 study on COCO puts deformable conv at c5 = 37.4 AP, c4-c5 = 40.0,
+  c3-c5 = 40.4, and finds "no additional improvement" from also changing the stride-4 stage (the P2
+  analogue). arXiv 1811.11168.</li>
+<li>The only same-slot comparison found: RFB beats a plain Inception block (80.1 vs 78.4 VOC07 mAP,
+  29.7 vs 27.3 COCO minival). RFB uses different dilation rates. arXiv 1711.07767.</li>
+<li>A pyramid matters more than a P2 head alone: FPN's P2-only head is worse than the full pyramid
+  (RPN average recall 38.4 vs 56.3). arXiv 1612.03144.</li>
+</ul>
+<p><strong>What happened here.</strong> E3 (Inception-ResNet at P2/P3) fell from 0.483 to 0.345, but stopped at
+epoch 18 of 35, so the design and the short schedule are mixed. The older Arena A tried plain
+Inception at P5, at P3-P5 and residual A-B-C at P5; all scored below plain YOLO26s (0.356 -&gt; 0.310 to
+0.326) with fewer boxes found. The one honest sentence: "this dense design, at this schedule, hurt".
+The cost table in 3.4 explains part of why: a dense four-branch block at P2 is expensive and hard to
+train at this batch size.</p>
+<p>If a multi-branch block is ever tried, the literature favours a depthwise, channel-split,
+residual-wrapped form at P3 or P4, not dense Inception at P2. It is not my first run.</p>
+<h3 id="44-resolution-and-tiling-the-largest-lever">4.4 Resolution and tiling (the largest lever)</h3>
+<p><strong>The geometry.</strong> At 1920 px input the frame is scaled by 0.784, so an 8 px defect becomes 6.3 px.
+At stride 4 (P2) that is 1.6 cells; at stride 8 (P3) it is 0.78 cells. A tile cut at native
+resolution and fed at native scale keeps the defect at 8 px: 2 cells at P2 and 1 cell at P3. The
+defect's area in pixels grows from 40 to 64, an increase of 61%. If the hypothesis "P2/P3 are
+signal-starved" is right, tiling is the direct fix.</p>
+<p><strong>How tiling works with an example.</strong> Cut a 2448 x 2048 frame into 1024 x 1024 windows with 20%
+overlap (205 px). That gives 3 x 3 = 9 windows (fewer after any black border is cropped). Run the
+detector on each window, map the boxes back to the full frame, and merge overlapping detections.
+Training does the same: windows at native scale, boxes cropped to the window, and a window with no
+box kept as a negative example. The same <code>tile</code> argument at training, validation and prediction keeps
+the comparison fair. (Ultralytics ships this: docs "High Resolution Tiling".)</p>
+<p><strong>Evidence:</strong></p>
+<ul>
+<li>SAHI (ICIP 2022): sliced inference alone adds +6.8 AP (FCOS), +5.1 (VFNet), +5.3 (TOOD) on VisDrone
+  and xView; adding sliced fine-tuning takes the cumulative gain to +12.7, +13.4 and +14.5 AP.
+  arXiv 2202.06934.</li>
+<li>Ultralytics' own benchmarks: tiling beats imgsz=640 by +6.2 to +8.2 mAP across YOLO26 models on
+  VisDrone; on DOTA, tile=1024 beats imgsz=4096 by +2.7 to +3.3 mAP at lower time and memory.
+  docs.ultralytics.com/guides/high-resolution-tiling/.</li>
+<li>Costs: training roughly 2 to 4 times longer (more windows per picture); validation and prediction
+  roughly 2 to 3 times the 44 ms per picture unless tiles are batched.</li>
+<li>In-house: E1's 2464 px fine-tune was flat (mAP50 0.482 vs 0.483; matched IoU +0.004). That run
+  started from a 1920-trained checkpoint, trained 15 epochs with no mosaic, and saw one size. It
+  tests "a short fine-tune at a larger size", not native-scale tiled sampling with the same recipe.</li>
+</ul>
+<p><strong>Verdict.</strong> This is the biggest expected effect of anything in the literature: roughly +1 to +4
+mAP50 and +2 to +6 points of recall on sub-10 px boxes in my reading, with matched IoU expected to
+stay flat (it is noise-limited). It does not literally implement "weight the feature maps more"; it
+tests the premise underneath. I recommend it as the next run after the weighting test.</p>
+<h3 id="45-losses-and-label-assignment">4.5 Losses and label assignment</h3>
+<p><strong>What assignment means, with an example.</strong> The detector proposes thousands of boxes at many
+positions. The loss only trains on the ones "assigned" to real defects. Most YOLO versions assign a
+prediction when its IoU with the true box is high. For an 8 px box, a 2 px shift drops IoU to 0.60:
+the correct prediction can fall below the assignment threshold and receive no training signal. This
+is the tiny-box problem in the loss, separate from the architecture.</p>
+<p><strong>Evidence:</strong></p>
+<ul>
+<li><strong>NWD (Normalized Wasserstein Distance)</strong> models each box as a 2D Gaussian and measures a smooth
+  distance between the two distributions instead of hard IoU. Because the distance changes slowly
+  for small boxes, it is less brittle. Reported: +6.7 AP over a standard fine-tuning baseline on
+  AI-TOD (mean object size 12.8 px). arXiv 2110.13389. NWD plus ranking assignment: +4.3 AP on
+  AI-TOD-v2, ISPRS 2022, arXiv 2206.13996.</li>
+<li><strong>RFLA</strong> (ECCV 2022) assigns positives by receptive-field distance: FCOS 12.0 -&gt; 13.3 mAP, Faster
+  R-CNN 11.1 -&gt; 21.1, DetectoRS 14.8 -&gt; 24.8 on AI-TOD. arXiv 2208.08738. The authors say their
+  code is not generic and warn against other datasets.</li>
+<li>P2 and assignment add: FCOS with a P2 head 12.6 -&gt; 15.4 mAP; with P2 plus RFLA 16.3. (RFLA repo
+  results table.)</li>
+<li>Both NWD and RFLA are MMDetection implementations for anchor-based detectors. YOLO11 uses
+  task-aligned assignment (TAL); porting is a code project, not a config flag. YOLO26 already has a
+  small-target-aware assignment (STAL), but our base is YOLO11m. Ultralytics loss code pools the
+  levels before applying the loss: there is no per-level knob for "weight P2 more".</li>
+<li>The IoU-family losses are weak bets: CIoU is already the loss, DFL is already in YOLO11 (removed
+  in YOLO26 for L1), SIoU and Wise-IoU are arXiv-only with no tiny-object results, and E1's
+  fine-tune at 2464 px was flat.</li>
+</ul>
+<p><strong>Verdict.</strong> Queue NWD/RFLA as a later experiment if the resolution test shows the level is
+signal-limited but not enough. Not the first run.</p>
+<h3 id="46-the-label-noise-ceiling-and-why-better-iou-is-hard">4.6 The label-noise ceiling, and why "better IoU" is hard</h3>
+<p>The arithmetic in section 1.4 is the whole argument. With 4-5 px of annotator noise on an 8 px box,
+two correct drawings of the same defect can disagree at IoU 0.5 or below. The high-IoU half of
+mAP50-95 (0.75 to 0.95) asks the model to be more precise than the labels. This does not mean
+accuracy is hopeless; it means:</p>
+<ul>
+<li>Quote mAP50 as the headline and treat mAP50-95 as secondary.</li>
+<li>Matched IoU of 0.825 is already near what the labels support on matched boxes; a change of +0.01 in
+  matched IoU is not a meaningful target.</li>
+<li>A cheap future measurement: have a second annotator draw about 150-200 test boxes and report the
+  mean overlap between the two humans. That gives the ceiling directly, with no GPU time.</li>
+</ul>
+<h3 id="47-what-the-literature-cannot-answer">4.7 What the literature cannot answer</h3>
+<ul>
+<li>No published study isolates "weight P2/P3/P4 more in a YOLO for sub-10 px defects". All transfer
+  evidence is from COCO, VOC and aerial datasets where "small" means 20 to 40 px.</li>
+<li>No controlled study isolates attention at P2/P3 against P4/P5.</li>
+<li>No clean published ablation of "add P2, keep P3-P5, change nothing else" on industrial defects.
+  The two VisDrone papers from one group disagree in sign (+3.3 bundled, -2.5 when P5 is removed).</li>
+<li>No seed-variance measurement exists for this detector line.</li>
+<li>Contact-lens tiny-defect detection has almost no learned-detector literature with public numbers.</li>
+</ul>
+<hr />
+<h2 id="5-the-one-run-i-recommend-e4-high-resolution-weighted-fusion">5. The one run I recommend: E4 high-resolution-weighted fusion</h2>
+<h3 id="51-the-change-in-one-picture">5.1 The change in one picture</h3>
+<p>E1's neck has six points where two maps are concatenated:</p>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Level</th>
+<th>Two inputs</th>
+<th>Which one comes from the higher-resolution source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12</td>
+<td>P4 top-down</td>
+<td>upsampled P5, backbone P4</td>
+<td>backbone P4</td>
+</tr>
+<tr>
+<td>15</td>
+<td>P3 top-down</td>
+<td>upsampled P4, backbone P3</td>
+<td>backbone P3</td>
+</tr>
+<tr>
+<td>18</td>
+<td>P2 top-down</td>
+<td>upsampled P3, backbone P2</td>
+<td>backbone P2</td>
+</tr>
+<tr>
+<td>21</td>
+<td>P3 bottom-up</td>
+<td>downsampled P2 (from the P2 head), P3 path</td>
+<td>the P2 path</td>
+</tr>
+<tr>
+<td>24</td>
+<td>P4 bottom-up</td>
+<td>downsampled P3, P4 path</td>
+<td>the P3 path</td>
+</tr>
+<tr>
+<td>27</td>
+<td>P5 bottom-up</td>
+<td>downsampled P4, P5</td>
+<td>the P4 path</td>
+</tr>
+</tbody>
+</table>
+<p>A plain concat writes <code>out = [A, B]</code> (channels add). My change is a <code>WConcat</code> module:</p>
+<pre><code>w = ReLU(raw)                     # one raw number per input, 2 numbers per join
+wn = 2 * w / (sum(w) + 1e-4)      # normalised so that equal numbers give 1.0 each
+out = concat(wn[0] * A, wn[1] * B, dim=1)
+</code></pre>
+<p>Initialise the high-resolution input's raw weight at 1.0 and the other at 0.5. At start that is
+<code>[1.33*A, 0.67*B]</code>: the fine map contributes twice as much as the coarse one. Training then moves the
+12 numbers (2 per join x 6 joins). Example: if after training the P2 join's weights are 0.8 (fine)
+and 0.2 (coarse), the model has chosen a 4:1 emphasis on the P2 lateral; if they settle at 0.5/0.5,
+it chose to ignore the prior.</p>
+<h3 id="52-what-stays-exactly-the-same">5.2 What stays exactly the same</h3>
+<ul>
+<li>The backbone, the C3k2 blocks, the neck layers, the number of layers, the channel counts and the
+  detection head inputs <code>[19, 22, 25, 28]</code>.</li>
+<li>P5 stays a detection level. Nothing is removed. The lead's "P2, P3, P4 and P2, P3, P4, P5" is read
+  as level weighting, not as dropping P5. A P2-only or P2-replaces-P5 head is worse in the evidence.</li>
+<li>Loss, labels, data split, augmentation, schedule, seed, input size: identical to E1.</li>
+<li>Parameters: +12. FLOPs: effectively unchanged (12 extra scalar multiplies). Speed: unchanged.</li>
+<li>Pre-trained COCO weights for every existing layer still match by name; only the 12 new numbers
+  start fresh.</li>
+</ul>
+<h3 id="53-why-this-and-not-the-other-candidates">5.3 Why this and not the other candidates</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Expected effect on this dataset</th>
+<th>Cost and risk</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>WConcat (this plan)</strong></td>
+<td>+0.3 to +1.0 mAP50 (BiFPN isolated +0.45 AP, ASFF +1.1 AP over concat)</td>
+<td>12 scalars, no shape change, 22 h train</td>
+<td><strong>run now</strong></td>
+</tr>
+<tr>
+<td>Tiling at native scale</td>
+<td>+1 to +4 mAP50, +2 to +6 recall under 10 px</td>
+<td>2-4x train time, 2-3x inference, different hypothesis</td>
+<td>next run</td>
+</tr>
+<tr>
+<td>Attention at P2/P3/P4</td>
+<td>+0.5 to +1.5 mAP50, uncertain; dense tiny-object studies show near-zero</td>
+<td>cheap; evidence mixed, placement unstudied</td>
+<td>second candidate</td>
+</tr>
+<tr>
+<td>ASFF per-pixel fusion</td>
+<td>+1 to +2 mAP50; strongest small-object evidence</td>
+<td>projections at 480 x 480, heavier; medium risk</td>
+<td>follow-up if WConcat moves</td>
+</tr>
+<tr>
+<td>Inception P2-P4 / P2-P5</td>
+<td>likely negative here; three prior negatives</td>
+<td>P2 block alone 13.4 GFLOPs; needs control</td>
+<td>not recommended</td>
+</tr>
+<tr>
+<td>NWD / RFLA assignment</td>
+<td>+1 to +3 points if it ports</td>
+<td>MMDetection code, no YOLO/TAL port</td>
+<td>later</td>
+</tr>
+</tbody>
+</table>
+<h3 id="54-protocol-same-as-e1-so-the-result-is-comparable">5.4 Protocol (same as E1, so the result is comparable)</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Setting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arena</td>
+<td>frozen 8-class split, same as E1: <code>P2_BB P2_BC P3_FM P2_WP P3_FIB P3_EP P3_HE P1_SG</code></td>
+</tr>
+<tr>
+<td>Train / validation / test</td>
+<td>original + augmented train / original val / original test (2,071 test pictures)</td>
+</tr>
+<tr>
+<td>Input size</td>
+<td>1920</td>
+</tr>
+<tr>
+<td>Epochs / batch / seed</td>
+<td>50 / 4 / 42</td>
+</tr>
+<tr>
+<td>Augmentation</td>
+<td><code>hsv_h=0</code>, <code>hsv_s=0</code>, <code>mosaic=0.5</code>, <code>close_mosaic=15</code></td>
+</tr>
+<tr>
+<td>Learning rate</td>
+<td>cosine, automatic optimizer (same as E1)</td>
+</tr>
+<tr>
+<td>Initialisation</td>
+<td><code>yolo11m.pt</code> the same way E1 did it</td>
+</tr>
+<tr>
+<td>Library</td>
+<td>pin ultralytics 8.4.208, the version in the YOLO virtualenv used for E1</td>
+</tr>
+<tr>
+<td>Hardware</td>
+<td>the A100; about 22 hours (E1's 50 epochs took 78,371 s)</td>
+</tr>
+<tr>
+<td>Data location</td>
+<td>build our own copy under <code>/home/pranayp</code> from the frozen store; read the teammate's home only</td>
+</tr>
+</tbody>
+</table>
+<p>The team's arena is not the same as our OOI7 detector arena (YOLO26n at 1280 gave mAP50 0.4958 /
+mAP50-95 0.2529 on a different test population). Do not mix the two.</p>
+<h3 id="55-evaluation-and-what-would-count-as-an-answer">5.5 Evaluation and what would count as an answer</h3>
+<ul>
+<li>Re-score E1's saved best checkpoint with the evaluation script first and require it to reproduce
+  0.4834 / 0.2716 / 0.8248 / 74.2% exactly. The same script then scores the new model.</li>
+<li>Report for E4: mAP50, mAP50-95, per-class AP, matched IoU, boxes found, the six learned weight
+  pairs, recall by native box size (&lt;10, 10-20, &gt;20 px), and a paired bootstrap over test pictures
+  (10,000 resamples, 95% confidence interval).</li>
+<li><strong>Success</strong> means mAP50 and mAP50-95 rise above E1, no class collapses, and the learned weights
+  move toward the high-resolution input.</li>
+<li><strong>Flat with unchanged weights</strong> means the model already had the freedom to reweight these inputs
+  and chose not to. That is a real answer about the lead's premise, not a failed run.</li>
+<li><strong>Weights moving the opposite way</strong> is also a finding: the data prefers the coarse input.</li>
+<li>Single seed. Treat a change smaller than about 1.5 mAP50 points as inconclusive until a second
+  seed exists. The dataset has not had a noise-floor measurement.</li>
+</ul>
+<hr />
+<h2 id="6-proofs-to-collect-before-any-gpu-training">6. Proofs to collect before any GPU training</h2>
+<p>These gates are cheap (minutes, no GPU for most) and each catches a known failure.</p>
+<ol>
+<li><strong>YAML diff against E1.</strong> Only rows 12, 15, 18, 21, 24, 27 change (<code>Concat</code> -&gt; <code>WConcat</code>). Top-level
+   keys (<code>nc</code>, <code>scales</code>) are identical, all layer references point inside the model, the layer count
+   is unchanged.</li>
+<li><strong>Build both models without training.</strong> Parameters differ by exactly 12. The detection head
+   (its <code>reg_max</code>, children and inputs <code>[19, 22, 25, 28]</code>) and the layer type list are identical to
+   E1. In Ultralytics 8.4, read the head object and its children, not just the YAML text.</li>
+<li><strong>Load the pretrained weights.</strong> <code>YOLO(fork).load("yolo11m.pt")</code> must transfer the same number of
+   tensors as E1 did; only the 12 new scalars are new. A change that silently rebuilds a different
+   head would show up here.</li>
+<li><strong>One-epoch smoke test</strong> at the real batch size. No NaN, and the first row of <code>results.csv</code> shows
+   the expected learning rate (auto optimizer is known to discard a stated lr0, so read the actual
+   value).</li>
+<li><strong>Dataset verifier.</strong> Every split row resolves to an image. Every label file has five fields and
+   in-range boxes. Per-class picture and box counts equal the frozen source. Image and label stems
+   match. No image is in two splits. Record the md5 of the split and label tables.</li>
+<li><strong>Evaluation parity.</strong> The E1 checkpoint reproduces its four published numbers on our evaluation
+   path before training starts. If it does not, fix the harness first.</li>
+</ol>
+<hr />
+<h2 id="7-glossary">7. Glossary</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Plain meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Arena</strong></td>
+<td>One dataset plus one set of rules (split, epochs, input size) used for a comparison. Numbers from different arenas are not comparable.</td>
+</tr>
+<tr>
+<td><strong>Frozen split</strong></td>
+<td>A train/validation/test assignment that has been fixed and published; nobody re-splits it.</td>
+</tr>
+<tr>
+<td><strong>Exploration vs frozen</strong></td>
+<td>Everything before 17 November 2026 was exploration; its numbers describe the method but are not quoted as results on the frozen split.</td>
+</tr>
+<tr>
+<td><strong>Backbone / neck / head</strong></td>
+<td>The feature extractor; the part that mixes resolutions; the part that outputs boxes and classes.</td>
+</tr>
+<tr>
+<td><strong>Feature map</strong></td>
+<td>The grid of numbers a layer produces. Size is height x width x channels.</td>
+</tr>
+<tr>
+<td><strong>Stride / P2-P5</strong></td>
+<td>How many input pixels one grid cell covers: P2 = 4, P3 = 8, P4 = 16, P5 = 32.</td>
+</tr>
+<tr>
+<td><strong>Channels</strong></td>
+<td>The number of feature "kinds" at a position (colour-like responses the model learned). P2 has few, P5 has many.</td>
+</tr>
+<tr>
+<td><strong>mAP50</strong></td>
+<td>Detection score: a hit needs the right class and IoU of at least 0.50; averaged over classes and confidence.</td>
+</tr>
+<tr>
+<td><strong>mAP50-95</strong></td>
+<td>The same averaged over IoU thresholds 0.50, 0.55, ..., 0.95. Sensitive to label noise on tiny boxes.</td>
+</tr>
+<tr>
+<td><strong>AP</strong></td>
+<td>Average precision for one class: area under the precision-recall curve. mAP is the mean over classes.</td>
+</tr>
+<tr>
+<td><strong>IoU</strong></td>
+<td>Overlap between a predicted box and the true box: intersection / union.</td>
+</tr>
+<tr>
+<td><strong>Matched IoU</strong></td>
+<td>Average IoU of true boxes that got a matched box (same class, IoU &gt;= 0.5, confidence &gt;= 0.25). It hides misses.</td>
+</tr>
+<tr>
+<td><strong>Boxes found</strong></td>
+<td>Share of true boxes that have a same-class predicted box at IoU &gt;= 0.5 and confidence &gt;= 0.25.</td>
+</tr>
+<tr>
+<td><strong>Precision / recall / F1</strong></td>
+<td>Of predicted boxes, how many are right; of true boxes, how many were found; their harmonic mean.</td>
+</tr>
+<tr>
+<td><strong>NMS</strong></td>
+<td>Non-maximum suppression: remove duplicate overlapping boxes by keeping the most confident. The IoU threshold is a tuning knob.</td>
+</tr>
+<tr>
+<td><strong>Confidence</strong></td>
+<td>The model's score for a box; a cut filters low scores.</td>
+</tr>
+<tr>
+<td><strong>Latency</strong></td>
+<td>Time per picture, milliseconds.</td>
+</tr>
+<tr>
+<td><strong>Parameters</strong></td>
+<td>Number of learned numbers in the model (millions, M).</td>
+</tr>
+<tr>
+<td><strong>GFLOPs / GMAC</strong></td>
+<td>Compute per forward pass: billions of floating-point operations / multiply-adds. 1 GMAC = 2 GFLOPs.</td>
+</tr>
+<tr>
+<td><strong>Epoch</strong></td>
+<td>One full pass over the training pictures.</td>
+</tr>
+<tr>
+<td><strong>Batch</strong></td>
+<td>Number of pictures processed before one weight update.</td>
+</tr>
+<tr>
+<td><strong>Seed</strong></td>
+<td>Random number seed; a second seed repeats the experiment with different randomness to estimate noise.</td>
+</tr>
+<tr>
+<td><strong>Noise floor</strong></td>
+<td>The size of the random variation between two identical runs with different seeds; deltas smaller than this are not findings.</td>
+</tr>
+<tr>
+<td><strong>Mosaic</strong></td>
+<td>An augmentation that pastes four pictures into one. It makes objects smaller, and it is turned off for the final N epochs (<code>close_mosaic</code>).</td>
+</tr>
+<tr>
+<td><strong>COCO pre-trained</strong></td>
+<td>Weights learned on a large general image dataset; the starting point that makes small-data training work.</td>
+</tr>
+<tr>
+<td><strong>YOLO11n / s / m</strong></td>
+<td>Size tiers of the YOLO11 family: nano, small, medium (more parameters, slower, stronger).</td>
+</tr>
+<tr>
+<td><strong>OBB / AABB</strong></td>
+<td>Oriented (rotated) boxes with an angle / axis-aligned boxes. Different labels, different score.</td>
+</tr>
+<tr>
+<td><strong>FPN / PAN</strong></td>
+<td>Feature pyramid network (top-down mixing) / path aggregation network (adds a bottom-up path). The YOLO neck is FPN plus PAN.</td>
+</tr>
+<tr>
+<td><strong>Concat</strong></td>
+<td>Join two feature maps along the channel axis; channel counts add.</td>
+</tr>
+<tr>
+<td><strong>Weighted fusion</strong></td>
+<td>Combining inputs with learned weights instead of equally. BiFPN uses a weighted sum, ASFF uses per-pixel softmax weights.</td>
+</tr>
+<tr>
+<td><strong>Attention</strong></td>
+<td>Learned 0 to 1 multipliers on channels (SE, ECA) or positions (CBAM spatial, Coordinate Attention), so useful parts are amplified.</td>
+</tr>
+<tr>
+<td><strong>Inception block</strong></td>
+<td>Parallel 1x1, 3x3, 5x5, and pool branches concatenated; sees several context sizes at the same position.</td>
+</tr>
+<tr>
+<td><strong>SAHI / tiling</strong></td>
+<td>Cut a large picture into native-resolution windows, detect on each, merge boxes back. Restores small-defect size at the cost of more windows.</td>
+</tr>
+<tr>
+<td><strong>NWD / RFLA</strong></td>
+<td>Alternative ways to assign predicted boxes to tiny true boxes, using a smooth Gaussian distance / receptive-field distance instead of strict IoU.</td>
+</tr>
+<tr>
+<td><strong>TAL / STAL / DFL</strong></td>
+<td>Task-aligned label assignment (YOLO11), small-target-aware assignment (YOLO26), Distribution Focal Loss (box-bin loss in YOLO11; removed in YOLO26).</td>
+</tr>
+<tr>
+<td><strong>Optimizer auto</strong></td>
+<td>Ultralytics chooses AdamW or MuSGD and the learning rate itself; a stated <code>lr0</code> may be ignored. Always read the <code>lr</code> column of <code>results.csv</code>.</td>
+</tr>
+<tr>
+<td><strong>Single seed</strong></td>
+<td>One training run per configuration. Every frozen YOLO arm so far is single seed.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="8-sources">8. Sources</h2>
+<p>Every URL was opened on 15 December 2026. Peer-reviewed or official documentation unless marked
+preprint or docs.</p>
+<p><strong>Feature weighting and fusion</strong>
+1. Tan, Pang, Le. EfficientDet, CVPR 2020. https://arxiv.org/abs/1911.09070
+2. Liu, Huang, Wang. ASFF, arXiv 2019. https://arxiv.org/abs/1911.09516
+3. Wang et al. CARAFE, ICCV 2019. https://arxiv.org/abs/1905.02188
+4. Liu et al. PANet, CVPR 2018. https://arxiv.org/abs/1803.01534
+5. Dai et al. Dynamic Head, CVPR 2021. https://arxiv.org/abs/2106.08322
+6. Ultralytics model YAML guide. https://docs.ultralytics.com/guides/model-yaml-config/</p>
+<p><strong>Attention</strong>
+7. Hu et al. Squeeze-and-Excitation, CVPR 2018. https://arxiv.org/abs/1709.01507
+8. Woo et al. CBAM, ECCV 2018. https://arxiv.org/abs/1807.06521
+9. Wang et al. ECA-Net, CVPR 2020. https://arxiv.org/abs/1910.03151
+10. Hou et al. Coordinate Attention, CVPR 2021. https://arxiv.org/abs/2103.02907
+11. Ouyang et al. EMA, ICASSP 2023. https://arxiv.org/abs/2305.13563
+12. Ghosh &amp; Singh, CBAM ablation in YOLOv8/v9, Discover Computing 2026.
+    https://link.springer.com/article/10.1007/s10791-026-10376-7
+13. Xia et al. GCC-YOLO, Scientific Reports 2023. https://www.nature.com/articles/s41598-023-36854-2
+14. Wang et al. MBDNet-Attention-YOLO, Sensors 2025. https://www.mdpi.com/1424-8220/25/15/4817
+15. Wei et al. RFAG-YOLO, Sensors 2025. https://www.mdpi.com/1424-8220/25/7/2193
+16. Xu et al. SRTSOD-YOLO, Remote Sensing 2025. https://www.mdpi.com/2072-4292/17/20/3414</p>
+<p><strong>Inception, multi-branch, large kernels</strong>
+17. Szegedy et al. GoogLeNet, CVPR 2015. https://arxiv.org/abs/1409.4842
+18. Szegedy et al. Inception-v3, CVPR 2016. https://arxiv.org/abs/1512.00567
+19. Szegedy et al. Inception-v4 / Inception-ResNet, AAAI 2017. https://arxiv.org/abs/1602.07261
+20. He et al. Deep Residual Learning, CVPR 2016. https://arxiv.org/abs/1512.03385
+21. Ding et al. RepLKNet, CVPR 2022. https://arxiv.org/abs/2203.06717
+22. Yu et al. InceptionNeXt, CVPR 2024. https://arxiv.org/abs/2303.16900
+23. Chen et al. DeepLabv3, arXiv 2017. https://arxiv.org/abs/1706.05587
+24. Zhu et al. DCNv2, arXiv 2018. https://arxiv.org/abs/1811.11168
+25. Liu et al. RFBNet, ECCV 2018. https://arxiv.org/abs/1711.07767
+26. Lin et al. FPN, CVPR 2017. https://arxiv.org/abs/1612.03144
+27. Wang et al. YOLOv7, CVPR 2023. https://arxiv.org/abs/2207.02696</p>
+<p><strong>Resolution, tiling, loss and labels</strong>
+28. Akyon et al. SAHI, ICIP 2022. https://arxiv.org/abs/2202.06934
+29. Ultralytics High Resolution Tiling. https://docs.ultralytics.com/guides/high-resolution-tiling/
+30. Wang et al. Normalized Gaussian Wasserstein Distance (NWD), arXiv 2021.
+    https://arxiv.org/abs/2110.13389
+31. Xu et al. NWD / AI-TOD-v2, ISPRS 2022. https://arxiv.org/abs/2206.13996
+32. Xu et al. RFLA, ECCV 2022. https://arxiv.org/abs/2208.08738
+33. Ultralytics YOLO Performance Metrics. https://docs.ultralytics.com/guides/yolo-performance-metrics/
+34. Ultralytics YOLO Data Augmentation. https://docs.ultralytics.com/guides/yolo-data-augmentation/
+35. Gao et al. YOLO11 weld defects (P2, SIoU), Sensors 2026. https://doi.org/10.3390/s26134144
+36. LAF-YOLOv10 (preprint 2026). https://arxiv.org/abs/2602.13378
+37. LAF-YOLOv10 stress test (preprint 2026). https://arxiv.org/abs/2609.14560
+38. Wang et al. YOLO26-p2 official config.
+    https://raw.githubusercontent.com/ultralytics/ultralytics/main/ultralytics/cfg/models/26/yolo26-p2.yaml</p>
+<p><strong>In-house sources (read only, VM)</strong>
+39. Teammate's JSON/CSV outputs under <code>/home/srikantht/scripts/models/full_image/ooi_aug_compare_runs/</code>
+    (<code>test_metrics_*.json</code>, <code>per_class_iou_*.json</code>, <code>E1_inference_tuning.json</code>, <code>OBB_eval_nms.json</code>).
+40. <code>/home/srikantht/scripts/models/full_image/report/make_results_docx.py</code> (Arena A table).</p>
+<hr />
+<h2 id="appendix-a-every-result-number-in-one-place">Appendix A: every result number in one place</h2>
+<h3 id="a1-frozen-8-class-arena-test-2071-pictures-18300-boxes-1920-px-50-epochs">A.1 Frozen 8-class arena (test = 2,071 pictures, 18,300 boxes, 1920 px, 50 epochs)</h3>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">mAP50</th>
+<th style="text-align: right;">mAP50-95</th>
+<th style="text-align: right;">Matched IoU</th>
+<th style="text-align: right;">Boxes found</th>
+<th style="text-align: right;">ms/pic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>orig YOLO11n</td>
+<td style="text-align: right;">0.4263</td>
+<td style="text-align: right;">0.2114</td>
+<td style="text-align: right;">0.7832</td>
+<td style="text-align: right;">68.9%</td>
+<td style="text-align: right;">34.2</td>
+</tr>
+<tr>
+<td>aug YOLO11n</td>
+<td style="text-align: right;">0.4424</td>
+<td style="text-align: right;">0.2262</td>
+<td style="text-align: right;">0.7870</td>
+<td style="text-align: right;">67.3%</td>
+<td style="text-align: right;">20.5</td>
+</tr>
+<tr>
+<td>E1 YOLO11m-P2</td>
+<td style="text-align: right;">0.4834</td>
+<td style="text-align: right;">0.2716</td>
+<td style="text-align: right;">0.8248</td>
+<td style="text-align: right;">74.2%</td>
+<td style="text-align: right;">43.8</td>
+</tr>
+<tr>
+<td>E2 ConvNeXt-T-P2</td>
+<td style="text-align: right;">0.4979</td>
+<td style="text-align: right;">0.2771</td>
+<td style="text-align: right;">0.8210</td>
+<td style="text-align: right;">77.4%</td>
+<td style="text-align: right;">142.9</td>
+</tr>
+<tr>
+<td>E3 YOLO11m-P2-IR</td>
+<td style="text-align: right;">0.3452</td>
+<td style="text-align: right;">0.1844</td>
+<td style="text-align: right;">0.8181</td>
+<td style="text-align: right;">67.7%</td>
+<td style="text-align: right;">94.0</td>
+</tr>
+<tr>
+<td>E1 fine-tune 2464</td>
+<td style="text-align: right;">0.4817</td>
+<td style="text-align: right;">0.2621</td>
+<td style="text-align: right;">0.8292</td>
+<td style="text-align: right;">73.1%</td>
+<td style="text-align: right;">99.8</td>
+</tr>
+<tr>
+<td>E1 inference-tuned</td>
+<td style="text-align: right;">0.4920</td>
+<td style="text-align: right;">0.2725</td>
+<td style="text-align: right;">0.8251</td>
+<td style="text-align: right;">71.7%</td>
+<td style="text-align: right;">37.6</td>
+</tr>
+<tr>
+<td>E1 + OBB</td>
+<td style="text-align: right;">0.6514</td>
+<td style="text-align: right;">0.4510</td>
+<td style="text-align: right;">0.7839</td>
+<td style="text-align: right;">79.1%</td>
+<td style="text-align: right;">38.8</td>
+</tr>
+</tbody>
+</table>
+<p>Notes: "Boxes found" and "Matched IoU" are the teammate's matched-box counts at confidence 0.25,
+not the Ultralytics precision/recall at the best-F1 confidence. The OBB row is scored against
+rotated labels; its custom NMS evaluation gives 0.6017 / 0.3075. Against upright labels the OBB
+boxes give mean IoU 0.7335 (E1: 0.8242). The "E1 inference-tuned" row is the tuned operating point
+(its boxes-found figure is lower because the per-class cuts favour precision).</p>
+<h3 id="a2-older-7-class-arena-test-1389-pictures-7545-boxes-1920-px-65-epochs">A.2 Older 7-class arena (test = 1,389 pictures, 7,545 boxes, 1920 px, 65 epochs)</h3>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">mAP50</th>
+<th style="text-align: right;">mAP50-95</th>
+<th style="text-align: right;">P</th>
+<th style="text-align: right;">R</th>
+<th style="text-align: right;">IoU of found</th>
+<th style="text-align: right;">Found</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>YOLO26-s plain</td>
+<td style="text-align: right;">0.356</td>
+<td style="text-align: right;">0.191</td>
+<td style="text-align: right;">0.437</td>
+<td style="text-align: right;">0.384</td>
+<td style="text-align: right;">0.800</td>
+<td style="text-align: right;">74.4%</td>
+</tr>
+<tr>
+<td>ResNet50 + A-B-C at P5 (repaired)</td>
+<td style="text-align: right;">0.326</td>
+<td style="text-align: right;">0.166</td>
+<td style="text-align: right;">0.489</td>
+<td style="text-align: right;">0.350</td>
+<td style="text-align: right;">0.795</td>
+<td style="text-align: right;">76.8%</td>
+</tr>
+<tr>
+<td>YOLO26-s + A-B-C at P5</td>
+<td style="text-align: right;">0.326</td>
+<td style="text-align: right;">0.174</td>
+<td style="text-align: right;">0.389</td>
+<td style="text-align: right;">0.383</td>
+<td style="text-align: right;">0.795</td>
+<td style="text-align: right;">70.2%</td>
+</tr>
+<tr>
+<td>YOLO11-n</td>
+<td style="text-align: right;">0.317</td>
+<td style="text-align: right;">0.175</td>
+<td style="text-align: right;">0.384</td>
+<td style="text-align: right;">0.351</td>
+<td style="text-align: right;">0.798</td>
+<td style="text-align: right;">74.8%</td>
+</tr>
+<tr>
+<td>YOLO26-s + 1 Inception at P5</td>
+<td style="text-align: right;">0.315</td>
+<td style="text-align: right;">0.174</td>
+<td style="text-align: right;">0.374</td>
+<td style="text-align: right;">0.343</td>
+<td style="text-align: right;">0.801</td>
+<td style="text-align: right;">66.0%</td>
+</tr>
+<tr>
+<td>YOLO26-s + Inception at P3, P4, P5</td>
+<td style="text-align: right;">0.310</td>
+<td style="text-align: right;">0.162</td>
+<td style="text-align: right;">0.435</td>
+<td style="text-align: right;">0.331</td>
+<td style="text-align: right;">0.795</td>
+<td style="text-align: right;">64.6%</td>
+</tr>
+<tr>
+<td>YOLO26-m (older split)</td>
+<td style="text-align: right;">0.308</td>
+<td style="text-align: right;">0.162</td>
+<td style="text-align: right;">0.376</td>
+<td style="text-align: right;">0.347</td>
+<td style="text-align: right;">0.801</td>
+<td style="text-align: right;">61.6%</td>
+</tr>
+<tr>
+<td>ResNet50 + 1 Inception at P5</td>
+<td style="text-align: right;">0.281</td>
+<td style="text-align: right;">0.135</td>
+<td style="text-align: right;">0.316</td>
+<td style="text-align: right;">0.319</td>
+<td style="text-align: right;">0.790</td>
+<td style="text-align: right;">56.9%</td>
+</tr>
+<tr>
+<td>ResNet50 + 3 Inception at P5</td>
+<td style="text-align: right;">0.253</td>
+<td style="text-align: right;">0.128</td>
+<td style="text-align: right;">0.316</td>
+<td style="text-align: right;">0.308</td>
+<td style="text-align: right;">0.789</td>
+<td style="text-align: right;">57.9%</td>
+</tr>
+<tr>
+<td>ResNet50, no Inception</td>
+<td style="text-align: right;">0.253</td>
+<td style="text-align: right;">0.124</td>
+<td style="text-align: right;">0.327</td>
+<td style="text-align: right;">0.329</td>
+<td style="text-align: right;">0.790</td>
+<td style="text-align: right;">54.7%</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a3-key-in-house-numbers">A.3 Key in-house numbers</h3>
+<ul>
+<li>E1 matched IoU 0.8248, boxes found 74.2%, 43.8 ms/pic, best validation epoch 45.</li>
+<li>E1 weak classes: P3_FIB 38.1% found, P3_EP 43.7%, P3_FM 52.6%, P2_BC 55.3%, P1_SG 0%.</li>
+<li>E1 fine-tune at 2464: mAP50 0.4817 vs 0.4834, mAP50-95 0.2621 vs 0.2716, IoU 0.8292 vs 0.8248.</li>
+<li>Exploration attention prior (crop arena, not frozen): mAP50 0.2745 -&gt; 0.3339, params 2.66M -&gt;
+  3.17M.</li>
+<li>E3 cost: four Inception-ResNet blocks, 35-epoch cap, stopped at epoch 18.</li>
+</ul>
+<h3 id="a4-cheat-sheet-of-the-literature-numbers-quoted-most-often">A.4 Cheat sheet of the literature numbers quoted most often</h3>
+<table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BiFPN weighted fusion only (same topology)</td>
+<td>+0.45 AP (43.94 -&gt; 44.39)</td>
+</tr>
+<tr>
+<td>ASFF vs concat</td>
+<td>+1.1 AP; small-object AP +1.9</td>
+</tr>
+<tr>
+<td>Attention isolated in YOLO</td>
+<td>+0.4 to +2.4 mAP50; dense tiny objects +0.01 to +0.41</td>
+</tr>
+<tr>
+<td>CBAM controlled study</td>
+<td>YOLOv8 +1.82 mAP50, -2.08 mAP50-95; YOLOv9 -19.0 mAP50</td>
+</tr>
+<tr>
+<td>RFB vs plain Inception (same slot)</td>
+<td>80.1 vs 78.4 VOC07 mAP</td>
+</tr>
+<tr>
+<td>DCNv2 placement</td>
+<td>c5 37.4, c4-c5 40.0, c3-c5 40.4 AP; stride-4 adds nothing</td>
+</tr>
+<tr>
+<td>SAHI sliced inference / fine-tuning</td>
+<td>+6.8 AP / +12.7 to +14.5 AP</td>
+</tr>
+<tr>
+<td>Ultralytics tiling vs imgsz 640</td>
+<td>+6.2 to +8.2 mAP</td>
+</tr>
+<tr>
+<td>NWD / RFLA on AI-TOD</td>
+<td>+6.7 AP / +4.0 AP</td>
+</tr>
+<tr>
+<td>Official P2 weight transfer</td>
+<td>360 of 902 tensors</td>
+</tr>
+<tr>
+<td>Official YOLO26n-P2 compute at 640</td>
+<td>9.6 GFLOPs (vs 6.2 without P2)</td>
+</tr>
+<tr>
+<td>Our spec Inception blocks (four levels)</td>
+<td>617,616 params, 26.8 GFLOPs</td>
+</tr>
+</tbody>
+</table></div></body></html>

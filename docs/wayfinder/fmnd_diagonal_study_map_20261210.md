@@ -122,6 +122,12 @@ Counts: frozen 4,495 carrying (3,948 above, 547 below); augmented 2,491 (2,222, 
 total 6,986 (6,170, 816). Verification: workbook gate 1,430 checks and blind cross-check
 36 groups, zero failures; 21,491 CSV rows re-derived from the raw records.
 
+These counts are the pre-ruling build. The 10 December standalone correction removed one
+Fiber picture from the set: the post-ruling numbers are frozen 4,494 (3,947 above, 547
+below), augmented 2,491 (2,222, 269), total 6,985 (6,169, 816), and the pre-ruling files
+are archived beside the deliverables as `*_pre_standalone`
+(`reports/fmnd_study_20261210/README.md`).
+
 ## Out of scope
 
 - Model scoring, YOLO miss-splitting, threshold tuning. The test extract is a join input for

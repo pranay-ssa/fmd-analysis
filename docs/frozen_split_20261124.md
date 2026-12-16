@@ -54,8 +54,11 @@ predictions still load. `P2_FOV` remains the column for the export's `F2_FOV`.
 
 The changes are the add-backs and nothing else: Bubble 98 (72 plain plus 26 Bubble
 Irregular folded), Wet Package 24, Bubble Cluster 21, Fiber 1, Multiple Lens 3. Gate
-totals are unchanged: Foreign Matter 1,400, Fiber 1,304, Extraneous Polymer 1,013, HEMA
-337.
+totals in the 24 November build were Foreign Matter 1,400, Fiber 1,304, Extraneous
+Polymer 1,013, HEMA 337. The 10 December standalone correction removed one Fiber gate
+(`gate_fiber` on `20241206_211701_L25_C1_9610.bmp`), so the corrected `gates_4.csv` on
+disk sums to Foreign Matter 1,400, Fiber 1,303, Extraneous Polymer 1,013, HEMA 337
+(`docs/decisions/2026-12-10-standalone-rule.md`).
 
 ## Files
 
@@ -64,8 +67,12 @@ Folder `experiments/frozen_data_experiments/splits/frozen_70_15_15_20261124/`:
 | File | md5 |
 |---|---|
 | `split.csv` | `922129e1c10b4062b828fc4ddb79b714` |
-| `labels_17.csv` | `13fdf02a7a23c5342c0274f54c4c6afa` |
-| `gates_4.csv` | `dc9e391fe293f24f5f4ba892e18f8a0d` |
+| `labels_17.csv` | `45d8682d4f1d2f816d9cb6d748a0979b` |
+| `gates_4.csv` | `96fd5b1913fe4b121bd366cdacfe7e74` |
+
+These are the 10 December standalone-corrected files (the 24 November hashes were
+`13fdf02a7a23c5342c0274f54c4c6afa` and `dc9e391fe293f24f5f4ba892e18f8a0d`); the split assignment
+is unchanged.
 
 Every table carries `image_path` (bare name, the key) and `image_full_path` (that name behind the
 picture folder on the box, `/data/FMD_Data_26082026/frozen_data_20261117/images/`). All 13,778 full
@@ -77,8 +84,9 @@ Builder `build_frozen_split_v2.py`; source view `run/frozen_store_20261124/`.
 ## Verification
 
 - The verifier re-reads the view, rebuilds the eligible set and the label matrix,
-  reruns the seed-42 assignment and compares every cell: 33 of 33 checks pass. Two
-  tamper probes fire, one on a cleared label cell and one on a moved row.
+  reruns the seed-42 assignment on the 24 November matrix (the split was never
+  re-stratified after the standalone correction) and compares every cell: 34 of 34
+  checks pass. Two tamper probes fire, one on a cleared label cell and one on a moved row.
 - On the VM all 13,778 image paths exist under the store's `images/`.
 - The folder is mirrored at
   `/home/pranayp/frozen_data_experiments/splits/frozen_70_15_15_20261124/`, with the
@@ -95,12 +103,17 @@ Two single-head variants of the same assignment, published beside it:
 | Split | Rows | Columns | Train / Val / Test |
 |---|---:|---:|---|
 | LP only (`frozen_70_15_15_20261124_lp10/`) | 9,199 | 10 | 6,446 / 1,397 / 1,356 |
-| OOI only (`frozen_70_15_15_20261124_ooi7/`) | 10,172 | 7 | 7,117 / 1,529 / 1,526 |
+| OOI only (`frozen_70_15_15_20261124_ooi7/`) | 10,160 | 7 | 7,108 / 1,528 / 1,524 |
 
 Both are subsets: a picture keeps the split it already had, the other head's columns are dropped,
-and rows without a label in that head are dropped. 5,593 pictures carry both kinds of label, so an
+and rows without a label in that head are dropped. 5,581 pictures carry both kinds of label, so an
 LP model, an OOI model and a 17-column model are scored on the same test pictures. Class totals
 inside each head equal the 17-column totals for the same columns.
+
+The 10 December standalone correction dropped the 12 OOI7 rows whose only remaining labels were
+co-labels of a standalone class (10,172 to 10,160 rows); LP10 keeps 9,199 rows and the 17-column
+split keeps all 13,778. The correction table in "What moved against the 19 November split"
+describes the 24 November build before that correction.
 
 A fresh stratification on the head alone was measured and gives the same per-class counts to within
 one picture, so subsetting costs no balance. Verifier: `verify_head_splits.py`, 20 checks for the LP
